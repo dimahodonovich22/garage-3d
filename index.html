@@ -60,6 +60,15 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .card dd{margin:0;font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chips span{font:500 11.5px/1 var(--f-mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:4px 6px}
+.inv{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.inv .card{border:1px solid var(--line);background:var(--chip);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.inv .foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inv .foot span{font:500 12px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.inv .foot .btn{border-color:var(--ink)}
+.sum{display:grid;gap:6px;margin-top:12px;font-size:12.5px}
+.sum div{display:grid;gap:2px}
+.sum b{font:600 12px/1.2 var(--f-display);letter-spacing:.04em}
+.sum span{color:var(--muted)}
 .toggles label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;background:var(--chip);border-radius:4px;padding:7px 8px}
 .toggles input{accent-color:var(--accent);margin:0}
 .tbtn{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;padding:7px 8px;font:500 14px var(--f-body);cursor:pointer;text-align:left}
@@ -89,12 +98,35 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
 .sel-t b{font:600 16px/1.1 var(--f-display);letter-spacing:.02em}
 .sel-t span{font:500 12px/1.3 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
 .sel-b{display:flex;flex-wrap:wrap;gap:6px}
+.sel-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.sel-h[hidden]{display:none}
+.sel-h output{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
 #pad{position:absolute;z-index:6;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,46px);gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
 #pad button{appearance:none;width:46px;height:46px;border:1px solid var(--line);border-radius:8px;background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:500 20px/1 var(--f-mono);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);touch-action:none}
 #pad button small{font:600 11px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
 #pad button:active{background:var(--chip);border-color:var(--ink)}
 #pad button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#wsel{position:absolute;z-index:6;left:360px;right:190px;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+#wsel[hidden]{display:none!important}
+#ssel{position:absolute;z-index:6;left:360px;right:190px;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+#ssel[hidden]{display:none!important}
+.wlab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;font:600 12px/1 var(--f-mono);font-variant-numeric:tabular-nums;background:var(--label-bg);color:var(--label-ink);padding:4px 7px 4px 5px;border-radius:3px;white-space:nowrap}
+.wlab i,.wl i{display:block;width:10px;height:10px;border-radius:2px;flex:none}
+#wirebox .toggles{margin-top:12px}
+.wl{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.wleg{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.wleg div{display:flex;align-items:center;gap:7px}
+.wgh{margin:8px 0 0;font:600 11px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wl button{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:3px 8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:6px;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer}
+.wl button.sub{margin-left:14px}
+.wl button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.wl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wl b{font-size:12.5px;font-weight:600;min-width:0}
+.wl em{font:600 12.5px var(--f-mono);font-style:normal;font-variant-numeric:tabular-nums}
+.wl span{grid-column:2/4;font-size:11.5px;line-height:1.35;color:var(--muted)}
 @media (max-width:640px){
+  #ssel{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}
+  #wsel{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}
   #panel{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));width:auto;max-height:48%;padding:12px;gap:12px}
   .head h1{font-size:22px}
   #collapse{display:inline-block}
@@ -120,8 +152,23 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
         <button class="btn" data-rot="-15" title="Повернуть по часовой, клавиша ]">↻ 15°</button>
         <button class="btn" data-rot="-90" title="Повернуть на 90°, клавиша R">↻ 90°</button>
         <button class="btn" id="selHome">На место</button>
+        <button class="btn" id="selSplit" hidden title="Отделить высокий шкаф от верстака">Разделить</button>
+        <button class="btn" id="selDel" hidden title="Убрать из гаража, клавиша Delete">Убрать</button>
         <button class="btn" id="selClose" aria-label="Снять выделение" title="Снять выделение, Esc">✕</button>
       </div>
+      <div class="sel-h" id="selHang" hidden><label for="selHangR">Высота подвеса</label><input type="range" id="selHangR" min="2.5" max="6.2" step="0.05"><output id="selHangV"></output></div>
+    </div>
+  </div>
+  <div id="wsel" hidden>
+    <div class="sel-card" role="group" aria-label="Выбранный кабель">
+      <div class="sel-t"><b id="wselName"></b><span id="wselInfo"></span></div>
+      <div class="sel-b"><button class="btn" id="wselAll">Все кабели</button><button class="btn" id="wselExit">Обычный вид</button></div>
+    </div>
+  </div>
+  <div id="ssel" hidden>
+    <div class="sel-card" role="group" aria-label="Выбранная розетка">
+      <div class="sel-t"><b id="sselName"></b><span id="sselInfo"></span></div>
+      <div class="sel-b"><button class="btn" id="sselAuto" title="Вернуть место, которое модель выбирает сама">Авто-место</button><button class="btn" id="sselClose" aria-label="Снять выделение">✕</button></div>
     </div>
   </div>
   <div id="pad" role="group" aria-label="Полёт камеры">
@@ -167,16 +214,37 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
         <label><input type="checkbox" id="t-store" checked>Склад</label>
         <label><input type="checkbox" id="t-office" checked>Офис</label>
         <label><input type="checkbox" id="t-offroof" checked>Крыша офиса</label>
+        <label><input type="checkbox" id="t-offbeams" checked>Балки офиса</label>
         <button class="tbtn" id="cabTop">Санблок сверху</button>
         <button class="tbtn" id="storeView">Показать склад</button>
         <button class="tbtn" id="st2View">Склад · 2 этаж</button>
         <button class="tbtn" id="st1View">Склад · 1 этаж</button>
         <button class="tbtn" id="officeView">Показать офис</button>
         <button class="tbtn" id="offTop">Офис сверху</button>
+        <button class="tbtn" id="detailView">Показать детейлинг</button>
       </div>
       <div class="row"><label for="door">Ворота подняты</label><output id="doorv">0,00 м</output></div>
       <input type="range" id="door" min="0" max="4.5" step="0.05" value="0">
     </div>
+    <details class="fold" id="invbox" open>
+      <summary>Оборудование</summary>
+      <p class="note">«Добавить» ставит предмет туда, куда смотрит камера, и выделяет его. Дальше его можно перетащить и повернуть, а кнопкой «Убрать» снять с пола. Кнопка «Разделить» отделяет у комплекта шкафов высокий шкаф от верстака с тумбами и навесными шкафами. Расстановка сохраняется в этом браузере.</p>
+      <div class="inv" id="inv"></div>
+      <div class="sum" id="invSum" aria-live="polite"></div>
+      <p class="note">Размеры, питание и мощность взяты из описаний. Пульт ножничного подъёмника, опорные плиты двухстоечного, основание тестера фар, ширина крана и основание маслосборника в описаниях не указаны, они нарисованы по типовым размерам.</p>
+    </details>
+    <details class="fold" id="wirebox" open>
+      <summary>Проводка</summary>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-wires" checked>Кабели</label>
+        <label><input type="checkbox" id="t-wlen" checked>Длины кабелей</label>
+        <button class="tbtn" id="wireFocus" aria-pressed="false">Только кабели</button>
+      </div>
+      <p class="note">Щит стоит в электрощитовой санблока. Кабели поднимаются над санблоком в металлический кабель-канал 200 × 50 и идут по стенам на высоте 3,2 м. Над станком кабель спускается по стене к розетке на 1,2 м, дальше идёт по полу к станку. Кроме розеток станков есть розеточные блоки 230 В, у каждого своя линия: 3 розетки на стене посередине шиномонтажного поста, 3 на стене за HL-190 справа, 4 посередине над столешницей верстака у ножничного подъёмника и 4 у подъёмника 5 т (берётся ближайший к подъёмнику верстак). Ещё по одной линии идёт к щитку склада, комнаты над складом и офиса. Светильники «соты» (группа 8) подключены рядами: на ряд два автомата в щите и один пятижильный кабель — по кабель-каналу, вверх по стене и под кровлей к распределительной коробке у 3-го светильника. От коробки к каждому светильнику свой трёхжильный кабель в угол крайней соты: светильники 1–3 на одном автомате, 4–5 на другом. Светильник 1 — ближний к воротам. Кабель второго ряда поднимается там же, где первого, идёт под кровлей вдоль той же рамы и сразу спускается на светильник, к которому пришёл; там его коробка. В офисе от его щитка 4 розеточные линии О1–О4 над потолком и вниз по стенам: кофемашина, кофейный уголок, рабочие места (розетка под окном для блока в барном столе и розетки за креслом менеджера с плинтус-каналом к столу, без розеток в полу). Кабели к кофейному уголку идут по раме окна рядом с ним, к барному столу — по раме окна со стороны угла. Если мебель поставить к стеклянной стене, розетки встают на ближайший профиль стекла. Нажмите на розетку офиса: её кабель до щитка будет виден насквозь, за мебелью, в профиле и над потолком, бытовые (вход, ТВ, диван, столб). Розетки офиса переезжают вдоль стены вместе с мебелью. Цвет кабеля — номер группы, номер линии «группа.линия»; кабели 400 В отмечены белыми штрихами. Розетки можно тянуть мышью: по стене влево, вправо, выше и ниже, блоки в верстаке по перфопанели, кабель при этом перестраивается. Длины пересчитываются, когда вы двигаете оборудование или розетки. Нажмите на кабель или на строку списка, чтобы остались видны только кабели.</p>
+      <div class="wl" id="wireList"></div>
+      <div class="sum" id="wireSum" aria-live="polite"></div>
+      <p class="note">Сечение и автомат подобраны по мощности и длине линии (падение напряжения до 3 %). Это ориентир, окончательно их выбирает электрик.</p>
+    </details>
     <details class="fold" id="helpbox" open>
       <summary>Управление</summary>
       <ul class="keys">
@@ -185,7 +253,7 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
         <li><span><kbd>A</kbd><kbd>D</kbd></span>шаг влево / вправо</li>
         <li><span><kbd>E</kbd><kbd>Q</kbd></span>выше / ниже</li>
         <li><span><kbd>Shift</kbd></span>быстрее</li>
-        <li><span>мышь, палец</span>перетащить станок, тележку, ведро или санблок</li>
+        <li><span>мышь, палец</span>перетащить оборудование, станок, тележку или санблок</li>
         <li><span><kbd>[</kbd><kbd>]</kbd><kbd>R</kbd></span>повернуть выбранное на 15° / 90°</li>
       </ul>
       <p class="note">Предмет двигается по полу с шагом 5 см, с зажатым Alt без шага. Расстановка сохраняется в этом браузере.</p>
@@ -243,11 +311,14 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 
-// ---------- parameters (metres). Length/bay from the owner; the rest measured from the photos ----------
-const DEFAULTS = { W:17.5, len:39.88, H:5.75, pitch:5.5, bay:5, bays:8, band:2.6, stW:6.32, stG:2.6, stH:5.0, stDoor:1.5,
+// ---------- parameters (metres). Length/bay and roof heights (H, pitch) from the owner; the rest measured from the photos ----------
+const DEFAULTS = { W:17.5, len:39.88, H:6.69, pitch:5.87, bay:5, bays:8, band:2.6, stW:6.32, stG:2.6, stH:5.0, stDoor:1.5,
   doorX:5.18, doorW:4.0, doorH:4.5, cabW:5.0, cabD:2.0, cabH:2.8, offW:7.5, offD:10.0, offG:2.5, offH:2.87 };
-const P = { ...DEFAULTS, doorOpen:0, cabin:true, cabRoof:true, tires:true, store:true, storeCut:0, office:true, offRoof:true, dims:true, roof:true };
+const P = { ...DEFAULTS, doorOpen:0, cabin:true, cabRoof:true, tires:true, store:true, storeCut:0, office:true, offRoof:true, offBeams:true, dims:true, roof:true, wires:true, wireLen:true };
 const FIELDS = [
   ['Зал'], ['len','Длина зала внутри',20,80], ['W','Ширина зала',6,30], ['H','Высота до карниза',3,10], ['pitch','Уклон кровли, °',0,15],
   ['bay','Шаг рам',3,8], ['bays','Число пролётов',2,12,1], ['band','Чёрный цоколь торца',0,4],
@@ -256,15 +327,16 @@ const FIELDS = [
   ['Склад'], ['stW','Ширина от чёрной стены',3,15], ['stG','Высота 1 этажа',2.2,3.2], ['stH','Верх стен склада',4.3,5.4], ['stDoor','Ширина двери',.8,3],
   ['Офис'], ['offW','Ширина вдоль торца',3,7.5], ['offD','Глубина от торца',3,20], ['offG','Высота стекла',2,2.8], ['offH','Верх офиса',2.6,3.6],
 ];
-// camera solutions fitted to the photos (position, view direction, focal length and principal point in photo pixels)
+// camera solutions fitted to the photos (position, view direction, focal length and principal point in photo pixels). Refitted to the
+// owner's roof heights (6.69–7.59 m): frames, columns and floor line up only if the photos are stretched ~16 % upright (fy < f)
 const PHOTOS = {
-  p1:{src:'photos/1.webp',w:1312,h:1199,f:660,cx:656,cy:800.8,pos:[9.154,0.946,5.524],yaw:3.0307,cabin:false,tires:false,door:null,
+  p1:{src:'photos/1.webp',w:1312,h:1199,f:658.2,fy:564.0,cx:656.0,cy:804.6,pos:[9.133,1.050,5.528],yaw:3.0309,cabin:false,tires:false,door:null,
       hint:'Ракурс фото 1. Ползунок ниже смешивает фото и модель. На этом снимке санблока и станков ещё нет, поэтому они скрыты.'},
-  p2:{src:'photos/2.webp',w:1086,h:1448,f:692.6,cx:543,cy:692.6,pos:[5.780,1.698,-0.244],yaw:2.0878,cabin:false,tires:false,door:'open',
+  p2:{src:'photos/2.webp',w:1086,h:1448,f:685.8,fy:591.5,cx:546.7,cy:692.1,pos:[5.781,1.994,-0.186],yaw:2.0960,cabin:false,tires:false,door:'open',
       hint:'Ракурс фото 2: вид вдоль зала из проёма ворот. Все девять рам совпадают с фото, по ним проверен шаг 5 м и длина 40 м.'},
-  p3:{src:'photos/3.webp',w:1086,h:1448,f:557,cx:543,cy:770.5,pos:[5.575,1.1,4.251],yaw:-2.652,cabin:true,tires:false,door:0.9,
+  p3:{src:'photos/3.webp',w:1086,h:1448,f:556.3,fy:476.5,cx:542.1,cy:771.8,pos:[5.587,1.272,4.208],yaw:-2.6602,cabin:true,tires:false,door:0.9,
       hint:'Ракурс фото 3, совпадение примерное. Линии санблока на этом фото сходятся не туда, куда линии стен: похоже, он вставлен в снимок.'},
-  p4:{src:'photos/4.webp',w:1448,h:1086,f:660,cx:659,cy:800.8,pos:[9.154,0.946,5.524],yaw:3.0307,cabin:true,tires:true,door:null,
+  p4:{src:'photos/4.webp',w:1448,h:1086,f:658.2,fy:564.0,cx:659.0,cy:804.6,pos:[9.133,1.050,5.528],yaw:3.0309,cabin:true,tires:true,door:null,
       hint:'Фото 4 — это фото 1 с дорисованной зоной. Слева и по центру снимок совпадает с моделью, правый пролёт на нём растянут. Станки на картинке примерно в 1,5 раза крупнее настоящих, в модели они в реальном размере.'},
 };
 const HINTS = {
@@ -278,7 +350,8 @@ const HINTS = {
   st1:'Первый этаж склада без второго этажа: стеллажи с запчастями, бочки для ветоши, аэрозолей и мусора, два еврокуба по 1000 л под масло и грязь. По центру столб 200 × 200, на нём брус 100 × 200 поперёк склада, от него к поперечной стене и к дальнему торцу балки 50 × 120 через 400 мм.',
   cabtop:'Санблок без крыши, сверху: три прямые комнаты от входа до задней стены. Слева туалет, по центру умывальная со входом, справа электрощитовая.',
   office:'Офис справа от ворот, 7,5 × 10 м. Стена от ворот: 0,75 белой + дверной блок 1,15 + 7,35 м стекла + 0,75 белой; фасад: 0,75 + 6 м стекла + 0,75; стена вдоль продольной — глухая. Рама алюминиевая 35 мм, секции стекла одинаковые. По высоте: профиль 35 + стекло 2500 + профиль 35 = 2,57 м до потолка, верх офиса 2,87 м. Дверь стеклянная, на всю высоту рамы, без фрамуги.',
-  offtop:'Офис без крыши и потолка, сверху: на столбе 200 × 200 лежит брус 100 × 200 от стены до стены, от него к торцу с воротами и к фасаду идут балки 50 × 120 с шагом 400 мм. Стена офиса начинается в 0,14 м от стойки торца, стойка — в 0,62 м от ворот.',
+  detail:'Детейлинг-зона со стороны офиса, напротив двухстоечного подъёмника: каркас из чёрной профильной трубы 100 × 100, 6,6 × 4,6 м, высота 3,0 м. По бокам прозрачные ПВХ-шторы на направляющих, спереди шторы подвязаны к стойкам, сзади чёрная стенка с полкой, тумбами, пылесосом и тележкой. Потолка нет, свет падает с «сот» над зоной; на каждой стойке вертикальный светильник. Зону можно перетаскивать.',
+  offtop:'Офис сверху без крыши, потолка и балок: ТВ в правом углу фасадной стены, П-образный диван напротив, дверь на улицу и окно с барным столом для гостей под ним, кофейный уголок слева от ТВ, стол менеджера в заднем правом углу, полки с модельками в заднем левом. Мебель можно перетаскивать. Балки перекрытия включаются галочкой «Балки офиса».',
   wb220:'NORTEC WB220L: вал и кожух справа, кожух поднят, педаль у основания. Колесо садится на вал лицом к оператору.',
 };
 
@@ -424,7 +497,7 @@ const ridgeH = ()=>P.H+tanP()*P.W/2;
 
 // ---------- the hall ----------
 function buildFrames(){
-  const {W,H,bay,bays}=P, Lh=L(), d=.36;
+  const {W,H,bay,bays}=P, Lh=L(), d=.39;                             // owner's drawings: 6.30 m under the rafters at the walls, 7.20 m at the ridge
   const RF=roofFrame=new THREE.Group(); G.add(RF);       // rafters and roof bracing hide together with the roof
   for(let k=0;k<=bays;k++){
     const z = k===0?0.09:k===bays?Lh-0.09:k*bay;                    // end columns stand against the end walls
@@ -436,7 +509,7 @@ function buildFrames(){
     ibeam(M.steel,V(0.02,yD(0.02)-d/2,z),ridge,d,.17,V(0,1,0),RF);
     ibeam(M.steel,ridge,V(W-0.02,yD(W-0.02)-d/2,z),d,.17,V(0,1,0),RF);
     for(const s of [1,-1]){                                      // eave haunches
-      const x0=s>0?.43:W-.43, x1=s>0?1.85:W-1.85, y0=yD(x0)-d, y1=yD(x1)-d, hh=.42;
+      const x0=s>0?.43:W-.43, x1=s>0?1.85:W-1.85, y0=yD(x0)-d, y1=yD(x1)-d, hh=.34;   // lowest point at the columns about 6.0 m
       const sh=new THREE.Shape([new THREE.Vector2(x0,y0),new THREE.Vector2(x1,y1),new THREE.Vector2(x0,y0-hh)]);
       const m=mesh(keep(new THREE.ExtrudeGeometry(sh,{depth:.011,bevelEnabled:false})),M.steel,RF); m.position.z=z-.0055;
       bar(M.steel,V(x0,y0-hh,z),V(x1,y1,z),.016,.17,V(0,1,0),RF);
@@ -459,24 +532,51 @@ function buildFrames(){
 }
 
 function endWallShape(pts){ return new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1]))); }
+function gateOpenings(){   // owner's photos: right of the gate, between the first two posts, an anthracite door and a two-sash window beside it
+  const a=P.doorX+P.doorW+.695, b=P.W-(P.doorX-.35), x0=a+.17, x1=b-.17, dw=Math.min(.98,(x1-x0)*.4), d1=x0+dw, w0=d1+.06, w1=Math.min(x1,w0+1.42);
+  return {door:[x0,d1,2.2], win:[w0,w1,.82,2.22], ok:x1-x0>1.6 && P.doorH>=P.band};
+}
+Object.assign(M,{ alAnth: std(0x26292d,{roughness:.42,metalness:.4}), alDark: std(0x17191c,{roughness:.5,metalness:.3}) });
+function buildGateOpenings(){
+  const o=gateOpenings(); if(!o.ok) return; const {door:[a0,a1,ah],win:[b0,b1,c0,c1]}=o, f=.065, zc=-.06, A=M.alAnth;
+  for(const x of [a0+f/2,a1-f/2]) box(A,f,ah,.13,x,ah/2,zc,G); box(A,a1-a0,f,.13,(a0+a1)/2,ah-f/2,zc,G);   // door frame
+  const l0=a0+f, l1=a1-f, lh=ah-f-.01, lc=(l0+l1)/2; box(A,l1-l0,lh,.06,lc,lh/2+.005,zc,G);               // flat leaf
+  for(const s of [-1,1]){ const z=zc+s*.031, i=.09;                                                        // inset panel line, lever and lock on the left
+    for(const [w,h,x,y] of [[l1-l0-2*i,.012,lc,i],[l1-l0-2*i,.012,lc,lh-i],[.012,lh-2*i,l0+i,lh/2],[.012,lh-2*i,l1-i,lh/2]]) box(M.alDark,w,h,.004,x,y,z,G,false);
+    box(M.alDark,.035,.035,.03,l0+.06,1.05,zc+s*.045,G,false); box(M.alDark,.14,.02,.022,l0+.12,1.05,zc+s*.065,G,false);
+    box(M.chrome,.018,.032,.008,l0+.06,.96,zc+s*.034,G,false); }
+  for(const x of [b0+f/2,b1-f/2]) box(A,f,c1-c0,.13,x,(c0+c1)/2,zc,G);                                     // window frame
+  for(const y of [c0+f/2,c1-f/2]) box(A,b1-b0,f,.13,(b0+b1)/2,y,zc,G);
+  const mx=(b0+b1)/2, sf=.055; box(A,.08,c1-c0-2*f,.13,mx,(c0+c1)/2,zc,G);
+  for(const [s0,s1] of [[b0+f,mx-.04],[mx+.04,b1-f]]){                                                     // two sashes
+    for(const x of [s0+sf/2,s1-sf/2]) box(A,sf,c1-c0-2*f,.08,x,(c0+c1)/2,zc,G);
+    for(const y of [c0+f+sf/2,c1-f-sf/2]) box(A,s1-s0,sf,.08,(s0+s1)/2,y,zc,G);
+    box(M.glass,s1-s0-2*sf,c1-c0-2*f-2*sf,.01,(s0+s1)/2,(c0+c1)/2,zc,G,false); }
+  box(M.alDark,.022,.13,.03,mx+.07,(c0+c1)/2,zc+.06,G,false);                                              // handle on the opening sash
+  box(A,b1-b0+.06,.03,.07,(b0+b1)/2,c0-.015,-.15,G);                                                      // outside sill
+}
 function buildEndWall(zIn, withDoor){
   const {W,H,band}=P, top=[[W,H+0.12],[W/2,ridgeH()+0.12],[0,H+0.12]];
-  const d0=P.doorX, d1=P.doorX+P.doorW, dh=P.doorH, sgn=zIn<1?-1:1;
+  const d0=P.doorX, d1=P.doorX+P.doorW, dh=P.doorH, sgn=zIn<1?-1:1, go=gateOpenings();
   const pieces=[];
   if(withDoor){
-    if(dh>=band){ pieces.push([M.black,[[0,0],[d0,0],[d0,band],[0,band]]],[M.black,[[d1,0],[W,0],[W,band],[d1,band]]],
-                              [M.liner,[[0,band],[d0,band],[d0,dh],[d1,dh],[d1,band],[W,band],...top]]); }
+    if(dh>=band){ const right=go.ok ? [[d1,0],[go.door[0],0],[go.door[0],go.door[2]],[go.door[1],go.door[2]],[go.door[1],0],[W,0],[W,band],[d1,band]] : [[d1,0],[W,0],[W,band],[d1,band]];
+      const [b0,b1,c0,c1]=go.win;
+      pieces.push([M.black,[[0,0],[d0,0],[d0,band],[0,band]]],[M.black,right,go.ok?[[[b0,c0],[b1,c0],[b1,c1],[b0,c1]]]:null],
+                  [M.liner,[[0,band],[d0,band],[d0,dh],[d1,dh],[d1,band],[W,band],...top]]); }
     else { pieces.push([M.black,[[0,0],[d0,0],[d0,dh],[d1,dh],[d1,0],[W,0],[W,band],[0,band]]],[M.liner,[[0,band],[W,band],...top]]); }
   } else pieces.push([M.black,[[0,0],[W,0],[W,band],[0,band]]],[M.liner,[[0,band],[W,band],...top]]);
-  for(const [mat,pts] of pieces){
-    const m=mesh(keep(new THREE.ExtrudeGeometry(endWallShape(pts),{depth:.12,bevelEnabled:false})),[mat,M.ext],G,false);
+  for(const [mat,pts,holes] of pieces){
+    const sh=endWallShape(pts); if(holes) for(const h of holes) sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1]))));
+    const m=mesh(keep(new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false})),[mat,M.ext],G,false);
     m.position.z = sgn<0 ? zIn-0.12 : zIn;
   }
+  if(withDoor && sgn<0) buildGateOpenings();
   // girts, posts and bracing on the inside face
   const zf = zIn + (sgn<0?0.06:-0.06), zp = zIn + (sgn<0?0.1:-0.1);
   const posts = (withDoor ? [1.4, d0-0.35, d1+0.695, W-(d0-0.35), W-1.4] : [W/3, 2*W/3])     // post right of the gate starts 0.62 m from it (owner)
     .filter((x,i,a)=>a.findIndex(y=>Math.abs(y-x)<0.3)===i);                                 // mirror the corner posts on wide walls
-  for(const x of posts) if(x>0.5 && x<W-0.5) ibeam(M.steel,V(x,0,zp),V(x,yD(x)-0.37,zp),.2,.15,V(0,0,1));
+  for(const x of posts) if(x>0.5 && x<W-0.5) ibeam(M.steel,V(x,0,zp),V(x,yD(x)-0.40,zp),.2,.15,V(0,0,1));
   const girt=(xa,xb,y)=>{ if(xb-xa>0.2) bar(M.steel,V(xa,y,zf),V(xb,y,zf),.15,.06); };
   const gy=band+0.08, gy2=Math.min(4.8,P.H-0.6);
   if(withDoor){ girt(0.3,d0-0.42,gy); girt(d1+0.42,W-0.3,gy); if(gy2>dh+0.25) girt(0.3,W-0.3,gy2); else { girt(0.3,d0-0.42,gy2); girt(d1+0.42,W-0.3,gy2);}
@@ -608,7 +708,7 @@ function placeDoor(){
     sg.position.set(cx,(a[0]+b[0])/2,(a[1]+b[1])/2); sg.rotation.x=Math.atan2(b[1]-a[1],b[0]-a[0]); });
 }
 
-let cabinGroup, cabinLight, cabRoofGroup, cabLeaves=[], behindCabin;
+let cabinGroup, cabinLight, cabRoofGroup, cabLeaves=[], behindCabin, cabPanel=null;
 function placeCabDoors(){ for(const p of cabLeaves) p.rotation.y=P.cabRoof?0:1.05; }   // doors swing open when the roof is off
 function buildCabin(){
   const g=cabinGroup=new THREE.Group();
@@ -663,6 +763,7 @@ function buildCabin(){
   box(M.mirror,.35,.45,.01,ix0+1.25,1.32,iz1-.005,g);
   const ze=(iz0+lz0-pt/2)/2;                                                                    // electrical room: boards on the walls, cable tray
   box(M.ebox,.55,.8,.14,ix0+.95,1.4,iz0+.07,g); box(M.yellow,.06,.06,.005,ix0+.95,1.62,iz0+.142,g,false);
+  cabPanel=new THREE.Object3D(); cabPanel.position.set(ix0+.95,1.8,iz0+.07); g.add(cabPanel);          // main board: the wiring starts at its top
   box(M.ebox,.4,.55,.12,ix0+.35,1.45,iz0+.06,g); box(M.yellow,.05,.05,.005,ix0+.35,1.6,iz0+.122,g,false);
   box(M.ebox,.14,.7,.5,.07,1.35,ze,g); box(M.yellow,.005,.05,.05,.142,1.55,ze,g,false);         // board on the black wall itself
   box(M.galv,inD-.1,.05,.2,(ix0+ix1)/2,2.25,iz0+.12,g); box(M.galv,.2,.05,rw-.1,.12,2.25,ze,g);
@@ -682,8 +783,223 @@ function buildCabin(){
 }
 
 // ---------- office on the gate wall right of the gate: a П of white panels and glass (owner's figures) ----------
-let officeGroup, offRoofGroup, offFrameDims;
+let officeGroup, offRoofGroup, offFrameDims, offBeamGroup;
 const offBox=()=>{ const a=P.doorX+P.doorW+.38, b=Math.min(a+P.offW,P.W-.44), d=Math.min(P.offD,L()-2); return {a,b,d}; };   // wall 0.14 m short of the post 0.62 m right of the gate
+// ---------- office interior (owner's brief), AMX Performance colours: black, gold, red ----------
+// Facing the facade (gate) wall from inside: 70″ TV on a low unit in the right corner, U-sofa opposite with its back on the post
+// line, coffee corner left of the TV, manager's L-desk in the back-right corner (chair in the corner), model-car shelves
+// in the back-left corner, the timber post clad in black with gold light lines, the logo on the plain long wall.
+Object.assign(M,{
+  ofBlack: std(0x141518,{roughness:.6}), ofGraph: std(0x2b2d32,{roughness:.7}), ofWall: std(0x1d1e22,{roughness:.85}),
+  ofGold: std(0xd89743,{roughness:.32,metalness:.65}), ofLed: std(0xf9cd74,{emissive:0xf9cd74,emissiveIntensity:1.1,roughness:.4}),
+  ofRed: std(0xf50619,{roughness:.45}), ofSofa: std(0x3a3c42,{roughness:.92}), ofStone: std(0xe9e5dd,{roughness:.3}),
+  ofRug: std(0x26272b,{roughness:.95}), ofTv: std(0x07080a,{roughness:.25,metalness:.3}), ofLeather: std(0x111214,{roughness:.45}),
+  ofFridge: std(0xfff4dc,{emissive:0xfff1d6,emissiveIntensity:.8}), ofLeaf: std(0x2f7d3b,{roughness:.8}),
+  ofShell: std(0x17181a,{roughness:.6,side:THREE.DoubleSide}),
+  ofWalnut: std(0xffffff,{roughness:.5,map:(()=>{ const c=document.createElement('canvas'); c.width=512; c.height=128; const g=c.getContext('2d');   // walnut, grain along the top
+    g.fillStyle='#6a4630'; g.fillRect(0,0,512,128); let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    for(let i=0;i<70;i++){ g.strokeStyle=`rgba(${rnd()<.5?'40,24,14':'140,98,66'},${.15+rnd()*.25})`; g.lineWidth=.5+rnd()*2; g.beginPath(); const y=rnd()*128; g.moveTo(0,y);
+      for(let x=64;x<=512;x+=64) g.lineTo(x,y+Math.sin(x/90+i)*3+(rnd()-.5)*2); g.stroke(); }
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })()}),
+  ofMarble: std(0xffffff,{roughness:.22,map:(()=>{ const c=document.createElement('canvas'); c.width=1024; c.height=256; const g=c.getContext('2d');   // white marble, grey veins
+    g.fillStyle='#f1efea'; g.fillRect(0,0,1024,256); let sd=11; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    for(let v=0;v<9;v++){ g.strokeStyle=v%4?'rgba(120,120,125,.35)':'rgba(176,140,90,.4)'; g.lineWidth=.6+rnd()*2.2; g.beginPath(); let x=rnd()*1024, y=rnd()*256; g.moveTo(x,y);
+      for(let k=0;k<6;k++){ x+=120+rnd()*160; y+=(rnd()-.5)*140; g.quadraticCurveTo(x-80,y+(rnd()-.5)*90,x,y); } g.stroke(); }
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })()}),
+  ofBottle: [std(0x5a2a10,{roughness:.2}),std(0x2c6b2f,{roughness:.2}),std(0xc9a227,{roughness:.2}),std(0x8a1020,{roughness:.2}),std(0xdde3e6,{roughness:.15})],
+});
+const AMX={main:"M-0.3 1923 1460.3 -1.4 2506.5 1082.7 3546 5.5V1923H3261V844.9L2505 1628.3L1461 546.5L944.5 1227H1547.6L1747.2 1521H721.4L416.3 1923ZM3645.3 0H4037.8L5422.4 1923H5029.9L4553.1 1260.8L4072.6 1923H3668.9L4352.5 982.2Z",red:"M5066.2 0H5468.1L4856.3 843L4655.9 564.7ZM1459.3 810.9 1487.3 774.1 2593.8 1923H2195Z",text:[[0.0,"M-0 -0H272C290.8 -0 306 15.2 306 34V127C306 145.8 290.8 161 272 161H66V233H-0ZM66 57V108H230C235.5 108 240 103.5 240 98V67C240 61.5 235.5 57 230 57Z"],[357.76,"M0 -0H287V57H66V86H276V140H66V174H287V233H0Z"],[698.51,"M-0 -0H275C293.8 -0 309 15.2 309 34V127C309 145.8 293.8 161 275 161H265.2L309 207.1V233H260.6L192.2 161H66V233H-0ZM66 57V108H233C238.5 108 243 103.5 243 98V67C243 61.5 238.5 57 233 57Z"],[1066.27,"M0 -0H284V57H66V94H273V146H66V233H0Z"],[1393.02,"M50 -0H274C301.6 -0 324 22.4 324 50V183C324 210.6 301.6 233 274 233H50C22.4 233 -0 210.6 -0 183V50C-0 22.4 22.4 -0 50 -0ZM86 58C75 58 66 67 66 78V153C66 164 75 173 86 173H238C249 173 258 164 258 153V78C258 67 249 58 238 58Z"],[1775.78,"M-0 -0H270C288.8 -0 304 15.2 304 34V127C304 145.8 288.8 161 270 161H262.1L304 205.1V233H257.5L189.1 161H66V233H-0ZM66 57V108H228C233.5 108 238 103.5 238 98V67C238 61.5 233.5 57 228 57Z"],[2140.53,"M-0 -0H69L179 116L289 -0H358V233H292V90L179 203L66 90V233H-0Z"],[2542.29,"M140 -0H220L363.3 233H287.3L258.4 186H101.6L72.7 233H-3.3ZM180 58.5 134.2 133H225.8Z"],[2941.04,"M0 -0H73L258 149.2V-0H324V233H258V204L66 77.7V233H0Z"],[3317.8,"M50 -0H271C298.6 -0 321 22.4 321 50V91H255V78C255 67 246 58 235 58H86C75 58 66 67 66 78V153C66 164 75 173 86 173H235C246 173 255 164 255 153V136H321V183C321 210.6 298.6 233 271 233H50C22.4 233 0 210.6 0 183V50C0 22.4 22.4 -0 50 -0Z"],[3692.55,"M0 -0H289V57H66V86H278V140H66V174H289V233H0Z"]]};
+function amxLogo(g,w,h,bg){   // the owner's logo from its SVG paths (viewBox -150 -150 5722 2746)
+  if(bg){ g.fillStyle=bg; g.fillRect(0,0,w,h); }
+  const s=Math.min(w/5722,h/2746.06)*.92, ox=(w-5722*s)/2+150*s, oy=(h-2746.06*s)/2+150*s;
+  const grad=(y1,stops)=>{ const gr=g.createLinearGradient(0,0,0,y1); stops.forEach(([o,c])=>gr.addColorStop(o,c)); return gr; };
+  g.save(); g.translate(ox,oy); g.scale(s,s);
+  g.fillStyle=grad(1923,[[0,'#FDE698'],[.22,'#F9CD74'],[.48,'#D89743'],[.72,'#BD7A33'],[1,'#6F441A']]); g.fill(new Path2D(AMX.main));
+  g.fillStyle='#F50619'; g.fill(new Path2D(AMX.red));
+  g.translate(0,2128.76); g.scale(1.361781,1.361781); g.fillStyle=grad(233,[[0,'#FDE698'],[.4,'#F9CD74'],[.75,'#D89743'],[1,'#BD7A33']]);
+  for(const [tx,d] of AMX.text){ g.save(); g.translate(tx,0); g.fill(new Path2D(d)); g.restore(); }
+  g.restore();
+}
+const OFTEX={};
+function ofTex(key,w,h,draw){ if(OFTEX[key]) return OFTEX[key];
+  const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=aniso; return OFTEX[key]=t; }
+const ofGlow=(key,w,h,draw)=>new THREE.MeshBasicMaterial({map:ofTex(key,w,h,draw),transparent:true,toneMapped:false});   // self-lit: TV screen, neon
+function modelCar(par,x,y,z,ry,mat){   // 1:24-ish model on a shelf
+  const c=new THREE.Group(); c.position.set(x,y,z); c.rotation.y=ry; par.add(c);
+  box(mat,.2,.035,.085,0,.03,0,c); box(mat,.1,.03,.074,-.015,.062,0,c); box(M.ofTv,.102,.018,.076,-.015,.064,0,c,false);
+  for(const sx of [-.062,.062]) for(const sz of [-.042,.042]) cyl(M.rubber,.017,.012,sx,.017,sz,'z',c,10);
+}
+function buildOfficeInterior(g,ix0,ix1,iz1,gh,pc){
+  // facade wall finished black with a gold light line under the ceiling; the logo on the plain long wall
+  const fx0=Math.max(ix0,P.doorX+P.doorW+.62+.15);                                          // clear of the gate-wall post
+  const fw=(x0,x1,y0,y1)=>{ if(x1-x0>.005 && y1-y0>.005) box(M.ofWall,x1-x0,y1-y0,.02,(x0+x1)/2,(y0+y1)/2,.012,g); }, go=gateOpenings();
+  if(go.ok && go.door[0]>fx0-.01 && go.win[1]<ix1){ const [a0,a1,ah]=go.door, [b0,b1,c0,c1]=go.win;     // finish round the door and the window
+    fw(fx0,a0,0,gh); fw(a0,a1,ah,gh); fw(a1,b0,0,gh); fw(b0,b1,0,c0); fw(b0,b1,c1,gh); fw(b1,ix1,0,gh);
+    box(M.ofBlack,b1-b0+.06,.03,.16,(b0+b1)/2,c0-.015,.08,g); }                                       // inside sill
+  else fw(fx0,ix1,0,gh);
+  box(M.ofLed,ix1-fx0,.02,.02,(fx0+ix1)/2,gh-.06,.03,g,false);
+  const lz=Math.min(iz1-2.6,6.4), logo=decalMat('amxLogo',2048,984,(c,w,h)=>amxLogo(c,w,h,'#141518'));
+  box(M.ofBlack,.03,1.25,2.5,ix1-.015,1.65,lz,g); decal(logo,2.36,1.13,g,ix1-.032,1.65,lz,-Math.PI/2);
+  for(const [h2,d2,y,z] of [[.015,2.5,1.03,lz],[.015,2.5,2.27,lz],[1.25,.015,1.65,lz-1.25],[1.25,.015,1.65,lz+1.25]]) box(M.ofLed,.02,h2,d2,ix1-.035,y,z,g,false);
+
+  // steel posts of the gate wall inside the office: found in the frame, clad as black pilasters; furniture goes in the bays between
+  const xs=[], bb=new THREE.Box3(); G.updateMatrixWorld(true);
+  G.traverse(m=>{ if(!m.isMesh || m.parent===g) return; bb.setFromObject(m);
+    if(bb.min.z>-.05 && bb.max.z<.3 && bb.min.y<.2 && bb.max.y>gh && bb.max.x-bb.min.x<.3 && bb.max.x>ix0-.25 && bb.min.x<ix1) xs.push((bb.min.x+bb.max.x)/2); });
+  const posts=[]; xs.sort((a,b)=>a-b).forEach(x=>{ if(!posts.length || x-posts[posts.length-1]>.3) posts.push(x); });
+  g.userData.posts=posts;
+  for(const x of posts){ box(M.ofBlack,.3,gh,.27,x,gh/2,.135,g); for(const s2 of [-1,1]) box(M.ofLed,.012,gh-.12,.012,x+s2*.15,gh/2,.27,g,false); }
+  const edges=[ix0,...posts.flatMap(x=>[x-.15,x+.15]),ix1], bays=[]; for(let i=0;i<edges.length;i+=2) if(edges[i+1]-edges[i]>.3) bays.push([edges[i]+.03,edges[i+1]-.03]);
+  const tvBay=[...bays].reverse().find(([a,b])=>b-a>=2.3)||bays[bays.length-1];
+  // timber post clad in black, gold light lines on the corners, red racing band
+  const [px,pz]=pc;
+  box(M.ofBlack,.32,gh,.32,px,gh/2,pz,g); box(M.ofRed,.326,.07,.326,px,1.0,pz,g);
+  for(const sx of [-1,1]) for(const sz of [-1,1]) box(M.ofLed,.014,gh-.12,.014,px+sx*.16,gh/2,pz+sz*.16,g,false);
+
+  // TV unit in the right corner of the facade wall: low unit, 70″ TV on its stand, soundbar
+  const tx=Math.min(tvBay[1]-.82,ix1-.82), tv=new THREE.Group();
+  box(M.ofBlack,1.44,.07,.34,tx,.035,.26,tv); box(M.ofLed,1.42,.01,.01,tx,.07,.43,tv,false);
+  box(M.ofGraph,1.6,.4,.44,tx,.27,.28,tv); box(M.ofGold,1.5,.012,.01,tx,.44,.505,tv);
+  for(const u of [-.4,0,.4]) box(M.eqGap,.006,.36,.004,tx+u,.27,.502,tv);
+  box(M.ofBlack,.42,.02,.22,tx,.48,.22,tv); box(M.ofBlack,.06,.1,.03,tx,.54,.17,tv);
+  box(M.ofTv,1.57,.91,.03,tx,1.045,.17,tv);
+  decal(ofGlow('amxTv',1024,576,(c,w,h)=>{ const gr=c.createRadialGradient(w/2,h/2,10,w/2,h/2,w*.7); gr.addColorStop(0,'#24262b'); gr.addColorStop(1,'#050506');
+    c.fillStyle=gr; c.fillRect(0,0,w,h); c.save(); c.translate(w*.2,h*.22); amxLogo(c,w*.6,h*.56); c.restore(); }),1.53,.86,tv,tx,1.045,.1865,0);
+  box(M.ofBlack,1.0,.065,.09,tx,.505,.38,tv);
+  // office sockets (owner's go-ahead): each piece of furniture says where its sockets go; the wiring snaps them to the wall
+  // and feeds them from the office board. wall: f outer wall, l long plain wall, r solid piece of the hall-side glazing
+  tv.userData.outlets=[{p:V(tx,.65,0),wall:'f',fr:[['s','s'],['s','s'],['r']],line:4,name:'за ТВ, спрятаны за экраном'}];
+  movable('ofTv','ТВ 70″ на тумбе',tv,tx,.3,g);
+
+  // U-sofa facing the TV, back on the post line; rug and coffee table in the middle
+  const sf=new THREE.Group(), D=.95, sh=.44, bh=.82, zb=pz-.18, za=zb-2.25, xb=Math.min(ix1,tx+1.6), xa=xb-3.2, sc=(xa+xb)/2;
+  const rx0=sc-1.45, rx1=sc+1.45, rz0=zb-2.35, rz1=zb-.05;                                       // rug with a gold border
+  box(M.ofRug,rx1-rx0,.012,rz1-rz0,sc,.008,(rz0+rz1)/2,sf,false);
+  for(const [u0,u1,w0,w1] of [[rx0+.05,rx0+.09,rz0+.05,rz1],[rx1-.09,rx1-.05,rz0+.05,rz1],[rx0+.05,rx1-.05,rz0+.05,rz0+.09]]) box(M.ofGold,u1-u0,.014,w1-w0,(u0+u1)/2,.009,(w0+w1)/2,sf,false);
+  const seat=(x0,x1,z0,z1)=>{ box(M.ofBlack,x1-x0-.06,.08,z1-z0-.06,(x0+x1)/2,.04,(z0+z1)/2,sf); box(M.ofSofa,x1-x0,sh-.08,z1-z0,(x0+x1)/2,.08+(sh-.08)/2,(z0+z1)/2,sf); };
+  seat(xa,xb,zb-D,zb); seat(xa,xa+D,za,zb-D); seat(xb-D,xb,za,zb-D);
+  box(M.ofSofa,xb-xa,bh-sh,.22,sc,sh+(bh-sh)/2,zb-.11,sf);
+  for(const x of [xa+.11,xb-.11]) box(M.ofSofa,.22,bh-sh,zb-za-.22,x,sh+(bh-sh)/2,(za+zb-.22)/2,sf);
+  for(const x of [xa+D/2,xb-D/2]) box(M.ofSofa,D,.16,.2,x,sh+.08,za+.1,sf);                    // low arms at the open ends
+  for(let x=xa+D;x<xb-D-.1;x+=.65) box(M.eqGap,.006,.006,D-.3,x,sh+.002,zb-D/2-.08,sf,false);   // cushion seams
+  box(M.ofGold,xb-xa-.1,.012,.012,sc,.085,zb-D-.005,sf,false);                                  // gold piping on the plinth
+  for(const [x,z,m,r] of [[xa+.55,zb-.32,M.ofRed,0],[sc,zb-.32,M.ofGold,0],[xb-.55,zb-.32,M.ofRed,0],[xa+.32,za+.75,M.ofGold,Math.PI/2],[xb-.32,za+.75,M.ofGold,Math.PI/2]]){
+    const c=box(m,.46,.42,.13,x,sh+.22,z,sf); c.rotation.y=r; c.rotation.x=r?0:-.25; if(r) c.rotation.z=x<sc?.25:-.25; }
+  box(M.ofBlack,.95,.04,.5,sc,.4,za+.78,sf); box(M.ofGold,.95,.012,.5,sc,.425,za+.78,sf,false);    // coffee table, gold top edge
+  for(const sx of [-.44,.44]) box(M.ofGold,.025,.38,.45,sc+sx,.19,za+.78,sf);
+  sf.userData.outlets=[{p:V(xb,.95,(za+zb-D)/2),wall:'l',fr:[['s','s','u']],line:4,name:'над спинкой дивана'}];
+  movable('ofSofa','П-образный диван',sf,sc,zb-1.2,g);
+
+  // coffee corner as in the owner's photo: black cabinet with a white marble top, open oak shelves on the left, two doors and
+  // three drawers; on top an espresso machine with milk jugs and canisters, a cup station, a caddy, a small topiary and a tall plant
+  // the bay left of the TV now has the outside door and window, so the corner shares the TV bay, between the post and the TV unit
+  const bx1=tx-.88, bx0=Math.max(tvBay[0]+.02,bx1-2.4), bw=bx1-bx0, bc=(bx0+bx1)/2, br=new THREE.Group(), wide=bw>=2.2;
+  const ct=.03, kh=.88, cd=.6, ty=kh+.045, ox1=bx0+bw*.38, dx1=ox1+bw*.37;                       // carcass, top level, open part, doors
+  box(M.ofBlack,bw-.1,.08,cd-.08,bc,.04,cd/2-.02,br);                                            // recessed plinth
+  for(const x of [bx0+ct/2,ox1,bx1-ct/2]) box(M.ofBlack,ct,kh-.08,cd,x,.08+(kh-.08)/2,cd/2,br);  // sides and divider
+  box(M.ofBlack,bw,.03,cd,bc,.095,cd/2,br); box(M.ofBlack,bw,.03,cd,bc,kh-.015,cd/2,br); box(M.ofBlack,bw,kh-.08,.02,bc,.08+(kh-.08)/2,.01,br);
+  const oc=(bx0+ct+ox1-ct/2)/2, ow=ox1-bx0-1.5*ct;                                               // open oak shelves
+  box(M.wood,ow,kh-.14,.012,oc,.11+(kh-.14)/2,.026,br); for(const y of [.125,.5]) box(M.wood,ow,.03,cd-.05,oc,y,cd/2,br);
+  const ns=wide?3:2;
+  for(let i=0;i<ns;i++){ const x=oc+(i-(ns-1)/2)*ow/(ns+.5); for(let k=0;k<(i===1?6:8);k++) cyl(M.ceramic,i===1?.085:.1,.016,x,.517+k*.018,.32,'y',br,20); }   // plates and bowls
+  for(let i=0;i<ns;i++){ const x=oc-ow*.38+i*.15; box(M.ply,.12,.09,.12,x,.185,.38,br); mesh(keep(new THREE.SphereGeometry(.075,12,9)),M.ofLeaf,br).position.set(x,.27,.38); }   // herb boxes
+  cyl(M.eqHandle,.06,.22,oc+ow*.36,.25,.36,'y',br,16); cyl(M.ofBlack,.03,.04,oc+ow*.36,.38,.36,'y',br,12);                      // steel jug
+  const dw2=(dx1-ox1-ct/2)/2;                                                                     // two doors, three drawers, silver handles
+  for(let i=0;i<2;i++){ const x=ox1+ct/2+dw2*(i+.5); box(M.ofGraph,dw2-.006,kh-.13,.02,x,.105+(kh-.13)/2,cd+.01,br); box(M.eqHandle,.12,.012,.02,x,kh-.1,cd+.03,br); }
+  const rw=bx1-ct-dx1, rx=dx1+rw/2, rh=(kh-.13)/3;
+  for(let k=0;k<3;k++){ const y=.105+rh*(k+.5); box(M.ofGraph,rw-.006,rh-.006,.02,rx,y,cd+.01,br); box(M.eqHandle,.12,.012,.02,rx,y+rh/2-.06,cd+.03,br); }
+  box(M.ofMarble,bw+.03,.045,cd+.03,bc,kh+.0225,(cd+.03)/2,br);                                   // marble top
+  const em=wide?bx0+bw*.27:bx0+.3;                                                               // espresso machine with gauges, portafilter, milk jugs
+  box(M.ofBlack,.46,.03,.4,em,ty+.015,.3,br); box(M.ofBlack,.42,.36,.36,em,ty+.21,.27,br); box(M.ofBlack,.42,.08,.42,em,ty+.35,.3,br);
+  for(const u of [-.12,-.05]) cyl(M.ceramic,.024,.01,em+u,ty+.35,.515,'z',br,16); box(M.eqScreen,.08,.04,.006,em+.07,ty+.35,.514,br,false);
+  box(M.eqHandle,.38,.012,.15,em,ty+.04,.44,br); for(const u of [-.08,.08]) cyl(M.eqHandle,.03,.04,em+u,ty+.26,.47,'y',br,14);
+  bar(M.ofBlack,V(em+.08,ty+.25,.47),V(em+.08,ty+.25,.6),.025,.025,V(0,1,0),br); cyl(M.eqHandle,.006,.14,em+.19,ty+.2,.47,'y',br,6);
+  for(const [x,z] of [[em-.08,.45],[em-.32,.42]]) cyl(M.eqHandle,.038,.09,x,ty+(z<.44?.045:.095),z,'y',br,14);
+  for(let i=0;i<3;i++){ const x=em-.1+i*.1; cyl(M.ceramic,.045,.12,x,ty+.45,.27,'y',br,16); box(M.ofBlack,.03,.04,.004,x,ty+.45,.316,br,false); }   // white canisters on top
+  const cs=wide?bx0+bw*.57:bx0+.78;                                                               // cup station: wire tray, white cups, glasses behind
+  box(M.eqHandle,.42,.01,.26,cs,ty+.03,.32,br); for(const sx of [-.2,.2]) for(const sz of [-.12,.12]) box(M.eqHandle,.01,.03,.01,cs+sx,ty+.015,.32+sz,br);
+  for(let r=0;r<2;r++) for(let i=0;i<4;i++) cyl(M.ceramic,.036,.13,cs-.135+i*.09,ty+.1,.38-r*.09,'y',br,14);
+  for(let i=0;i<5;i++) cyl(M.glass,.032,.13,cs-.16+i*.08,ty+.065,.16,'y',br,12);
+  if(wide){ const cy=bx0+bw*.74; box(M.ofBlack,.2,.12,.14,cy,ty+.06,.3,br);                        // caddy with spoons and a small chrome jug
+    for(let i=0;i<4;i++) cyl(M.eqHandle,.004,.16,cy-.06+i*.04,ty+.14,.3,'y',br,6); cyl(M.eqHandle,.045,.12,cy+.16,ty+.06,.32,'y',br,14);
+    const tp=bx0+.17;                                                                             // small topiary in a black pot
+    cyl(M.ofBlack,.085,.17,tp,ty+.085,.32,'y',br,18); cyl(M.wood,.01,.2,tp,ty+.27,.32,'y',br,6);
+    for(const [y,r] of [[.27,.085],[.37,.1],[.48,.08],[.57,.06]]) mesh(keep(new THREE.SphereGeometry(r,12,9)),M.ofLeaf,br).position.set(tp,ty+y,.32); }
+  const pp=bx1-(wide?.2:.17), pz2=.32;                                                             // tall leafy plant in a black pot
+  cyl(M.ofBlack,.15,.3,pp,ty+.15,pz2,'y',br,20);
+  for(let s=0;s<7;s++){ const a=s*2.4, h=.65+(s%3)*.15, end=V(pp+Math.cos(a)*.32,ty+.3+h,pz2+Math.sin(a)*.18), st=V(pp,ty+.3,pz2);
+    bar(M.ofLeaf,st,end,.012,.012,V(0,1,0),br);
+    for(let t=.35;t<1;t+=.13){ const p=st.clone().lerp(end,t), side=V(-Math.sin(a),0,Math.cos(a));
+      for(const sg of [-1,1]) bar(M.ofLeaf,p,p.clone().addScaledVector(side,sg*.09).add(V(0,.03,0)),.006,.04,V(0,1,0),br); } }
+  br.userData.outlets=[{p:V(Math.max(bx0+.05,em-.28),1.1,0),wall:'f',fr:[['s']],line:1,name:'слева от кофемашины',frame:'near'},   // owner: cable down the window frame next to the corner
+    {p:V((cs+.21+pp-.15)/2,1.12,0),wall:'f',fr:[['s','s']],line:2,name:'над столешницей, у чашек',frame:'near'}];
+  movable('ofBar','Кофейный уголок',br,bc,.3,g);
+  const pl=new THREE.Group(), plx=ix0+.32, plz=2.3;                                               // a tall plant by the glazing, just past the hall door
+  cyl(M.ofBlack,.2,.5,plx,.25,plz,'y',pl,20); cyl(M.ofGold,.205,.03,plx,.5,plz,'y',pl,20);
+  for(const [x,y,z,r] of [[0,1.0,0,.3],[.12,1.35,.05,.24],[-.1,1.55,-.04,.2],[.03,1.8,.02,.16]]) mesh(keep(new THREE.SphereGeometry(r,14,10)),M.ofLeaf,pl).position.set(plx+x,y,plz+z);
+  movable('ofPlant','Растение',pl,plx,plz,g);
+
+  // guest bar table under the window, left of the coffee corner (owner's photo): walnut top at 1.05 m on anthracite square-tube
+  // closed end frames joined by a floor rail; two bar stools with black shell seats on wire sled frames, facing the window
+  { const gw=go.ok?go.win:[ix0+.4,ix0+1.8], gt=new THREE.Group(), gl=Math.max(1.4,gw[1]-gw[0]), gx0=(gw[0]+gw[1])/2-gl/2, gx1=gx0+gl, gz0=.2, gz1=gz0+.6;
+    const gxc=(gx0+gx1)/2, gzc=(gz0+gz1)/2, th=1.05, tt=.035, tb=.05, A=M.alAnth;                  // back edge clear of the window sill
+    box(M.ofWalnut,gl,tt,gz1-gz0,gxc,th-tt/2,gzc,gt);
+    for(const x of [gx0+.06,gx1-.06]){
+      for(const z of [gz0+.06,gz1-.06]) box(A,tb,th-tt,tb,x,(th-tt)/2,z,gt);
+      box(A,tb,tb,gz1-gz0-.12,x,th-tt-tb/2,gzc,gt); box(A,tb,tb,gz1-gz0-.12,x,tb/2,gzc,gt); }
+    for(const z of [gz0+.06,gz1-.06]) box(A,gl-.12,tb*.8,tb*.6,gxc,th-tt-tb*.4,z,gt);                // rails under the top
+    box(A,gl-.12,tb,tb,gxc,tb/2,gzc,gt);                                                           // floor rail between the frames
+    box(M.ofGraph,.33,.012,.23,gxc+.2,th+.006,gzc-.04,gt); box(M.ofGraph,.33,.22,.012,gxc+.2,th+.115,gzc-.16,gt).rotation.x=-.25;   // laptop
+    cyl(M.ceramic,.04,.09,gxc-.3,th+.045,gzc-.05,'y',gt,16);                                       // mug
+    const mx=gxc-.12, mz=gz0+.1;                                                                   // power module set in the top: 2 × 230 V + USB-A + USB-C
+    box(M.eqHandle,.24,.006,.1,mx,th+.003,mz,gt,false);
+    for(const u of [-.07,.01]) box(M.eqGap,.045,.002,.045,mx+u,th+.0065,mz,gt,false);
+    box(M.eqGap,.014,.002,.006,mx+.08,th+.0065,mz-.015,gt,false); box(M.eqGap,.009,.002,.004,mx+.08,th+.0065,mz+.015,gt,false);
+    for(const x of [gx0+gl*.28,gx1-gl*.28]){
+      const c=new THREE.Group(), sh=.76; c.position.set(x,0,gz1+.1); c.rotation.y=Math.PI; gt.add(c);   // bar stool, seat 76 cm
+      box(M.ofShell,.44,.025,.42,0,sh-.07,0,c); box(M.ofLeather,.42,.05,.4,0,sh-.03,.01,c);
+      mesh(keep(new THREE.CylinderGeometry(.235,.215,.3,20,1,true,Math.PI-1.8,3.6)),M.ofShell,c).position.set(0,sh+.1,-.01);   // shell back wrapping round
+      for(const s2 of [-1,1]){
+        bar(M.ofBlack,V(s2*.21,.01,.25),V(s2*.21,.01,-.25),.012,.012,V(0,1,0),c);
+        bar(M.ofBlack,V(s2*.21,.01,.25),V(s2*.15,sh-.08,.13),.012,.012,V(0,0,1),c);
+        bar(M.ofBlack,V(s2*.21,.01,-.25),V(s2*.15,sh-.08,-.13),.012,.012,V(0,0,1),c);
+        bar(M.ofBlack,V(s2*.186,.3,.2),V(s2*.186,.3,-.2),.01,.01,V(0,1,0),c); }
+      bar(M.ofBlack,V(-.186,.3,.2),V(.186,.3,.2),.012,.012,V(0,1,0),c);                            // footrest
+      for(const z of [.13,-.13]) bar(M.ofBlack,V(-.15,sh-.08,z),V(.15,sh-.08,z),.01,.01,V(0,1,0),c); }
+    gt.userData.outlets=[{p:V(gxc,.3,0),wall:'f',fr:[['s']],line:3,name:'под окном у рамы со стороны угла, питает блок в столешнице',extra:'+ блок в столе: 2 розетки и USB',frame:'corner'}];   // owner: cable down the window frame nearest the corner
+    movable('ofGuest','Барный стол для гостей',gt,gxc,gzc+.2,g); }
+
+  // manager's L-desk in the back-right corner, chair in the corner facing the room
+  const dk=new THREE.Group(), ax0=ix1-1.96, ax1=ax0+.75, bz0=iz1-2.35, bz1=bz0+.7, dt=.75;
+  box(M.ofBlack,ax1-ax0,.04,iz1-.05-bz0,(ax0+ax1)/2,dt-.02,(bz0+iz1-.05)/2,dk);                  // leg along the long wall
+  box(M.ofBlack,ix1-.66-ax1,.04,bz1-bz0,(ax1+ix1-.66)/2,dt-.02,(bz0+bz1)/2,dk);                   // leg along the front
+  box(M.ofGold,.012,.04,iz1-.05-bz0,ax0-.006,dt-.02,(bz0+iz1-.05)/2,dk,false); box(M.ofGold,ix1-.66-ax0,.04,.012,(ax0+ix1-.66)/2,dt-.02,bz0-.006,dk,false);
+  box(M.ofBlack,ax1-ax0,dt-.04,.04,(ax0+ax1)/2,(dt-.04)/2,iz1-.07,dk); box(M.ofBlack,.04,dt-.04,bz1-bz0,ix1-.68,(dt-.04)/2,(bz0+bz1)/2,dk);
+  box(M.ofBlack,.04,dt-.04,bz1-bz0,ax0+.02,(dt-.04)/2,(bz0+bz1)/2,dk);
+  const mon=new THREE.Group(); mon.position.set(ax0+.38,dt,bz0+.38); mon.rotation.y=Math.PI/4; dk.add(mon);   // monitor on the corner, turned to the chair
+  box(M.ofTv,.62,.37,.03,0,.32,0,mon); box(M.ofBlack,.04,.14,.04,0,.08,-.03,mon); box(M.ofBlack,.22,.01,.16,0,.005,-.03,mon);
+  decal(ofGlow('amxMon',512,288,(c,w,h)=>{ c.fillStyle='#0b0c0e'; c.fillRect(0,0,w,h); c.save(); c.translate(w*.25,h*.25); amxLogo(c,w*.5,h*.5); c.restore(); }),.58,.33,mon,0,.32,.016,0);
+  box(M.ofGraph,.34,.015,.24,ax0+.42,dt+.008,iz1-.55,dk); box(M.ofGraph,.34,.01,.22,ax0+.36,dt+.12,iz1-.55,dk).rotation.z=1.2;   // laptop
+  cyl(M.ofGold,.07,.02,ix1-.85,dt+.01,bz0+.2,'y',dk,16); cyl(M.ofGold,.012,.4,ix1-.85,dt+.21,bz0+.2,'y',dk,8); box(M.ofGold,.18,.05,.08,ix1-.8,dt+.42,bz0+.2,dk);
+  const ch=new THREE.Group(), cx=ix1-.62, cz=iz1-.78; ch.position.set(cx,0,cz); ch.rotation.y=-3*Math.PI/4; dk.add(ch);   // executive chair
+  for(let k=0;k<5;k++){ const a=k*2*Math.PI/5; bar(M.ofBlack,V(0,.06,0),V(Math.sin(a)*.32,.04,Math.cos(a)*.32),.04,.05,V(0,1,0),ch); cyl(M.rubber,.03,.03,Math.sin(a)*.32,.03,Math.cos(a)*.32,'x',ch,10); }
+  cyl(M.eqHandle,.03,.36,0,.24,0,'y',ch,12); box(M.ofLeather,.54,.1,.52,0,.47,0,ch); box(M.ofRed,.5,.012,.48,0,.525,0,ch,false);
+  const bk=box(M.ofLeather,.52,.72,.1,0,.92,-.27,ch); bk.rotation.x=-.12; box(M.ofRed,.03,.6,.105,0,.92,-.265,ch).rotation.x=-.12;
+  for(const s of [-1,1]){ box(M.ofBlack,.05,.2,.05,s*.27,.6,.02,ch); box(M.ofLeather,.07,.04,.3,s*.27,.71,.02,ch); }
+  // no floor boxes (the slab cannot be chased): sockets on the solid piece behind the chair, a skirting duct along the glazing to the desk
+  dk.userData.outlets=[{p:V(ix1-.33,.3,iz1),wall:'r',fr:[['s','s'],['s','s']],up:[['r','r']],line:3,name:'в простенке за креслом',duct:V(ax0+.4,0,iz1)}];
+  movable('ofDesk','Рабочее место менеджера',dk,ix1-1.1,iz1-1.2,g);
+
+  // model-car shelves in the back-left corner, on the short solid wall pieces: black backing, L-shaped boards, gold light lines
+  const sx1=ix0+.64, sz0=iz1-.64, cars=[M.ofRed,M.ofGold,M.ceramic,M.ofBlack,M.eqBlue,M.eqYellow];
+  box(M.ofBlack,.012,1.7,iz1-sz0,ix0+.006,1.55,(sz0+iz1)/2,g); box(M.ofBlack,sx1-ix0,1.7,.012,(ix0+sx1)/2,1.55,iz1-.006,g);
+  [.85,1.2,1.55,1.9,2.25].forEach((y,k)=>{
+    box(M.ofBlack,sx1-ix0,.025,.22,(ix0+sx1)/2,y,iz1-.11,g); box(M.ofBlack,.22,.025,iz1-.22-sz0,ix0+.11,y,(sz0+iz1-.22)/2,g);
+    box(M.ofLed,sx1-ix0,.006,.006,(ix0+sx1)/2,y-.016,iz1-.222,g,false); box(M.ofLed,.006,.006,iz1-.22-sz0,ix0+.222,y-.016,(sz0+iz1-.22)/2,g,false);
+    modelCar(g,ix0+.3,y+.0125,iz1-.11,Math.PI-.5,cars[k%6]); modelCar(g,ix0+.11,y+.0125,sz0+.14,Math.PI/2+.4,cars[(k+2)%6]);
+    if(k%2===0) modelCar(g,sx1-.12,y+.0125,iz1-.11,Math.PI+.3,cars[(k+4)%6]); });
+}
 function buildOffice(){
   const g=officeGroup=new THREE.Group(); G.add(g);
   const t=.1, side=.75, fw=.035, dw=1.15, {a:x0,b:x1,d:z1}=offBox(), gh=2*fw+P.offG, dh=gh-fw, H=Math.max(P.offH,gh+.05);   // 35 + glass 2500 + 35 up to the ceiling, white band and roof above; door leaf full height up to the head
@@ -716,16 +1032,18 @@ function buildOffice(){
   const ix0=x0+t, ix1=x1-t, iz1=z1-t;
   box(M.lam,ix1-ix0,.01,iz1,(ix0+ix1)/2,.005,iz1/2,g,false);
   const pc=[(ix0+ix1)/2,iz1/2]; box(M.timber,.2,gh,.2,pc[0],gh/2,pc[1],g);                         // 200 × 200 timber post in the middle of the room, floor to ceiling
+  buildOfficeInterior(g,ix0,ix1,iz1,gh,pc);
   // ceiling framing (owner): 100 × 200 beam on the post from wall to wall, 50 × 120 joists from it to the gate wall and to the front, 400 mm apart
   const bt=gh+.2, js=.4, kN=Math.floor(((ix1-ix0)/2-.05)/js+1e-6), jx=[];
   for(let k=-kN;k<=kN;k++) jx.push(pc[0]+k*js);
-  box(M.timber,ix1-ix0,.2,.1,pc[0],gh+.1,pc[1],g);
-  for(const x of jx){ box(M.wood,.05,.12,pc[1]-.05,x,bt-.06,(pc[1]-.05)/2,g); box(M.wood,.05,.12,iz1-pc[1]-.05,x,bt-.06,(pc[1]+.05+iz1)/2,g); }   // tops flush with the beam
+  const bg=offBeamGroup=new THREE.Group(); g.add(bg); bg.visible=P.offBeams;                      // framing hides for a clear top view
+  box(M.timber,ix1-ix0,.2,.1,pc[0],gh+.1,pc[1],bg);
+  for(const x of jx){ box(M.wood,.05,.12,pc[1]-.05,x,bt-.06,(pc[1]-.05)/2,bg); box(M.wood,.05,.12,iz1-pc[1]-.05,x,bt-.06,(pc[1]+.05+iz1)/2,bg); }   // tops flush with the beam
   const rg=offRoofGroup=new THREE.Group(); g.add(rg);
   box(M.cabCap,x1-x0+.04,.05,z1+.02,(x0+x1)/2,H+.025,(z1+.02)/2,rg);                                // roof slab
-  box(M.inCeil,ix1-ix0,.03,iz1,(ix0+ix1)/2,gh+.015,iz1/2,rg);                                      // ceiling at the top of the glass
-  for(let i=0;i<3;i++) for(let j=0;j<4;j++) box(M.lamp,.6,.01,.6,ix0+(ix1-ix0)*(i+.5)/3,gh-.005,iz1*(j+.5)/4,rg,false);
-  rg.visible=P.offRoof;
+  box(M.inCeil,ix1-ix0,.03,iz1,(ix0+ix1)/2,gh+.005,iz1/2,rg);                                      // ceiling at the top of the glass, 1 cm under the beam
+  for(let i=0;i<3;i++) for(let j=0;j<4;j++) box(M.lamp,.6,.01,.6,ix0+(ix1-ix0)*(i+.5)/3,gh-.015,iz1*(j+.5)/4,rg,false);
+  rg.visible=P.offRoof; for(const gg of [rg,bg]) gg.traverse(o=>o.userData.thru=true);   // see-through in the cables-only view, so the office lines show
   const lt=new THREE.PointLight(0xfff1dc,1.4,10,2); lt.position.set((ix0+ix1)/2,gh-.3,iz1/2); g.add(lt);
   const ds=dimSet(g), post=P.doorX+P.doorW+.62, f2=v=>v.toFixed(2).replace('.',','), mm=v=>Math.round(v*1000);
   const chain=(pts,names,at,tick)=>{ for(let i=0;i+1<pts.length;i++) dim(ds,at(pts[i]),at(pts[i+1]),fmt(pts[i+1]-pts[i])+names[i],tick); };
@@ -752,8 +1070,8 @@ function buildOffice(){
   dim(ds,V(P.doorX+P.doorW,H+.35,.3),V(post,H+.35,.3),fmt(.62)+' · до стойки',V(0,1,0));
   dim(ds,V(ix0,H+.75,.3),V(post,H+.75,.3),fmt(post-ix0),V(0,1,0));
   storeLabel(ds,'Офис',`${f2(x1-x0)} × ${f2(z1)} м · ${((x1-x0)*z1).toFixed(1).replace('.',',')} м²`,(x0+x1)/2,H+.4,z1/2,()=>true);
-  storeLabel(ds,'Столб 200 × 200',`дерево, до потолка ${f2(gh)} м · по центру: ${f2((ix1-ix0)/2)} м от стен, ${f2(iz1/2)} м от торца`,pc[0],1.2,pc[1]+.7,()=>true);
-  const fgd=offFrameDims=new THREE.Group(); g.add(fgd); fgd.visible=!P.offRoof; const fds=dimSet(fgd);   // framing sizes show when the roof is off
+  storeLabel(ds,'Столб 200 × 200',`дерево, обшит чёрным 320 × 320 с золотой подсветкой, до потолка ${f2(gh)} м · по центру: ${f2((ix1-ix0)/2)} м от стен, ${f2(iz1/2)} м от торца`,pc[0],1.2,pc[1]+.7,()=>true);
+  const fgd=offFrameDims=new THREE.Group(); g.add(fgd); fgd.visible=!P.offRoof && P.offBeams; const fds=dimSet(fgd);   // framing sizes show when the roof is off
   dim(fds,V(ix0,bt+.25,pc[1]+.3),V(ix1,bt+.25,pc[1]+.3),fmt(ix1-ix0)+' · брус 100 × 200',V(0,0,1));
   dim(fds,V(pc[0]+js/2,bt+.15,0),V(pc[0]+js/2,bt+.15,pc[1]-.05),fmt(pc[1]-.05)+' · балки 50 × 120',V(1,0,0));
   dim(fds,V(pc[0]+js/2,bt+.15,pc[1]+.05),V(pc[0]+js/2,bt+.15,iz1),fmt(iz1-pc[1]-.05)+' · балки 50 × 120',V(1,0,0));
@@ -845,7 +1163,7 @@ function wheel(parent,x,y,z){
   for(let k=0;k<10;k++){ const a=k*Math.PI/5+(k%2?.13:0); const s=box(M.alu,.02,.15,.025,.078,Math.sin(a)*.1,Math.cos(a)*.1,g); s.rotation.x=Math.PI/2-a; }
 }
 function buildTrolley(parent){
-  const g=new THREE.Group(); g.position.set(5.09,0,8.2); g.rotation.y=.11; parent.add(g);   // long side points to the wall
+  const g=new THREE.Group(); g.position.set(5.09,0,8.2); parent.add(g);   // square to the walls, so the 15° and 90° turns can line it up
   const K=M.blackSteel, L2=.725, W2=.275, s=.025;
   for(const x of [-L2,L2]) for(const z of [-W2,W2]){ box(K,s,1.56,s,x,.9,z,g); box(K,.05,.05,.05,x,.1,z,g); cyl(M.rubber,.045,.03,x,.05,z,'z',g,14); }
   for(const y of [.15,.98,1.66]){ box(K,2*L2,s,s,0,y,-W2,g); box(K,2*L2,s,s,0,y,W2,g); box(K,s,s,2*W2,-L2,y,0,g); box(K,s,s,2*W2,L2,y,0,g); }
@@ -998,6 +1316,10 @@ function buildStore(){
 }
 
 // ---------- movable objects: each sits in a pivot group at its footprint centre ----------
+// ---------- owner's arrangement (lifts, equipment, lights, office furniture, sockets), saved in his browser on claude.ai and
+// copied here 18.11.2026: a browser that has not loaded this version yet starts from it; later moves are kept as usual ----------
+const OWNER_SEED_KEY='garage-seed', OWNER_SEED_ID='2026-11-18', OWNER_SEED={"garage-inventory-v1": "{\"next\":28,\"items\":[{\"id\":1,\"k\":\"twopost\",\"x\":8.75,\"z\":19.94},{\"id\":3,\"k\":\"scissor\",\"x\":1.038,\"z\":21.39},{\"id\":4,\"k\":\"compressor\",\"x\":8.75,\"z\":19.94},{\"id\":5,\"k\":\"washer\",\"x\":3.99,\"z\":18.35},{\"id\":6,\"k\":\"cabinets\",\"x\":8.75,\"z\":19.94},{\"id\":8,\"k\":\"cabLocker\",\"x\":3.1,\"z\":14.67,\"g\":7},{\"id\":9,\"k\":\"cabBench\",\"x\":3.1,\"z\":13.39,\"g\":7},{\"id\":10,\"k\":\"cabinets\",\"x\":8.75,\"z\":19.94},{\"id\":11,\"k\":\"headlight\",\"x\":8.75,\"z\":19.94},{\"id\":12,\"k\":\"press\",\"x\":1,\"z\":23.42},{\"id\":13,\"k\":\"hc400\",\"x\":8.75,\"z\":19.94},{\"id\":14,\"k\":\"hl190\",\"x\":8.75,\"z\":19.94},{\"id\":15,\"k\":\"crane\",\"x\":1,\"z\":25.53},{\"id\":16,\"k\":\"oildrain\",\"x\":4.23,\"z\":21.19},{\"id\":17,\"k\":\"lifttable\",\"x\":4.23,\"z\":21.19},{\"id\":18,\"k\":\"hexlight\",\"x\":2.546,\"z\":10.97,\"hy\":5.2},{\"id\":19,\"k\":\"hexlight\",\"x\":2.546,\"z\":8.17,\"hy\":5.2},{\"id\":20,\"k\":\"hexlight\",\"x\":2.545,\"z\":12.91,\"hy\":5.2},{\"id\":21,\"k\":\"hexlight\",\"x\":2.545,\"z\":15.66,\"hy\":5.2},{\"id\":22,\"k\":\"hexlight\",\"x\":8.75,\"z\":19.94,\"hy\":5.2},{\"id\":23,\"k\":\"hexlight\",\"x\":8.75,\"z\":19.94,\"hy\":5.2},{\"id\":24,\"k\":\"hexlight\",\"x\":14.955,\"z\":14.52,\"hy\":5.2},{\"id\":25,\"k\":\"hexlight\",\"x\":8.75,\"z\":19.94,\"hy\":5.2},{\"id\":26,\"k\":\"hexlight\",\"x\":8.75,\"z\":19.94,\"hy\":5.2},{\"id\":27,\"k\":\"hexlight\",\"x\":8.75,\"z\":19.94,\"hy\":5.2}]}", "garage-layout-v1": "{\"cabin\":{\"x\":1.15,\"z\":2.55,\"r\":0,\"hx\":1.12,\"hz\":2.5300000000000002},\"mo320\":{\"x\":1,\"z\":6.5,\"r\":0,\"hx\":1,\"hz\":6.5},\"wb220\":{\"x\":0.8,\"z\":9,\"r\":0,\"hx\":0.8,\"hz\":9},\"cart\":{\"x\":2.3,\"z\":9.65,\"r\":0,\"hx\":5.09,\"hz\":8.2},\"paste\":{\"x\":0.75,\"z\":5.45,\"r\":0,\"hx\":0.75,\"hz\":5.45},\"inv1\":{\"x\":3.95,\"z\":22.9,\"r\":-3.927,\"hx\":8.75,\"hz\":19.94},\"inv3\":{\"x\":3.7,\"z\":16.55,\"r\":-3.927,\"hx\":1.038,\"hz\":21.39},\"inv4\":{\"x\":3.15,\"z\":30.45,\"r\":-6.2832,\"hx\":8.75,\"hz\":19.94},\"inv5\":{\"x\":1.05,\"z\":29.5,\"r\":-3.1416,\"hx\":3.99,\"hz\":18.35},\"inv6\":{\"x\":0.256,\"z\":18.45,\"r\":-4.7124,\"hx\":8.75,\"hz\":19.94},\"inv8\":{\"x\":0.256,\"z\":20.6,\"r\":-4.7124,\"hx\":3.1,\"hz\":14.67},\"inv9\":{\"x\":0.256,\"z\":16.2,\"r\":-4.7124,\"hx\":3.1,\"hz\":13.39},\"inv10\":{\"x\":0.256,\"z\":22.15,\"r\":-4.7124,\"hx\":8.75,\"hz\":19.94},\"inv11\":{\"x\":0.4,\"z\":14.5,\"r\":-4.7124,\"hx\":8.75,\"hz\":19.94},\"inv12\":{\"x\":0.37,\"z\":24.15,\"r\":-4.7124,\"hx\":1,\"hz\":23.42},\"inv13\":{\"x\":0.295,\"z\":11.65,\"r\":-17.2788,\"hx\":8.75,\"hz\":19.94},\"inv14\":{\"x\":2.3,\"z\":10.45,\"r\":-18.8496,\"hx\":8.75,\"hz\":19.94},\"inv15\":{\"x\":0.495,\"z\":25.8,\"r\":-6.2832,\"hx\":1,\"hz\":25.53},\"inv16\":{\"x\":3.9,\"z\":23.35,\"r\":0,\"hx\":4.23,\"hz\":21.19},\"inv17\":{\"x\":2.5,\"z\":29.55,\"r\":0,\"hx\":4.23,\"hz\":21.19},\"ofTv\":{\"x\":15.48,\"z\":0.6,\"r\":0,\"hx\":15.100000000000001,\"hz\":0.3},\"ofSofa\":{\"x\":15.5,\"z\":3.95,\"r\":0,\"hx\":15.100000000000003,\"hz\":3.5700000000000003},\"ofBar\":{\"x\":9.95,\"z\":4.05,\"r\":-4.7124,\"hx\":13.545,\"hz\":0.3},\"ofPlant\":{\"x\":9.95,\"z\":3,\"r\":0,\"hx\":9.98,\"hz\":2.3},\"ofDesk\":{\"x\":15.86,\"z\":8.7,\"r\":0,\"hx\":15.859999999999998,\"hz\":8.700000000000001},\"ofGuest\":{\"x\":10.15,\"z\":8.45,\"r\":-4.7124,\"hx\":11.7925,\"hz\":0.7},\"inv18\":{\"x\":2.6,\"z\":12.45,\"r\":-1.5708,\"hx\":2.546,\"hz\":10.97},\"inv19\":{\"x\":2.6,\"z\":7.35,\"r\":-4.7124,\"hx\":2.546,\"hz\":8.17},\"inv20\":{\"x\":2.55,\"z\":17.45,\"r\":-1.5708,\"hx\":2.545,\"hz\":12.91},\"inv21\":{\"x\":2.5,\"z\":22.45,\"r\":-1.5708,\"hx\":2.545,\"hz\":15.66},\"inv22\":{\"x\":2.5,\"z\":27.45,\"r\":-4.7124,\"hx\":8.75,\"hz\":19.94},\"inv23\":{\"x\":14.35,\"z\":12.45,\"r\":-1.5708,\"hx\":8.75,\"hz\":19.94},\"inv24\":{\"x\":14.35,\"z\":17.5,\"r\":-1.5708,\"hx\":14.955,\"hz\":14.52},\"inv25\":{\"x\":14.35,\"z\":22.55,\"r\":-1.5708,\"hx\":8.75,\"hz\":19.94},\"inv26\":{\"x\":14.35,\"z\":27.7,\"r\":-1.5708,\"hx\":8.75,\"hz\":19.94},\"inv27\":{\"x\":14.35,\"z\":32.75,\"r\":-1.5708,\"hx\":8.75,\"hz\":19.94},\"detail\":{\"x\":14.1,\"z\":22.5,\"r\":0,\"hx\":13.7,\"hz\":22.900000000000002}}", "garage-sockets-v1": "{\"b:tire\":{\"w\":1,\"s\":11.538,\"y\":1.2},\"b:lift3\":{\"b\":1,\"x\":-0.8,\"y\":1.275},\"m:inv4\":{\"w\":1,\"s\":35.321,\"y\":1.25},\"b:hl14\":{\"w\":1,\"s\":14.691,\"y\":1.2},\"m:inv1\":{\"w\":1,\"s\":24.193,\"y\":1.15},\"m:inv3\":{\"w\":1,\"s\":19.216,\"y\":1.2}}"};
+try{ if(localStorage.getItem(OWNER_SEED_KEY)!==OWNER_SEED_ID){ for(const [k,v] of Object.entries(OWNER_SEED)) localStorage.setItem(k,v); localStorage.setItem(OWNER_SEED_KEY,OWNER_SEED_ID); } }catch(e){}
 const LS_KEY='garage-layout-v1';
 let LAYOUT={}; try{ LAYOUT=JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{}; }catch(e){ LAYOUT={}; }
 let movers={}, HOME={};
@@ -1008,6 +1330,825 @@ function movable(key,name,inner,cx,cz,parent){
   if(s){ const h={x:s.hx??OLD_HOME[key]?.x??cx, z:s.hz??OLD_HOME[key]?.z??cz};   // keep the user's offset from home when the home moves
     m.position.set(cx+s.x-h.x,0,cz+s.z-h.z); m.rotation.y=s.r||0; }
   inner.position.x-=cx; inner.position.z-=cz; m.add(inner); parent.add(m); movers[key]=m; return m;
+}
+
+// ---------- equipment inventory: the owner's spec sheets, placed by hand, kept in this browser ----------
+// Each item is built around its own origin, floor at y = 0, front towards +z. Sizes come from the spec sheets;
+// parts the sheets do not give (scissor-lift control unit, two-post base plates, headlight-tester base) use typical sizes.
+Object.assign(M,{
+  eqDark: std(0x2f3235,{roughness:.5,metalness:.3}), eqPlate: std(0x4a4e52,{roughness:.55,metalness:.35}),   // RAL 7021 lifts
+  eqBlack: std(0x232629,{roughness:.55,metalness:.25}), eqPeg: std(0x34373b,{roughness:.7,metalness:.3}), eqGap: std(0x0b0c0d,{roughness:.8}),
+  eqGrey: std(0xc5c9cc,{roughness:.5,metalness:.15}), eqBlue: std(0x1f4f9e,{roughness:.45,metalness:.2}),
+  eqYellow: std(0xf0d00e,{roughness:.4}), eqBody: std(0x878d94,{roughness:.5,metalness:.2}), eqGreen: std(0x2f9e44,{roughness:.4}),
+  eqScreen: std(0x9fd3a8,{emissive:0x5fae6e,emissiveIntensity:.4,roughness:.3}),
+  eqHandle: std(0xe4e7ea,{roughness:.35,metalness:.15}),                         // brushed aluminium handle strips
+  eqOrange: std(0xf07a1e,{roughness:.45,metalness:.1}),                          // Halston tyre machines
+});
+function prism(mat,pts,th,x,parent){   // flat plate: outline in (z, y), th thick across x, centred on x
+  const s=new THREE.Shape(pts.map(([z,y])=>new THREE.Vector2(z,y)));
+  const m=mesh(keep(new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false})),mat,parent); m.rotation.y=-Math.PI/2; m.position.x=x+th/2; return m;
+}
+function eqTwoPost(g){                 // Baltic Diag BD-5000VM: 3980 wide, 3390 between columns, 4420 high; arms at their lowest
+  const half=1.695, cw=.295, cd=.34, H=4.42;
+  for(const s of [-1,1]){ const x=s*(half+cw/2);
+    box(M.eqDark,cw,H,cd,x,H/2,0,g);
+    box(M.eqDark,cw+.12,.02,.56,x+s*.03,.01,0,g);                                   // base plate
+    for(const z of [-1,1]) box(M.eqDark,.012,.28,.14,x,.15,z*(cd/2+.07),g);         // gussets
+    box(M.eqDark,.1,.62,.3,s*(half+.05),.4,0,g);                                    // carriage
+    for(const t of [-1,1]){                                                         // 3-stage arms swung in, pads at the 110 mm minimum
+      const a=V(s*(half-.02),.06,t*.1), b=V(s*(half-.55),.06,t*.55), p=V(s*(half-.98),.06,t*.92);
+      bar(M.eqDark,a,b,.075,.13,V(0,1,0),g); bar(M.eqDark,b,p,.06,.09,V(0,1,0),g);
+      cyl(M.galv,.05,.04,p.x,.115,p.z,'y',g); cyl(M.rubber,.06,.012,p.x,.141,p.z,'y',g);
+    }
+  }
+  box(M.eqDark,2*half,.12,.16,0,H-.06,0,g);                                         // overhead beam
+  cyl(M.galv,.018,2*half-.4,0,H-.26,.09,'x',g); for(const s of [-1,1]) box(M.eqDark,.04,.2,.03,s*(half-.2),H-.17,.09,g);   // safety bar
+  const xo=half+cw+.1;                                                              // power unit on the outside of one column
+  box(M.blackSteel,.16,.36,.2,xo,1.12,0,g); cyl(M.blackSteel,.075,.36,xo,1.48,0,'y',g); box(M.ebox,.12,.14,.1,xo,1.74,0,g);
+}
+function eqScissor(g){                 // two 620 mm platforms, 2110 long, 2035 overall; shown raised to 1.0 m (105–1900)
+  const PW=.62, cx=2.035/2-PW/2, y=1.0, z0=-1.055, zr=.6, z1=1.055;
+  for(const s of [-1,1]){ const x=s*cx;
+    box(M.eqDark,PW,.05,1.95,x,.025,-.05,g);                                       // base frame
+    box(M.eqDark,PW,.1,zr-z0,x,y-.05,(z0+zr)/2,g);                                 // platform
+    bar(M.eqPlate,V(x,y-.01,zr),V(x,y-.12,z1),.02,PW,V(0,1,0),g);                  // drive-on plate
+    for(const r of [-.24,.24]) for(const [y0,y1] of [[.05,.5],[.5,.95]]){          // double scissors, inner and outer arms
+      bar(M.eqDark,V(x+r,y0,-.85),V(x+r,y1,.45),.09,.035,V(0,1,0),g);
+      bar(M.eqDark,V(x+r*.82,y0,.45),V(x+r*.82,y1,-.85),.09,.035,V(0,1,0),g);
+    }
+    for(const yy of [.275,.725]) cyl(M.galv,.028,.52,x,yy,-.2,'x',g);
+    bar(M.chrome,V(x,.12,.3),V(x,.62,-.6),.07,.07,V(0,1,0),g);                     // ram
+  }
+  const kx=1.45, kz=-.7;                                                            // control unit beside the lift
+  box(M.eqDark,.45,1.1,.35,kx,.55,kz,g); box(M.eqScreen,.2,.12,.01,kx,.92,kz+.176,g);
+  cyl(M.red,.025,.03,kx-.08,.72,kz+.18,'z',g); cyl(M.eqGreen,.025,.03,kx+.08,.72,kz+.18,'z',g);
+  box(M.eqDark,.21,.02,.18,(cx+PW/2+kx-.225)/2,.01,kz,g);                          // hose cover to the lift
+}
+function eqCompressor(g){              // Comprag F7: 973 × 724 × 964, yellow doors in front, pallet base
+  const L=.973, W=.724, H=.964, pb=.12, zf=W/2;
+  for(const x of [-L/2+.06,0,L/2-.06]) box(M.eqBody,x?.12:.16,pb,W,x,pb/2,0,g);
+  box(M.eqBody,L,H-pb,W,0,pb+(H-pb)/2,0,g);
+  for(const x of [-.235,.235]) box(M.eqYellow,.43,.74,.012,x,pb+.44,zf+.004,g);
+  box(M.plastic,.18,.14,.02,-.235,.74,zf+.016,g); box(M.eqScreen,.1,.05,.005,-.25,.76,zf+.028,g);
+  cyl(M.red,.022,.025,-.17,.72,zf+.03,'z',g);
+  decal(plate('COMPRAG F7'),.22,.055,g,.235,.84,zf+.012,0);
+  for(let k=0;k<5;k++) box(M.eqGap,.004,.012,.42,L/2+.002,.42+k*.05,0,g);         // louvres
+  cyl(M.galv,.012,.06,.3,.82,-zf-.03,'z',g);                                        // air outlet 1/2″
+}
+function eqWasher(g){                  // MRS MST 1200: 1200 × 780 × 1200, grating at 800, splashback at the back
+  const W=1.2, D=.78, zb=-D/2;
+  for(const x of [-.58,.58]) for(const z of [-.37,.37]) box(M.eqBlue,.04,.62,.04,x,.31,z,g);
+  for(const z of [-.37,.37]) box(M.eqBlue,1.2,.05,.04,0,.6,z,g); for(const x of [-.58,.58]) box(M.eqBlue,.04,.05,.7,x,.6,0,g);
+  box(M.eqGrey,1.1,.52,.7,0,.32,0,g);                                               // tank cabinet
+  box(M.eqGrey,W,.04,D,0,.64,0,g); box(M.grate,W-.08,.02,D-.12,0,.79,.02,g);        // tub floor, work grating
+  box(M.eqGrey,W,.26,.03,0,.77,D/2-.015,g); box(M.eqGrey,W,.56,.03,0,.92,zb+.015,g);
+  for(const x of [-W/2+.015,W/2-.015]) prism(M.eqGrey,[[D/2,.62],[D/2,.9],[.05,.9],[zb,1.2],[zb,.62]],.03,x,g);
+  for(const [a,b] of [[V(-.45,1.15,zb+.04),V(.2,1.17,zb+.04)],[V(.2,1.17,zb+.04),V(.4,1.05,zb+.05)],[V(-.45,1.15,zb+.04),V(-.28,1.0,zb+.07)]]) bar(M.rubber,a,b,.018,.018,V(0,0,1),g);
+  cyl(M.ceramic,.025,.08,-.28,.97,zb+.08,'y',g);                                    // brush
+  decal(plate('MST 1200'),.26,.065,g,.32,1.07,zb+.032,0);
+  box(M.ceramic,.02,.1,.07,W/2+.01,.5,.12,g);                                       // switch box
+}
+function eqPress(g){                   // 30 t: base 740 × 700, 510 between the columns, 1750 high, bed at about 950
+  const B=.51, H=1.75, ux=B/2+.03;
+  for(const s of [-1,1]){ const x=s*ux;
+    for(const z of [-.045,.045]) box(M.blackSteel,.06,H-.04,.05,x,(H-.04)/2,z,g);
+    for(let k=0;k<8;k++) box(M.eqGap,.012,.04,.04,x+s*.031,.45+k*.13,0,g);          // holes, 130 mm pitch
+    box(M.blackSteel,.06,.05,.7,s*.34,.025,0,g);
+    for(const z of [-1,1]) bar(M.blackSteel,V(x,.42,0),V(s*.34,.05,z*.3),.04,.04,V(0,1,0),g);
+  }
+  for(const z of [-.08,.08]) box(M.blackSteel,.63,.2,.025,0,H-.12,z,g); box(M.blackSteel,.63,.02,.185,0,H-.01,0,g);
+  cyl(M.blackSteel,.075,.3,0,H-.27,0,'y',g); cyl(M.chrome,.045,.14,0,H-.49,0,'y',g); cyl(M.blackSteel,.07,.03,0,H-.575,0,'y',g);
+  for(const z of [-.075,.075]) box(M.blackSteel,.63,.15,.03,0,.95,z,g);
+  for(const s of [-1,1]){ cyl(M.chrome,.015,.22,s*ux,.86,0,'z',g); box(M.blackSteel,.07,.07,.12,s*.12,1.06,0,g); }
+  cyl(M.ceramic,.05,.02,0,H+.1,.01,'z',g); cyl(M.blackSteel,.054,.03,0,H+.1,-.015,'z',g); box(M.blackSteel,.02,.08,.02,0,H+.04,0,g);   // gauge
+  const px=ux+.13;                                                                  // hand pump on the side
+  box(M.blackSteel,.12,.3,.15,px,1.2,0,g); for(const z of [-.035,.035]) cyl(M.blackSteel,.016,.14,px-.02,1.42,z,'y',g);
+  bar(M.rubber,V(px,1.36,0),V(.2,H+.02,0),.02,.02,V(0,0,1),g);
+  decal(plate('30 TON'),.22,.055,g,0,H-.12,.094,0);
+}
+// Workshop furniture 2550 × 472 × 1925: each piece is built around its own origin, so the set can be split into them
+const CB={D:.472,H:1.925,ft:.05,top:.91,wd:.3,wy0:1.51};
+function cabKit(g,zf){ return {
+  gapV:(x,y0,y1,z=zf)=>box(M.eqGap,.006,y1-y0,.004,x,(y0+y1)/2,z+.002,g),
+  gapH:(xa,xb,y,z=zf)=>box(M.eqGap,xb-xa,.006,.004,(xa+xb)/2,y,z+.002,g),
+  vbar:(x,y,h,z=zf)=>box(M.eqHandle,.022,h,.02,x,y,z+.012,g),
+  hbar:(x,y,w,z=zf)=>box(M.eqHandle,w,.018,.02,x,y,z+.012,g),
+  feet:(w,d)=>{ for(const x of [-w/2+.05,w/2-.05]) for(const z of [-d/2+.05,d/2-.05]) cyl(M.galv,.02,CB.ft,x,CB.ft/2,z,'y',g,10); } }; }
+function cabLocker(g){ const {D,H,ft}=CB, w=.61, k=cabKit(g,D/2);            // tall locker, two doors
+  box(M.eqBlack,w,H-ft,D,0,ft+(H-ft)/2,0,g); k.feet(w,D);
+  k.gapV(0,ft+.02,H-.02); k.vbar(-.035,1.0,1.0); k.vbar(.035,1.0,1.0); }
+function cabBase(g){ const {D,top,ft}=CB, w=.6, k=cabKit(g,D/2);              // base cabinet, two doors
+  box(M.eqBlack,w,top-ft,D,0,ft+(top-ft)/2,0,g); k.feet(w,D);
+  k.gapV(0,ft+.02,top-.02); k.vbar(-.03,.55,.5); k.vbar(.03,.55,.5); }
+function cabDrawers(g){ const {D,top,ft}=CB, w=.66, k=cabKit(g,D/2);          // drawer unit, four drawers
+  box(M.eqBlack,w,top-ft,D,0,ft+(top-ft)/2,0,g); k.feet(w,D);
+  for(let i=1;i<4;i++) k.gapH(-w/2+.01,w/2-.01,ft+i*(top-ft)/4); for(let i=0;i<4;i++) k.hbar(0,ft+(i+.8)*(top-ft)/4,.5); }
+function cabCart(g){ const k=cabKit(g,.2);                                    // rolling cart, four drawers
+  box(M.eqBlack,.55,.68,.4,0,.43,0,g); for(let i=1;i<4;i++) k.gapH(-.27,.27,.09+i*.17);
+  for(let i=0;i<4;i++) k.hbar(0,.09+(i+.8)*.17,.4);
+  for(const x of [-.22,.22]) for(const z of [-.15,.15]) cyl(M.rubber,.045,.035,x,.045,z,'x',g,12); }
+function cabTop(g){ box(M.wood,1.93,.04,CB.D,0,CB.top+.02,0,g); }            // worktop
+function cabPeg(g){ const {top}=CB, w=1.93; box(M.eqPeg,w,.56,.015,0,top+.32,0,g);   // pegboard
+  for(let x=-w/2+.08;x<w/2-.05;x+=.12) for(let y=top+.1;y<top+.58;y+=.1) box(M.eqGap,.012,.012,.004,x,y,.009,g); }
+function cabWall(g){ const {H,wd,wy0}=CB, w=.6, k=cabKit(g,wd/2);            // wall cabinet, two doors
+  box(M.eqBlack,w,H-wy0,wd,0,(wy0+H)/2,0,g);
+  k.gapV(0,wy0+.02,H-.02); k.vbar(-.03,(wy0+H)/2,.3); k.vbar(.03,(wy0+H)/2,.3); }
+function cabShelf(g){ const {H,wd,wy0}=CB, w=.73;                              // open shelf between the wall cabinets
+  box(M.eqBlack,w,.02,wd,0,H-.01,0,g); box(M.eqBlack,w,.02,wd,0,wy0+.09,0,g); box(M.eqBlack,w,H-wy0,.015,0,(wy0+H)/2,-wd/2+.008,g); }
+const mm=v=>Math.round(v*1000);
+function sub(g,build,ox,oz){ const s=new THREE.Group(); s.position.set(ox,0,oz); g.add(s); build(s); }
+const CAB_BENCH=[[cabBase,-.665,0],[cabCart,-.03,.036],[cabDrawers,.635,0],[cabTop,0,0],[cabPeg,0,-.226],
+  [cabWall,-.665,-.086],[cabShelf,0,-.086],[cabWall,.665,-.086]];
+function cabBench(g){ for(const [b,ox,oz] of CAB_BENCH) sub(g,b,ox,oz); }          // everything right of the tall locker, as one piece
+const CAB_PARTS=[
+  {k:'cabLocker', short:'Шкаф высокий', w:.61, d:.472, h:1.925, build:cabLocker},
+  {k:'cabBench', short:'Верстак с тумбами и навесными шкафами', w:1.93, d:.472, h:1.925, build:cabBench},
+].map(p=>({...p, part:'cabinets', pw:{v:0,txt:'не нужно'}, name:`${p.short} · ${mm(p.w)} × ${mm(p.d)} × ${mm(p.h)} мм`}));
+const CAB_SET=[{k:'cabLocker',ox:-.97,oz:0},{k:'cabBench',ox:.31,oz:0}];
+function eqCabinets(g){ for(const p of CAB_SET) sub(g,CAT[p.k].build,p.ox,p.oz); }
+function eqHeadlight(g){               // mechanical headlight tester: 1660 column on a wheeled base, lens towards +z
+  box(M.eqDark,.6,.07,.1,0,.08,.25,g); box(M.eqDark,.1,.07,.55,0,.08,0,g);
+  for(const [x,z] of [[-.3,.25],[.3,.25],[0,-.27]]){ cyl(M.rubber,.06,.04,x,.06,z,'x',g,16); cyl(M.galv,.03,.045,x,.06,z,'x',g,12); }
+  box(M.alu,.06,1.66,.06,0,.87,-.12,g);
+  box(M.alu,.04,.04,.22,0,1.68,-.03,g); box(M.alu,.45,.05,.1,.12,1.71,.08,g);       // visor
+  box(M.eqDark,.32,.3,.6,0,.78,.12,g); box(M.mirror,.26,.24,.01,0,.78,.425,g); box(M.alu,.32,.04,.6,0,.95,.12,g);
+  box(M.plastic,.03,.03,.12,.175,.72,.12,g);
+}
+function eqHL190(g){                   // Halston HL-190: 2300 × 590 × 1000, roller bed on the left, cabinet with the 50 L tank on the right
+  const D=.59, zf=D/2, ft=.05, yt=.37, xb=.68, xr=1.15;
+  for(const x of [-1.1,.25]) for(const z of [-.24,.24]) cyl(M.galv,.03,ft,x,ft/2,z,'y',g,12);            // levelling feet
+  for(const x of [.78,1.08]) for(const z of [-.22,.22]) cyl(M.rubber,.035,.03,x,.035,z,'x',g,12);          // castors under the cabinet
+  for(const y of [ft+.025,yt-.025]) box(M.eqBlack,xb+xr,.05,D,(xb-xr)/2,y,0,g);                           // bed frame rails
+  for(const x of [-1.13,-.27,.28]) box(M.eqBlack,.04,yt-ft,D,x,(ft+yt)/2,0,g);
+  for(const [a,b] of [[-1.11,-.29],[-.25,.26],[.3,xb]]) box(M.eqOrange,b-a,yt-ft-.1,D-.01,(a+b)/2,(ft+yt)/2,0,g);
+  decal(plate('HL-190'),.2,.05,g,-.7,.22,zf+.002,0);
+  for(const x of [-1.09,.55]) box(M.eqBlack,.05,.12,.26,x,yt+.06,-.01,g);                                // roller supports
+  for(const z of [-.1,.08]) cyl(M.eqHandle,.045,1.6,-.27,.49,z,'x',g,20);                                // tyre rollers
+  for(const x of [-1.08,-.24,.03,.28]){ box(M.eqBlack,.05,.05,.05,x,yt+.025,.21,g); cyl(M.eqHandle,.018,.26,x,yt+.18,.21,'y',g,12); }   // guide posts
+  const cx=.42, cz=-.05;                                                                                   // spray column with the handwheel
+  box(M.eqBlack,.18,.03,.18,cx,yt+.015,cz,g); box(M.eqOrange,.12,.55,.12,cx,yt+.3,cz,g);
+  cyl(M.eqBlack,.012,.06,cx,.955,cz,'y',g); cyl(M.eqBlack,.06,.015,cx,.99,cz,'y',g);
+  box(M.eqOrange,.32,.06,.07,cx-.22,.8,cz,g); box(M.eqHandle,.08,.1,.08,.06,.74,cz,g); cyl(M.eqBlack,.015,.05,.06,.665,cz,'y',g);
+  bar(M.rubber,V(xb,.66,-.15),V(cx+.06,.86,-.12),.025,.025,V(0,0,1),g); bar(M.rubber,V(xb,.6,-.2),V(cx+.06,.5,-.12),.025,.025,V(0,0,1),g);
+  const kx=(xb+xr)/2, kw=xr-xb, kt=.88;                                                                  // control cabinet
+  box(M.eqBlack,kw,kt-ft,D,kx,(ft+kt)/2,0,g);
+  box(M.eqOrange,kw-.08,.46,.01,kx,.33,zf+.005,g); box(M.eqOrange,kw-.08,.24,.01,kx,.72,zf+.005,g);
+  for(const x of [xb-.005,xr+.005]) box(M.eqOrange,.01,kt-ft-.12,D-.08,x,(ft+kt)/2,0,g);
+  for(const [x,y] of [[kx-.09,.5],[kx+.09,.5],[kx-.09,.36],[kx,.36],[kx+.09,.36]]) box(M.eqGap,.06,.045,.01,x,y,zf+.012,g);   // meters
+  for(const y of [.2,.43]) for(const x of [kx-.09,kx,kx+.09]) if(y<.3 || x!==kx) cyl(M.eqBlack,.018,.02,x,y,zf+.02,'z',g,12);  // knobs
+  [M.eqGreen,M.eqGreen,M.eqGreen,M.red].forEach((m,i)=>cyl(m,.017,.02,kx-.12+i*.08,.77,zf+.02,'z',g,12));                  // buttons
+  box(M.eqOrange,kw-.04,.02,D-.06,kx,kt+.01,0,g);                                                        // tank lid with handle
+  box(M.eqHandle,.18,.015,.015,kx,.93,0,g); for(const x of [kx-.085,kx+.085]) box(M.eqHandle,.015,.03,.015,x,.91,0,g);
+}
+function eqHC400(g){                   // Halston HC-400: 1000 × 550 × 400, rollers on the left, column with the head on the right
+  const W=1, D=.55, zf=D/2, yb=.22;
+  box(M.eqBlack,W-.04,.03,D-.04,0,.015,0,g); box(M.eqOrange,W,yb-.03,D,0,.03+(yb-.03)/2,0,g);           // plinth, body
+  for(const [x0,x1] of [[-.46,-.04],[.04,.46]]){ for(const y of [.05,.19]) box(M.eqGap,x1-x0,.004,.004,(x0+x1)/2,y,zf+.002,g);
+    for(const x of [x0,x1]) box(M.eqGap,.004,.14,.004,x,.12,zf+.002,g); }                                 // door outlines
+  decal(plate('HC-400'),.16,.04,g,.25,.15,zf+.004,0);
+  for(const x of [-.46,.06]) box(M.eqOrange,.04,.07,.22,x,yb+.035,.12,g);                                // roller supports
+  for(const z of [.05,.19]) cyl(M.eqHandle,.035,.5,-.2,yb+.06,z,'x',g,20);                               // tyre rollers
+  for(const x of [-.38,0]){ cyl(M.eqBlack,.012,.14,x,yb+.07,.25,'y',g,10); cyl(M.eqBlack,.02,.02,x,yb+.15,.25,'y',g,12); }   // guide posts
+  cyl(M.galv,.012,.7,0,yb+.03,-.22,'x',g,10);                                                            // slide rail
+  const cx=.3, cz=-.16;
+  box(M.eqHandle,.07,.17,.07,cx,yb+.085,cz,g); box(M.eqOrange,.09,.012,.09,cx,yb+.176,cz,g);            // column
+  box(M.eqOrange,.22,.06,.08,cx-.15,yb+.12,cz,g); box(M.eqBlack,.06,.015,.015,cx-.15,yb+.158,cz,g);      // arm with handle
+  cyl(M.eqHandle,.04,.08,cx-.3,yb+.12,cz,'x',g,16);                                                     // working head
+  cyl(M.eqGreen,.015,.012,.38,yb+.006,.2,'y',g,12); cyl(M.red,.015,.012,.42,yb+.006,.2,'y',g,12);
+  bar(M.rubber,V(cx+.03,yb+.15,cz-.04),V(.45,yb+.01,-.24),.015,.015,V(0,0,1),g);
+}
+function castor(g,x,z,r=.04){ box(M.galv,.03,.035,.03,x,2*r+.0175,z,g); cyl(M.rubber,r,.025,x,r,z,'x',g,14); }
+function eqCrane(g){                   // folding engine crane 2 t: 1500 long, 1450 high, legs and boom towards +z; width ≈ 950 (not in the sheet)
+  const K=M.eqBlack, lx=.36, yb=.135;
+  box(K,.95,.08,.08,0,yb,-.66,g); box(K,2*lx,.08,.08,0,yb,-.4,g);                                        // rear cross member, mast base
+  for(const x of [-lx,lx]) box(K,.08,.08,1.44,x,yb,.02,g);                                              // legs
+  for(const x of [-.44,.44]) castor(g,x,-.66); for(const x of [-lx,lx]) castor(g,x,.7);
+  bar(K,V(0,yb,-.3),V(0,1.36,-.5),.08,.08,V(1,0,0),g); bar(K,V(0,yb,-.66),V(0,1.3,-.54),.06,.06,V(1,0,0),g);   // A-frame mast
+  box(K,.1,.12,.14,0,1.36,-.52,g);
+  box(K,.08,.1,1.2,0,1.4,.03,g); box(K,.065,.08,.3,0,1.4,.55,g);                                         // boom, extension
+  cyl(M.eqHandle,.007,.18,0,1.26,.62,'y',g,6); cyl(M.eqHandle,.028,.01,0,1.14,.62,'x',g,16);               // chain, hook
+  cyl(K,.04,.55,0,.72,-.24,'y',g,14); cyl(M.eqHandle,.018,.32,0,1.15,-.24,'y',g,10);                       // ram
+  box(K,.05,.08,.06,.05,.5,-.2,g); bar(K,V(.05,.52,-.18),V(.1,.62,.05),.025,.025,V(0,1,0),g);              // pump and handle socket
+}
+function eqOilDrain(g){                // oil drain 65 + 10 L: funnel Ø 390 shown at 1150 (1000–1415); base ≈ 500 × 500 (not in the sheet)
+  const K=M.eqBlack;
+  box(K,.42,.04,.06,0,.1,-.12,g); box(K,.06,.04,.34,0,.1,.05,g); box(K,.28,.03,.04,0,.09,.2,g);         // T-base
+  cyl(M.galv,.01,.46,0,.1,-.12,'x',g,8); for(const x of [-.21,.21]) cyl(M.rubber,.1,.04,x,.1,-.12,'x',g,20);   // rear wheels
+  for(const x of [-.12,.12]) castor(g,x,.2,.035);
+  cyl(K,.18,.56,0,.4,0,'y',g,28); cyl(K,.16,.04,0,.7,0,'y',g,28);                                        // 65 L tank
+  box(M.eqYellow,.07,.09,.004,0,.5,.182,g);
+  cyl(K,.11,.015,0,.76,0,'y',g,24); cyl(M.glass,.085,.2,0,.865,0,'y',g,24); cyl(K,.11,.015,0,.975,0,'y',g,24);   // 10 L measuring chamber
+  for(const [x,z] of [[.09,.05],[-.09,.05],[.09,-.05],[-.09,-.05]]) cyl(M.galv,.006,.2,x,.865,z,'y',g,6);
+  cyl(M.ceramic,.025,.01,.06,.988,.06,'y',g,14);                                                        // gauge
+  cyl(M.eqHandle,.02,.08,0,1.02,0,'y',g,12);                                                            // telescopic tube
+  mesh(keep(new THREE.CylinderGeometry(.195,.05,.1,28)),K,g).position.set(0,1.1,0); cyl(K,.2,.015,0,1.143,0,'y',g,28);   // funnel
+  bar(M.eqHandle,V(0,.3,-.21),V(0,1.05,-.21),.025,.025,V(1,0,0),g); cyl(M.rubber,.018,.14,0,1.05,-.21,'x',g,10);       // handle
+  bar(M.eqHandle,V(.13,.7,-.1),V(.15,1.12,-.08),.012,.012,V(1,0,0),g);                                   // suction probe
+  bar(M.rubber,V(-.17,.25,.02),V(-.19,.62,.06),.02,.02,V(1,0,0),g);                                      // drain hose
+}
+function eqLiftTable(g){               // lift table 1000 kg: platform 1200 × 610, 500–1700 high, shown at 1000; handle 1020, wheels Ø150
+  const K=M.eqBlack, Y=1.0, px=.03, zs=.22, y0=.22, y1=Y-.04, ym=(y0+y1)/2;
+  for(const z of [-.27,.27]) box(K,1.16,.06,.06,px-.02,.19,z,g); for(const x of [px-.58,px+.54]) box(K,.06,.06,.6,x,.19,0,g);   // base frame
+  for(const x of [px-.52,px+.5]) for(const z of [-.25,.25]) castor(g,x,z,.075);
+  box(K,1.2,.04,.61,px,Y-.02,0,g);                                                                      // platform
+  for(const z of [-zs,zs]) for(const [a,b] of [[y0,ym],[ym,y1]]){                                         // double scissors
+    bar(K,V(px-.25,a,z),V(px+.25,b,z),.05,.03,V(0,0,1),g); bar(K,V(px+.25,a,z),V(px-.25,b,z),.05,.03,V(0,0,1),g); }
+  for(const y of [y0,ym,y1]) for(const x of [px-.25,px+.25]) cyl(M.eqHandle,.016,2*zs+.06,x,y,0,'z',g,10);
+  for(const y of [(y0+ym)/2,(ym+y1)/2]) cyl(K,.02,2*zs+.06,px,y,0,'z',g,10);
+  bar(K,V(px-.32,.24,0),V(px-.14,.36,0),.07,.07,V(0,0,1),g); bar(M.eqHandle,V(px-.14,.36,0),V(px+.02,.46,0),.04,.04,V(0,0,1),g);   // ram
+  cyl(K,.035,.22,px-.5,.33,0,'y',g,14); bar(K,V(px-.5,.25,.06),V(px-.55,.3,.26),.03,.04,V(0,1,0),g);     // foot pump and pedal
+  for(const z of [-.2,.2]) cyl(M.eqHandle,.014,.8,-.6,.61,z,'y',g,10);                                   // handle, 1020
+  cyl(M.eqHandle,.014,.44,-.6,1.006,0,'z',g,10); box(K,.01,.25,.38,-.6,.7,0,g);
+}
+// LED honeycomb light, 5.0 × 2.3 m as the owner asked: 14 pointed cells in rows of 5, 4 and 5, one continuous white profile
+// without dark joints; hung on 5 wire ropes (four outer corners and the middle) up to the roof deck; 5.20 m unless the owner changes it
+Object.assign(M,{ hexLed: new THREE.MeshBasicMaterial({color:0xffffff}), hexBody: std(0xeef0f2,{roughness:.5}), hexWire: std(0x9aa0a6,{roughness:.3,metalness:.8}) });
+const HEX_H=5.2, HANG=[];
+function eqHexLight(g,it){
+  const lamp=new THREE.Group(); lamp.position.y=it&&isFinite(it.hy)?it.hy:HEX_H; g.add(lamp); g.userData.lamp=lamp; g.userData.wires=[];
+  const W=5.0, D=2.3, a=1/Math.sqrt(3), kx=W/5, kz=D/(5*a), seen=new Set(), vx=new Map(), key=p=>`${Math.round(p.x*100)},${Math.round(p.z*100)}`;
+  for(const [q,n] of [[0,5],[1,4],[2,5]]) for(let i=0;i<n;i++){                                    // rows of 5, 4 and 5 pointed cells, as in the owner's drawing
+    const cx=i-(n-1)/2, cz=1.5*a*(q-1), v=[0,1,2,3,4,5].map(k=>{ const t=Math.PI/6+k*Math.PI/3; return V((cx+a*Math.cos(t))*kx,0,(cz+a*Math.sin(t))*kz); });
+    for(let k=0;k<6;k++){ const p=v[k], b=v[(k+1)%6], id=[key(p),key(b)].sort().join('|'); vx.set(key(p),p); if(seen.has(id)) continue; seen.add(id);
+      bar(M.hexLed,p,b,.035,.05,V(0,1,0),lamp,false); bar(M.hexBody,p.clone().setY(.022),b.clone().setY(.022),.012,.05,V(0,1,0),lamp,false); } }   // one white profile, no joints
+  for(const p of vx.values()){ cyl(M.hexLed,.025,.035,p.x,0,p.z,'y',lamp,8); cyl(M.hexBody,.025,.012,p.x,.022,p.z,'y',lamp,8); }   // corners filled flush
+  const hit=box(M.wHit,W,.06,D,0,0,0,lamp,false); hit.userData.hangHit=true; hit.userData.keep=true;   // grab area over the open cells
+  const pts=[...vx.values()], near=(x,z)=>pts.reduce((a,p)=>Math.hypot(p.x-x,p.z-z)<Math.hypot(a.x-x,a.z-z)?p:a);
+  for(const [x,z] of [[-W/2,-D/2],[W/2,-D/2],[-W/2,D/2],[W/2,D/2],[0,0]]){ const p=near(x*.86,z*.86);   // 5 suspension points on the profiles
+    cyl(M.hexBody,.018,.03,p.x,.045,p.z,'y',lamp,8);
+    const w=cyl(M.hexWire,.004,1,p.x,0,p.z,'y',g,6); w.userData.ax=p.x; w.userData.az=p.z; g.userData.wires.push(w); }
+  HANG.push(g);
+}
+function hangWires(){   // the wire ropes always reach the roof deck above, wherever the light is moved or however high it hangs
+  for(let i=HANG.length-1;i>=0;i--){ const g=HANG[i]; if(!g.parent || !g.parent.parent){ HANG.splice(i,1); continue; }
+    g.updateWorldMatrix(true,false); const y0=g.userData.lamp.position.y+.06;
+    for(const w of g.userData.wires){ const p=g.localToWorld(V(w.userData.ax,0,w.userData.az)), len=Math.max(.01,yD(p.x)-.02-y0); w.scale.y=len; w.position.y=y0+len/2; } }
+}
+const CATALOG=[
+  {k:'twopost', name:'Подъёмник двухстоечный Baltic Diag BD-5000VM', short:'Подъёмник 2-стоечный', type:'5 т', qty:1, w:3.98, h:4.42, tagY:2.4, tag:'380 В, 3 фазы · 3 кВт',
+   rows:[['Габарит','3980 × 4420 мм, ширина × высота'],['Между колоннами','3390 мм'],['Подъём','1800 мм · 60–65 с'],['Рычаги','880–1800 мм, 3 секции'],['Вес','916 кг']],
+   pw:{v:400,kw:3,txt:'380 В, 3 фазы · 3 кВт'}, build:eqTwoPost,
+   dims:ds=>{ dim(ds,V(-1.99,.03,1.15),V(1.99,.03,1.15),fmt(3.98),V(0,0,1),true); dim(ds,V(-1.695,2.0,0),V(1.695,2.0,0),fmt(3.39)+' · между колоннами',V(0,1,0),true);
+     dim(ds,V(-2.2,0,.3),V(-2.2,4.42,.3),fmt(4.42),V(0,0,1),true); }},
+  {k:'scissor', name:'Подъёмник ножничный 3,5 т', short:'Подъёмник ножничный', type:'3,5 т', qty:1, w:2.035, d:2.11, h:1.0, tag:'400 В, 3 фазы · 2,2 кВт',
+   rows:[['Габарит','2110 × 2035 мм'],['Платформы','2 × 620 мм, длина 1495–2110'],['Высота','105–1900 мм, в модели 1000'],['Вес','817 кг · масло 18 л']],
+   pw:{v:400,kw:2.2,txt:'400 В, 3 фазы (или 230 В) · 2,2 кВт'}, build:eqScissor},
+  {k:'compressor', name:'Компрессор винтовой Comprag F7', short:'Компрессор', type:'винтовой', qty:1, w:.973, d:.724, h:.964, tag:'380–420 В, 3 фазы · 5,5 кВт',
+   rows:[['Габарит','973 × 724 × 964 мм'],['Воздух','выход 1/2″'],['Шум / вес','62 дБ · 285 кг']],
+   pw:{v:400,kw:5.5,txt:'380–420 В, 3 фазы · 5,5 кВт'}, build:eqCompressor, air:true},
+  {k:'washer', name:'Мойка деталей MRS MST 1200', short:'Мойка деталей', type:'мойка', qty:1, w:1.2, d:.78, h:1.2, tag:'230 В',
+   rows:[['Габарит','1200 × 780 × 1200 мм'],['Рабочая высота','800 мм, стол 1175 × 775'],['Ёмкость','200 л и 60 л'],['Нагрузка / вес','500 кг · 80 кг']],
+   pw:{v:230,kw:null,txt:'230 В · мощность не указана'}, build:eqWasher},
+  {k:'press', name:'Пресс гидравлический 30 т', short:'Пресс 30 т', type:'ручной', qty:1, w:.74, d:.70, h:1.75, side:-1, tag:'без питания',
+   rows:[['Габарит','740 × 700 × 1750 мм'],['Между колоннами','510 мм'],['Рабочий диапазон','0–1000 мм, ход 160'],['Вес','130 кг']],
+   pw:{v:0,txt:'не нужно, насос ручной'}, build:eqPress},
+  {k:'cabinets', name:'Мебель мастерской: шкафы и верстак', short:'Шкафы и верстак', type:'сталь', qty:3, w:2.55, d:.472, h:1.925, tag:'без питания',
+   rows:[['Габарит','2550 × 472 × 1925 мм'],['Состав','шкаф, тумба, тележка, ящики, перфопанель'],['Вес','158 кг']],
+   pw:{v:0,txt:'не нужно'}, build:eqCabinets, parts:CAB_SET},
+  {k:'headlight', name:'Тестер фар механический', short:'Тестер фар', type:'лазер', qty:1, w:.6, d:.7, h:1.7, tag:'без сети',
+   rows:[['Колонна','1660 мм, поворотная'],['Основание','≈ 600 × 700 мм, на колёсах'],['Наведение','лазерная линия и точка'],['Люксметр','аналоговый']],
+   pw:{v:0,txt:'в описании не указано'}, build:eqHeadlight},
+  {k:'hl190', name:'Станок Halston HL-190', short:'Halston HL-190', type:'бак клея 50 л', qty:1, w:2.3, d:.59, h:1.0, tag:'110–220 В · 12,9 кВт',
+   rows:[['Габарит','2300 × 590 × 1000 мм'],['Бак','50 л, подготовка клея 40 мин'],['Шины','от 300-8 до 395/85 R20'],['Легковые 15–18″','180 с на шину'],['Вес','262 кг, брутто 329']],
+   pw:{v:230,kw:12.9,txt:'110–220 В · 12,9 кВт'}, build:eqHL190},
+  {k:'hc400', name:'Станок Halston HC-400', short:'Halston HC-400', type:'компактный', qty:1, w:1.0, d:.55, h:.4, tag:'110–220 В · 1,2 кВт',
+   rows:[['Габарит','1000 × 550 × 400 мм'],['Шины','от 300-8 до 315/35 R23'],['Легковые 15–18″','75 с на шину'],['Вес','55 кг, брутто 88']],
+   pw:{v:230,kw:1.2,txt:'110–220 В · 1,2 кВт'}, build:eqHC400},
+  {k:'crane', name:'Кран гаражный складной 2 т', short:'Кран 2 т', type:'складной', qty:1, w:.95, d:1.5, h:1.45, tag:'без питания',
+   rows:[['Длина × высота','1500 × 1450 мм'],['Ширина','≈ 950 мм, в описании нет'],['Подъём крюка','180–2000 мм'],['Вес','68 кг']],
+   pw:{v:0,txt:'не нужно, гидравлика ручная'}, build:eqCrane},
+  {k:'oildrain', name:'Маслосборник с вакуумным отбором 65 л', short:'Маслосборник', type:'65 + 10 л', qty:1, w:.5, d:.5, h:1.15, tag:'сжатый воздух', airUse:'маслосборник',
+   rows:[['Бак','65 л и мерная колба 10 л'],['Воронка','Ø 390 мм, высота 1000–1415'],['Шланги','слив 1,5 м · отбор 1,3 м'],['Отбор','1,5–2 л/мин при 70–80 °C']],
+   pw:{v:0,txt:'сеть не нужна, воздух от компрессора'}, build:eqOilDrain},
+  {k:'lifttable', name:'Стол подъёмный гидравлический 1 т', short:'Стол подъёмный', type:'1000 кг', qty:1, w:1.25, d:.61, h:1.0, tag:'без питания',
+   rows:[['Платформа','1200 × 610 мм'],['Высота','500–1700 мм, в модели 1000'],['Ручка / колёса','1020 мм · Ø 150 × 50'],['Вес','≈ 190 кг']],
+   pw:{v:0,txt:'не нужно, насос ножной'}, build:eqLiftTable},
+  {k:'hexlight', name:'Светильник LED «соты» 5 × 2,3 м', short:'Светильник «соты»', type:'на тросах', qty:0, w:5.0, d:2.3, h:.06, hang:true, tag:'подвес',
+   rows:[['Размер','5000 × 2300 мм, 14 сот: ряды 5 + 4 + 5, белый профиль без вставок'],['Подвес','5 тросов к кровле, по умолчанию 5,20 м'],['Высота','меняется в карточке светильника']],
+   pw:{v:230,kw:null,light:true,txt:'230 В · освещение, мощность по паспорту'}, build:eqHexLight},
+];
+const CAT=Object.fromEntries([...CATALOG,...CAB_PARTS].map(c=>[c.k,c]));
+const FIXED_PW=[{short:'Шиномонтаж MO320',pw:{v:400,kw:.75}},{short:'Балансировка WB220L',pw:{v:230,kw:.18}}];   // already in the tyre zone
+const INV_KEY='garage-inventory-v1';
+let INV={next:1,items:[]};
+try{ const s=JSON.parse(localStorage.getItem(INV_KEY)||'null');                     // stored data: keep only known, well-formed entries
+  if(s && Array.isArray(s.items)){
+    const OLD=['cabTop','cabBase','cabDrawers','cabCart','cabPeg','cabWall','cabShelf'], top=new Set(), done=new Set();
+    for(const it of s.items) if(it && it.k==='cabTop') top.add(it.g);
+    s.items=s.items.flatMap(it=>{ if(!it || !OLD.includes(it.k)) return [it];
+      if((it.k==='cabTop' || !top.has(it.g)) && !done.has(it.g)){ done.add(it.g); return [{...it,k:'cabBench'}]; }
+      delete LAYOUT['inv'+it.id]; return []; });
+    const items=s.items.filter(it=>it && CAT[it.k] && Number.isInteger(it.id) && isFinite(it.x) && isFinite(it.z));
+    INV={next:Math.max(1,...items.map(it=>it.id+1)),items}; } }catch(e){}
+const saveInv=()=>{ try{ localStorage.setItem(INV_KEY,JSON.stringify(INV)); }catch(e){} };
+const num=v=>String(+v.toFixed(2)).replace('.',',');
+let invGroup;
+function invItem(it){
+  const c=CAT[it.k], inner=new THREE.Group(); c.build(inner,it);
+  const lamp=inner.userData.lamp;                                                   // hanging light: dims and tag ride with it
+  let ds;                                                                           // parts of a set: dims only while selected, no tag
+  if(c.part){ ds=new THREE.Group(); ds.visible=false; inner.add(ds); } else ds=dimSet(lamp||inner);
+  if(c.dims) c.dims(ds);
+  else if(lamp){ dim(ds,V(-c.w/2,-.05,c.d/2+.15),V(c.w/2,-.05,c.d/2+.15),fmt(c.w),V(0,0,1),true); dim(ds,V(c.w/2+.15,-.05,-c.d/2),V(c.w/2+.15,-.05,c.d/2),fmt(c.d),V(1,0,0),true); }
+  else { const w=c.w, d=c.d, h=c.h, sx=(c.side||1)*(w/2+.12);
+    dim(ds,V(-w/2,.03,d/2+.12),V(w/2,.03,d/2+.12),fmt(w),V(0,0,1),true);
+    dim(ds,V(sx,.03,-d/2),V(sx,.03,d/2),fmt(d),V(1,0,0),true);
+    dim(ds,V(-sx,0,d/2),V(-sx,h,d/2),fmt(h),V(0,0,1),true); }
+  if(!c.part){ const an=new THREE.Object3D(); an.position.set(0,lamp?.35:(c.tagY||c.h)+.3,0); (lamp||inner).add(an);
+    const el=document.createElement('div'); el.className='room'; el.innerHTML=`<b>${c.short}</b><span>${lamp?`${c.tag} ${fmt(lamp.position.y)}`:c.tag}</span>`; labelsEl.appendChild(el);
+    dims.push({el,anchor:an,near:20}); inner.userData.tagEl=el; }
+  inner.position.set(it.x,0,it.z);
+  const m=movable('inv'+it.id,c.name,inner,it.x,it.z,invGroup); m.userData.inv=it.id; m.userData.k=it.k; if(c.part) m.userData.selDims=ds; return m;
+}
+function buildInventory(){ HANG.length=0; invGroup=new THREE.Group(); G.add(invGroup); INV.items.forEach(invItem); renderInv(); }
+function addInv(k){
+  const t=controls.target; let x=t.x, z=t.z;                                        // where the camera looks, or the middle of the hall
+  if(!(x>0 && x<P.W && z>0 && z<L())){ x=P.W/2; z=L()/2; }
+  x=Math.min(P.W-1,Math.max(1,x)); z=Math.min(L()-1,Math.max(1,z));
+  const it={id:INV.next++,k,x:+x.toFixed(2),z:+z.toFixed(2)}; INV.items.push(it);
+  const m=invItem(it); keepInside(m);
+  const h=HOME[m.userData.movable]; it.x=h.x=+m.position.x.toFixed(3); it.z=h.z=+m.position.z.toFixed(3);
+  saveInv(); saveLayout(); select(m); renderInv();
+}
+function removeInv(m){
+  const key=m.userData.movable, id=m.userData.inv, inM=o=>{ while(o && o!==m) o=o.parent; return !!o; };
+  select(null);
+  dims=dims.filter(d=>{ const x=inM(d.anchor); if(x) d.el.remove(); return !x; }); dimSets=dimSets.filter(s=>!inM(s));
+  m.removeFromParent(); delete movers[key]; delete HOME[key]; delete LAYOUT[key];
+  INV.items=INV.items.filter(it=>it.id!==id); saveInv(); saveLayout(); renderInv();
+}
+function splitInv(m){
+  const c=CAT[m.userData.k], g=m.userData.inv, r=m.rotation.y, px=m.position.x, pz=m.position.z, cs=Math.cos(r), sn=Math.sin(r);
+  if(!c.parts) return; removeInv(m);
+  for(const p of c.parts){
+    const it={id:INV.next++,k:p.k,x:+(px+p.ox*cs+p.oz*sn).toFixed(3),z:+(pz-p.ox*sn+p.oz*cs).toFixed(3),g};
+    INV.items.push(it); invItem(it).rotation.y=r;
+  }
+  saveInv(); saveLayout(); renderInv();
+}
+function renderInv(){
+  const cnt=k=>{ const whole=INV.items.filter(it=>it.k===k).length, split=new Set(INV.items.filter(it=>CAT[it.k].part===k).map(it=>it.g)).size;
+    return `в гараже ${whole+split}${CAT[k].qty?` из ${CAT[k].qty}`:''}${split?`, разделено ${split}`:''}`; };
+  $('inv').innerHTML=CATALOG.map(c=>`<div class="card"><span class="t"><b>${c.name}</b><span>${c.type}</span></span>
+    <dl>${c.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>Питание</dt><dd>${c.pw.txt}</dd></dl>
+    <div class="foot"><span>${cnt(c.k)}</span><button class="btn" data-add="${c.k}">Добавить</button></div></div>`).join('');
+  const seen=new Set(), all=[...INV.items.flatMap(it=>{ const c=CAT[it.k]; if(!c.part) return [c];   // a split set still counts once
+    if(seen.has(it.g)) return []; seen.add(it.g); return [CAT[c.part]]; }),...(P.tires?FIXED_PW:[])];
+  const line=(v,title)=>{ const grp=new Map();
+    for(const c of all) if(c.pw.v===v){ const e=grp.get(c.short)||{n:0,kw:c.pw.kw}; e.n++; grp.set(c.short,e); }
+    if(!grp.size) return ''; let kw=0;
+    const parts=[...grp].map(([s,{n,kw:k}])=>{ kw+=(k||0)*n; return `${s}${n>1?' × '+n:''}${k?' — '+num(k*n)+' кВт':''}`; });
+    return `<div><b>${title}</b><span>${parts.join(' · ')}${kw?`. Всего ${num(kw)} кВт`:''}</span></div>`; };
+  const users=[...(P.tires?['шиномонтаж, 8–12 бар']:[]),...new Set(INV.items.map(it=>CAT[it.k].airUse).filter(Boolean))];
+  const air=INV.items.some(it=>CAT[it.k].air) ? `<div><b>Воздух</b><span>от компрессора, выход 1/2″${users.length?' → '+users.join(', '):''}</span></div>`
+    : INV.items.some(it=>CAT[it.k].airUse) ? `<div><b>Воздух</b><span>нужен: ${users.join(', ')}. Компрессор пока не поставлен</span></div>` : '';
+  $('invSum').innerHTML=`<p class="cap">Что подключать</p>`+(line(400,'400 В, 3 фазы')+line(230,'230 В')+air+line(0,'Без питания')||'<div><span>Пока ничего не расставлено.</span></div>');
+}
+
+// ---------- wiring: panel in the electrical room, metal tray on the walls, one cable per powered machine ----------
+// The tray is a loop round the hall at 3.2 m (above the WC unit and the office), lifted over the gate along the gate wall.
+// Each cable: up from the panel through the unit's roof, the shorter way round the loop to the drop point, down the wall to a
+// socket at 1.2 m, then across the floor to the machine. The drop point gives the shortest cable with floor metres counted
+// three times; on the floor the cable runs square to the wall. Everything is recomputed whenever equipment is placed, moved or removed.
+Object.assign(M,{
+  wGrey: std(0xdcdfe3,{roughness:.9}),
+  wGreyGlass: new THREE.MeshStandardMaterial({color:0xe6e9ec,roughness:.9,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}),
+  wHit: new THREE.MeshBasicMaterial({visible:false}),
+  wTray: std(0xc3c8cd,{roughness:.4,metalness:.25}),                              // galvanised perforated tray
+});
+const WIRE={Ht:3.2, ow:.55, oe:.3, sock:1.2};   // tray height; tray centre off the long walls (in front of the 0.43 m columns) and off the others
+const WGRP=[null,{n:'Шиномонтажный пост',c:'#f76707'},{n:'Пост антипрокола',c:'#1971c2'},{n:'Ножничный подъёмник',c:'#2f9e44'},   // cable colour = group (owner)
+  {n:'Двухстоечный подъёмник',c:'#9c36b5'},{n:'Склад',c:'#0c8599'},{n:'Комната над складом',c:'#e64980'},{n:'Офис',c:'#b08900'},{n:'Освещение зала',c:'#fcc419'}];
+const wMat={}, wMatDim={};
+function wireMat(c,dim){ const T=dim?wMatDim:wMat;
+  return T[c]||(T[c]=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.3,roughness:.5,transparent:!!dim,opacity:dim?.15:1,depthWrite:!dim})); }
+const wLine={}, wLineDim={};   // screen-width lines for the cables-only view, so routes read from any distance
+function wireLineMat(c,dim){ const T=dim?wLineDim:wLine;
+  return T[c]||(T[c]=new LineMaterial({color:c,linewidth:dim?2:4,transparent:!!dim,opacity:dim?.25:1,depthWrite:!dim})); }
+const wDash=[0,1].map(dim=>new LineMaterial({color:0xffffff,linewidth:dim?1:2,dashed:true,dashSize:.3,gapSize:.3,transparent:true,opacity:dim?.3:1,depthWrite:false,
+  polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-8}));                         // 400 V marking: white dashes over the group colour
+wDash.push(new LineMaterial({color:0xffffff,linewidth:2,dashed:true,dashSize:.3,gapSize:.3,transparent:true,depthTest:false,depthWrite:false}));   // [2]: on the chosen cable, seen through everything
+const wLineTop={};   // the chosen cable, seen through furniture, walls and ceilings
+function wireLineTop(c){ return wLineTop[c]||(wLineTop[c]=new LineMaterial({color:c,linewidth:5,transparent:true,depthTest:false,depthWrite:false})); }
+const wChip=(c,v)=>v===400?`repeating-linear-gradient(135deg,${c} 0 3px,#fff 3px 5px)`:c;   // the same marking on list chips and labels
+let wireGroup=null, wireData=[], wireTray={len:0,turns:0,rise:0}, wireFocus=false, wireSel=-1, wireHits=[], wireDown=null, wireGeos=[];
+let wirePa=null, wireSockHits=[], wireSockInfo={}, sockDrag=null, sockSel=null, wireDirty=false, wireGreyed=false;
+const SOCK_KEY='garage-sockets-v1';   // sockets the owner moved: wall {w,s,y} = place along the tray loop and height; bench {b,x,y} = spot on the pegboard
+let SOCK={}; try{ const o=JSON.parse(localStorage.getItem(SOCK_KEY)||'{}');
+  for(const [k,v] of Object.entries(o||{})) if(v && isFinite(v.y) && ((v.w && isFinite(v.s)) || (v.b && isFinite(v.x)))) SOCK[k]=v; }catch(e){}
+const saveSock=()=>{ try{ localStorage.setItem(SOCK_KEY,JSON.stringify(SOCK)); }catch(e){} };
+const wireOn=()=>P.wires && !PHOTOS[mode];
+const f1=v=>v.toFixed(1).replace('.',',');
+
+function wirePath(){   // tray centre line: closed loop, starting at the gate's left edge; inward wall normals
+  const W=P.W, Lh=L(), {Ht,ow,oe}=WIRE, xo=Math.min(P.stW,P.W-1.5), zs=(P.bays-2)*P.bay-.05;
+  const gl=Math.max(ow+.3,P.doorX-.3), gr=Math.min(W-ow-.3,P.doorX+P.doorW+.3), Hg=Math.max(Ht+.3,Math.min(P.doorH+.7,Math.min(yD(gl),yD(gr))-.3));
+  const g=(x,z,y=Ht)=>V(x,y,z), NZ=V(0,0,1);
+  const pts=[g(gl,oe),g(ow,oe),g(ow,zs-oe),g(xo+oe,zs-oe),g(xo+oe,Lh-oe),g(W-ow,Lh-oe),g(W-ow,oe),g(gr,oe),g(gr,oe,Hg),g(gl,oe,Hg),g(gl,oe)];
+  const seg=[{n:NZ,off:oe},{n:V(1,0,0),off:ow,cols:true},{n:V(0,0,-1),off:oe},{n:V(1,0,0),off:oe},{n:V(0,0,-1),off:oe},{n:V(-1,0,0),off:ow,cols:true},
+    {n:NZ,off:oe},{n:NZ,off:oe,up:true},{n:NZ,off:oe,up:true},{n:NZ,off:oe,up:true}];   // gate wall above the office, then up, over the gate, down
+  const S=[0]; for(let k=1;k<pts.length;k++) S.push(S[k-1]+pts[k].distanceTo(pts[k-1]));
+  return {pts,seg,S,len:S[S.length-1]};
+}
+const loopD=(pa,a,b)=>{ const d=Math.abs(a-b); return Math.min(d,pa.len-d); };
+function loopPath(pa,sa,sb,o){   // the shorter way round
+  const d=Math.abs(sb-sa); if(d<=pa.len-d) return subPath(pa,sa,sb,o);
+  return sb>sa ? [...subPath(pa,sa,0,o),...subPath(pa,pa.len,sb,o).slice(1)] : [...subPath(pa,sa,pa.len,o),...subPath(pa,0,sb,o).slice(1)];
+}
+function loopSpan(pa,sa,sb){ const d=Math.abs(sb-sa); return d<=pa.len-d ? [[Math.min(sa,sb),Math.max(sa,sb)]] : [[0,Math.min(sa,sb)],[Math.max(sa,sb),pa.len]]; }
+function pathAt(pa,s){ const {pts,S}=pa; let k=1; while(k<S.length-1 && S[k]<s) k++;
+  const t=Math.min(1,Math.max(0,(s-S[k-1])/((S[k]-S[k-1])||1))); return {p:pts[k-1].clone().lerp(pts[k],t), k:k-1}; }
+const pathVtx=(pa,j,o)=>{ const a=pa.seg[j-1].n, b=pa.seg[j].n; return pa.pts[j].clone().addScaledVector(a.clone().add(b).divideScalar(1+a.dot(b)),o); };
+function subPath(pa,sa,sb,o=0){   // points from sa to sb along the tray, shifted o towards the hall
+  const A=pathAt(pa,sa), B=pathAt(pa,sb), out=[A.p.clone().addScaledVector(pa.seg[A.k].n,o)];
+  if(sa<sb) for(let j=A.k+1;j<=B.k;j++) out.push(pathVtx(pa,j,o));
+  else for(let j=A.k;j>B.k;j--) out.push(pathVtx(pa,j,o));
+  out.push(B.p.clone().addScaledVector(pa.seg[B.k].n,o));
+  return out.filter((p,i)=>!i || p.distanceTo(out[i-1])>1e-4);
+}
+function wireSamples(pa){   // candidate drop points every 5 cm, skipping walls behind the WC unit / the office, and the columns
+  const W=P.W, Lh=L(), bl=[], grow=(x0,x1,z0,z1)=>[x0<.8?-1:x0-.05, x1>W-.8?W+1:x1+.05, z0<.8?-1:z0-.05, z1>Lh-.8?Lh+1:z1+.05];
+  if(movers.cabin){ const b=footprint(movers.cabin); bl.push(grow(b.min.x,b.max.x,b.min.z,b.max.z)); }
+  const o=offBox(); bl.push(grow(o.a,o.b,0,o.d));
+  const cols=[]; for(let k=0;k<=P.bays;k++) cols.push(k===0?.09:k===P.bays?Lh-.09:k*P.bay);
+  const out=[];
+  for(let s=0;s<=pa.len;s+=.05){ const {p,k}=pathAt(pa,s), sg=pa.seg[k], w=p.clone().addScaledVector(sg.n,-(sg.off-.05));
+    if(sg.up || bl.some(([x0,x1,z0,z1])=>w.x>x0&&w.x<x1&&w.z>z0&&w.z<z1)) continue;
+    if(sg.cols && cols.some(c=>Math.abs(w.z-c)<.2)) continue;
+    out.push({s,p,w,k}); }
+  return out;
+}
+function wireLoads(){   // machines on their own line, the extra socket blocks (3 at the tyre post, 3 behind HL-190, 4 in the bench at each lift),
+                        // then one line to a small board in the store, the room above it and the office; every load gets its group 1–7
+  const out=[], mv=it=>movers['inv'+it.id], GK={hl190:2,hc400:2,scissor:3,twopost:4};
+  if(P.tires) [['mo320',FIXED_PW[0]],['wb220',FIXED_PW[1]]].forEach(([k,f])=>{ if(movers[k]) out.push({key:'m:'+k,name:f.short,pw:f.pw,m:movers[k],grp:1}); });
+  for(const it of INV.items){ const c=CAT[it.k], m=mv(it); if(m && c.pw && c.pw.v && !c.pw.light) out.push({key:'m:inv'+it.id,name:c.short,pw:c.pw,m,grp:GK[it.k]}); }
+  const blk=(key,name,n,at,face=null,ex={})=>out.push({key,name,block:n,at,face,pw:{v:230,amp:16},...ex});
+  const ctr=m=>{ const b=footprint(m); return V((b.min.x+b.max.x)/2,0,(b.min.z+b.max.z)/2); };
+  if(P.tires && movers.mo320 && movers.wb220) blk('b:tire','Розетки у шиномонтажа',3,ctr(movers.mo320).add(ctr(movers.wb220)).multiplyScalar(.5),null,{grp:1});
+  for(const it of INV.items) if(it.k==='hl190' && mv(it)){ const m=mv(it); m.updateMatrixWorld(true); blk('b:hl'+it.id,'Розетки за антипроколом HL-190',3,m.localToWorld(V(.85,0,-.6)),null,{grp:2}); }
+  const lifts=INV.items.filter(it=>(it.k==='scissor'||it.k==='twopost') && mv(it)), benches=INV.items.filter(it=>(it.k==='cabinets'||it.k==='cabBench') && mv(it));
+  const pairs=[];                                                                          // each lift takes the nearest bench, each bench once
+  for(const l of lifts){ const b=footprint(mv(l));
+    for(const bn of benches){ const m=mv(bn); m.updateMatrixWorld(true);
+      const p=m.localToWorld(V(bn.k==='cabinets'?.31:0,1.15,-.199)), dx=Math.max(b.min.x-p.x,0,p.x-b.max.x), dz=Math.max(b.min.z-p.z,0,p.z-b.max.z);
+      pairs.push({l,bn,p,m,lx:bn.k==='cabinets'?.31:0,d:Math.hypot(dx,dz),face:V(Math.sin(m.rotation.y),0,Math.cos(m.rotation.y))}); } }
+  pairs.sort((u,v)=>u.d-v.d); const usedL=new Set(), usedB=new Set(), got=new Map();
+  for(const q of pairs) if(!usedL.has(q.l.id) && !usedB.has(q.bn.id)){ usedL.add(q.l.id); usedB.add(q.bn.id); got.set(q.l.id,q); }
+  for(const l of lifts){ const nm=l.k==='scissor'?'ножничного подъёмника':'подъёмника 5 т', q=got.get(l.id), grp=l.k==='scissor'?3:4;
+    if(q) blk('b:lift'+l.id,`Розетки в верстаке у ${nm}`,4,q.p,q.face,{bench:q.m,lx:q.lx,grp}); else blk('b:lift'+l.id,`Розетки у ${nm}, верстака рядом нет`,4,ctr(mv(l)),null,{grp}); }
+  const pp=V(1.13,1.8,.16); if(cabPanel){ cabPanel.updateWorldMatrix(true,false); cabPanel.getWorldPosition(pp); }
+  // owner's scheme: the lights stand in rows along the hall. Per row two breakers in the main panel and one 5-core cable along the tray, up
+  // and under the roof to a small junction box at the middle light (on the corner of its corner cell nearest the panel); from the box a
+  // 3-core cable of its own to every light: lights 1–3 on one breaker, 4–5 on the other. A second row's cable rises where the first one does.
+  const LT=[]; for(const it of INV.items){ const c=CAT[it.k], m=mv(it), lp=m && m.children[0].userData.lamp; if(!lp || !c.pw || !c.pw.light) continue;
+    lp.updateWorldMatrix(true,false); LT.push({it,c0:lp.localToWorld(V(0,0,0)),cs:[[-1,-1],[1,-1],[-1,1],[1,1]].map(([sx,sz])=>lp.localToWorld(V(sx*2.5,0,sz*.92)))}); }   // cell corners at ±W/2, ±2D/5
+  LT.sort((a,b)=>a.c0.x-b.c0.x); const rows=[];
+  for(const l of LT){ const r=rows[rows.length-1]; if(r && Math.abs(l.c0.x-r[r.length-1].c0.x)<1.5) r.push(l); else rows.push([l]); }   // a row: centres within 1.5 m across the hall
+  const near=(cs,q)=>cs.reduce((a,b)=>Math.hypot(b.x-q.x,b.z-q.z)<Math.hypot(a.x-q.x,a.z-q.z)?b:a);
+  rows.forEach((row,r)=>{ row.sort((a,b)=>a.c0.z-b.c0.z);                                          // light 1 nearest the gate
+    const R={row}, bi=Math.floor((row.length-1)/2); rowSetBox(R,near(row[bi].cs,pp),bi);              // first row: box at the middle light, corner nearest the panel
+    if(r) R.follow=true;                                                                            // owner: the next rows get theirs where the cable arrives
+    const nm=rows.length===2?(r?'правый ряд':'левый ряд'):`${r+1}-й ряд слева`;                    // facing the gate, the black wall is on the left
+    out.push({key:'lr:'+r,name:`Освещение, ${nm}`,pw:{v:230,light:true},lamp:true,lampRow:R,at:R.row[R.bi].t,grp:8}); });
+  const xo=Math.min(P.stW,P.W-1.5), zs=(P.bays-2)*P.bay, o=offBox();
+  const room=(key,name,grp,at,ex={})=>out.push({key,name,room:true,grp,at,pw:{v:230,amp:16},...ex});
+  room('r:store','Склад',5,V(xo-1.2,1.5,zs));                                               // on the store front, ground floor
+  room('r:upper','Комната над складом',6,V(xo-.6,3.0,zs));                                   // same wall, just above the upper floor
+  room('r:office','Офис',7,V(o.a+.14,1.5,.45),{fix:V(1,0,0),pw:{v:230,amp:32}});                                 // inside, on the solid piece by the door
+  const anc=[]; for(const ld of out) if(ld.m && ld.grp && !ld.lamp && !anc[ld.grp]) anc[ld.grp]=ctr(ld.m);   // machines without a post of their own:
+  for(const ld of out) if(!ld.grp){ const c=ctr(ld.m);                                         // the room they stand in, else the nearest post
+    if(c.x<xo && c.z>zs) ld.grp=5; else if(c.x>o.a && c.x<o.b && c.z<o.d) ld.grp=7;
+    else { let bd=1e9; ld.grp=1; anc.forEach((a,g)=>{ const d=Math.hypot(a.x-c.x,a.z-c.z); if(d<bd){ bd=d; ld.grp=g; } }); } }
+  return out;
+}
+function sockBlock(n,p,f){   // n-gang 230 V socket block facing f
+  const g=new THREE.Group(); g.position.copy(p); g.rotation.y=Math.atan2(f.x,f.z); wireGroup.add(g); const W=n*.075+.03;
+  box(M.ceramic,W,.095,.04,0,0,0,g,false).userData.keep=true;
+  for(let k=0;k<n;k++) box(M.eqGap,.045,.045,.006,-W/2+.0525+k*.075,0,.021,g,false).userData.keep=true;
+  return W;
+}
+const WSEC=[[2.5,25],[4,32],[6,40],[10,55],[16,75],[25,100],[35,125]], WBRK=[16,20,25,32,40,50,63,80,100,125];
+const rng=(a,b)=>a===b?`${a}`:`${a}–${b}`;
+function rowSetBox(R,c,li){   // junction box beside corner c of light li; the other lights take their corner nearest the box; breakers 1–3 and 4–5
+  const L=R.row[li], ou=c.clone().sub(L.c0).setY(0).normalize(), na=Math.ceil(R.row.length*.6); R.bi=li; R.box=c.clone().addScaledVector(ou,.25).setY(c.y+.06);
+  R.row.forEach((l,j)=>{ l.no=j+1; l.g=j<na?1:2; l.t=j===li?c:l.cs.reduce((a,b)=>Math.hypot(b.x-R.box.x,b.z-R.box.z)<Math.hypot(a.x-R.box.x,a.z-R.box.z)?b:a); }); }
+function lightCab(len,n,cores,brk){ const Iu=3*n, s=[1.5,2.5,4].find(x=>2*len*Iu*.0175/x/230*100<=3)||4;   // about 700 W a light while the sheet gives no power
+  return {txt:`${cores} × ${String(s).replace('.',',')} мм²`, brk, I:0, guess:true}; }
+function cableFor(pw,len){   // rough guide: current → breaker → copper section, then voltage drop kept under 3 %
+  const three=pw.v===400, kw=pw.kw||0, amp=pw.amp||0, I=amp||(kw?(three?kw*1000/(Math.sqrt(3)*400*.85):kw*1000/230):0);
+  if(pw.light){ const Iu=I||3, s=[1.5,2.5,4].find(x=>2*len*Iu*.0175/x/230*100<=3)||4;   // lighting: 10 A, sized for about 700 W while the sheet gives no power
+    return {txt:`3 × ${String(s).replace('.',',')} мм²`, brk:10, I, guess:!kw}; }
+  const brk=amp?(WBRK.find(b=>b>=amp)||125):(WBRK.find(b=>b>=Math.max(16,I*1.1))||125), Iu=I||brk*.6;   // socket groups: sized for the full 16 A
+  let k=WSEC.findIndex(([,a])=>a>=brk); if(k<0) k=WSEC.length-1;
+  const drop=s=>three?Math.sqrt(3)*len*Iu*.0175*.85/s/400*100:2*len*Iu*.0175/s/230*100;
+  while(k<WSEC.length-1 && drop(WSEC[k][0])>3) k++;
+  const s=WSEC[k][0]; return {txt:`${three?5:3} × ${String(s).replace('.',',')} мм²`, brk, I, guess:!kw && !amp};
+}
+const plen=pts=>pts.reduce((a,p,i)=>i?a+p.distanceTo(pts[i-1]):0,0);
+// ---------- office sockets (owner's go-ahead): four lines from the office board through the ceiling void and down the walls ----------
+// No floor boxes: the slab cannot be chased. Sockets sit on the outer wall, the long plain wall, the post and the solid wall pieces;
+// furniture carries its own socket spots (userData.outlets) so they follow it along its wall when it is moved.
+const OLINE=[null,'Кофемашина','Кофейный уголок','Рабочие места','Бытовые розетки'];
+let offWire=null, offSum=null;
+const plateW=fr=>fr.reduce((a,f)=>a+f.length*.075+.03,0)+.02*(fr.length-1);
+function oPlate(par,p,f,frames,y,vert){   // a row of frames centred on p, facing f: s = 230 V socket, u = USB-A + USB-C, r = RJ45; vert: stacked up a frame profile
+  const g=new THREE.Group(); g.position.copy(p); if(y!==undefined) g.position.y=y; g.rotation.y=Math.atan2(f.x,f.z); if(vert) g.rotateZ(Math.PI/2); par.add(g);
+  const k=(m,...a)=>{ box(m,...a,g,false).userData.keep=true; }; let x=-plateW(frames)/2;
+  for(const fr of frames){ const w=fr.length*.075+.03, c=x+w/2; k(M.ceramic,w,.095,.04,c,0,0);
+    fr.forEach((t,j)=>{ const u=c-w/2+.0525+j*.075;
+      if(t==='s') k(M.eqGap,.045,.045,.006,u,0,.021);
+      else if(t==='u'){ k(M.eqGap,.014,.006,.006,u,.012,.021); k(M.eqGap,.009,.004,.006,u,-.012,.021); }
+      else k(M.eqGap,.016,.014,.006,u,-.004,.021); });
+    x+=w+.02; }
+}
+function officeLines(id0){
+  offSum=null; if(!officeGroup) return;
+  const og=offWire=new THREE.Group(); og.visible=P.office; wireGroup.add(og);
+  const o=offBox(), ix0=o.a+.1, ix1=o.b-.1, iz1=o.d-.1, gh=2*.035+P.offG, yc=gh+.06, go=gateOpenings(), col=WGRP[7].c;
+  const fx0=Math.max(ix0,P.doorX+P.doorW+.62+.15), pc=[(ix0+ix1)/2,iz1/2], bd=V(o.a+.14,1.5,.45);   // the board: where the line from the main panel ends
+  const pts=[{p:V(ix0+.02,.3,.45),n:V(1,0,0),fr:[['s','s']],line:4,name:'у входа, под щитком'},
+    {p:V(pc[0],.3,pc[1]+.18),n:V(0,0,1),fr:[['s','s']],line:4,name:'на столбе, со стороны стола'}];
+  // walls seen from inside: along x or z, where a plate's centre sits, the glazed stretch with its 35 mm frame profiles (as buildOffice draws them)
+  const posts=officeGroup.userData.posts||[], side=.75, gm=(a,b)=>{ const n=Math.max(1,Math.round((b-a)/1.2)), pw=(b-a-(n+1)*.035)/n; return Array.from({length:n+1},(_,i)=>a+i*(pw+.035)+.0175); };
+  const WALL={ f:{ax:'x',n:V(0,0,1),at:.042,u0:fx0,u1:ix1}, l:{ax:'z',n:V(-1,0,0),at:ix1-.02,u0:.3,u1:iz1},
+    r:{ax:'x',n:V(0,0,-1),at:iz1-.02,ga:iz1,u0:ix0,u1:ix1,glass:[o.a+side,o.b-side]},
+    g:{ax:'z',n:V(1,0,0),at:ix0+.02,ga:ix0,u0:.3,u1:iz1,glass:[side+1.15,o.d-side],door:[side,side+1.15]} };
+  for(const k of ['r','g']) WALL[k].mull=gm(...WALL[k].glass);
+  const pick=(ms,u,pref,U0,U1)=>{ const cd=m=>Math.min(m-U0,U1-m), nb=ms.filter(m=>Math.abs(m-u)<.9);   // near: the profile closest; corner: the one nearest the corner
+    return pref==='corner' && nb.length ? nb.reduce((a,b)=>cd(a)<=cd(b)?a:b) : ms.reduce((a,b)=>Math.abs(a-u)<=Math.abs(b-u)?a:b); };
+  for(const key of ['ofBar','ofGuest','ofTv','ofSofa','ofDesk']){ const m=movers[key]; if(!m) continue; const inner=m.children[0]; inner.updateMatrixWorld(true);
+    for(const u of inner.userData.outlets||[]){ const p=inner.localToWorld(u.p.clone()), w=plateW(u.fr)/2+.02, q={...u,p}, y=p.y;
+      const dist={f:p.z,l:ix1-p.x,r:iz1-p.z,g:p.x-ix0}; let wk=u.wall;
+      if(!(dist[wk]<.7)) wk=Object.keys(dist).reduce((a,b)=>dist[a]<=dist[b]?a:b);           // furniture moved to another wall: the wall nearest it
+      const W=WALL[wk]; let s=Math.min(W.u1-w,Math.max(W.u0+w,W.ax==='x'?p.x:p.z)), at=W.at; q.n=W.n.clone();
+      if(wk==='f'){
+        for(const c of posts) if(Math.abs(s-c)<.15+w) s=s<c?c-.15-w:c+.15+w;                     // off the black pilasters
+        if(go.ok){ const [d0,d1]=go.door, [w0,w1,c0]=go.win, mem=[w0+.05,(w0+w1)/2,w1-.05];       // window frame: both sides and the centre post
+          if(s>d0-w && s<d1+w) s=s<(d0+d1)/2?d0-w:d1+w;
+          const inWin=s>w0-w && s<w1+w;
+          if(inWin && y>c0-.1){ s=pick(mem,s,u.frame,ix0,ix1); at=.025; q.vert=true; q.via='по раме окна'; }   // in front of the window: on its frame
+          else if(u.frame && Math.abs(s-(w0+w1)/2)<(w1-w0)/2+1.6){ const mf=pick(mem,s,u.frame,ix0,ix1);    // owner: the cable down the window frame next to it
+            if(inWin) s=mf+Math.sign(s-mf||1)*(w+.03); q.drop=V(mf,0,.042); q.via='по раме окна'; }
+          else if(inWin) q.drop=V(w1+.12,0,.042); } }
+      else if(W.glass){ const [g0,g1]=W.glass;
+        if(s>g0 && s<g1){ s=pick(W.mull,s,u.frame,W.u0,W.u1); at=W.ga; q.vert=true; q.via='по профилю стекла'; }   // glazing: on a frame profile, the cable down it
+        else if(s>g0-w && s<=g0) s=g0-w; else if(s>=g1 && s<g1+w) s=g1+w;
+        if(W.door && s>W.door[0]-w && s<W.door[1]+w) s=W.door[0]-w>W.u0+w?W.door[0]-w:W.door[1]+w; }
+      if(W.ax==='x'){ p.x=s; p.z=at; } else { p.z=s; p.x=at; }
+      q.top=y+(q.vert?plateW(u.fr)/2+.01:.06);
+      if(u.duct && wk==='r' && !q.vert){ const d=inner.localToWorld(u.duct.clone()); q.duct=Math.abs(d.z-iz1)<.4 && Math.abs(d.x-p.x)<3?d.x:null; }   // skirting duct while the desk stands on the glazing
+      pts.push(q); } }
+  for(const q of pts) if(q.top==null) q.top=q.p.y+.06;
+  let ns=0, rj=0, usb=0, duct=0;
+  for(const q of pts){ oPlate(og,q.p,q.n,q.fr,undefined,q.vert); if(q.up) oPlate(og,q.p,q.n,q.up,q.p.y+(q.vert?-.2:.15),q.vert);
+    const all=[...q.fr,...(q.up||[])].flat(); q.ns=all.filter(t=>t==='s').length; q.rj=all.filter(t=>t==='r').length; q.usb=all.includes('u');
+    ns+=q.ns; rj+=q.rj; usb+=q.usb?1:0;
+    if(q.duct!=null){ const xs=q.p.x-plateW(q.fr)/2-.03, z=iz1-.012, dk=(sx,sy,x,y)=>{ box(M.ceramic,sx,sy,.024,x,y,z,og,false).userData.keep=true; };
+      dk(.035,q.p.y-.05,xs,(q.p.y-.05)/2); dk(Math.abs(xs-q.duct)+.035,.05,(xs+q.duct)/2,.025); duct+=Math.abs(xs-q.duct)+q.p.y; } }
+  const sock=(n)=>`${n} ${n===1?'розетка':n<5?'розетки':'розеток'}`;
+  let id=id0;
+  for(let L=1;L<=4;L++){
+    const rest=pts.filter(q=>q.line===L); if(!rest.length) continue;
+    const off=(L-2.5)*.05, path=[], br=[], seq=[], wl=q=>q.p.clone().addScaledVector(q.n,-.012), dr=q=>q.drop?q.drop.clone().setY(0).addScaledVector(q.n,-.012):wl(q);
+    let cx=bd.x, cz=bd.z+off, prev=null;
+    while(rest.length){ rest.sort((a,b)=>{ const A=dr(a), B=dr(b); return Math.abs(A.x-cx)+Math.abs(A.z-cz)-Math.abs(B.x-cx)-Math.abs(B.z-cz); });
+      const q=rest.shift(), d=dr(q), c=wl(q), top=q.top; seq.push(q);
+      if(Math.hypot(d.x-bd.x,d.z-bd.z)<.35){ br.push([V(c.x,bd.y-.2,c.z),V(c.x,top,c.z)]); continue; }   // right under the board: its own short cable from the board's bottom
+      {
+        if(!prev) path.push(V(cx,bd.y+.2,cz));
+        else { const pd=dr(prev), pc2=wl(prev); if(prev.drop) path.push(V(pd.x,prev.p.y,pd.z)); else path.push(V(pc2.x,prev.top,pc2.z)); }
+        path.push(V(cx,yc,cz)); if(Math.abs(d.x-cx)>1e-3) path.push(V(d.x,yc,cz)); if(Math.abs(d.z-cz)>1e-3) path.push(V(d.x,yc,d.z));
+        if(q.drop) path.push(V(d.x,q.p.y,d.z),V(c.x,q.p.y,c.z)); else path.push(V(c.x,top,c.z)); }
+      prev=q; const pd=dr(q); cx=pd.x; cz=pd.z; }
+    const polys=[path,...br].map(pl=>pl.filter((p,j)=>!j || p.distanceTo(pl[j-1])>1e-3)).filter(pl=>pl.length>1), meshes=[], lines=[];
+    for(const pts2 of polys){
+      pts2.forEach((p,j)=>{ if(!j) return; const a=pts2[j-1], L2=a.distanceTo(p), up=Math.abs(p.y-a.y)>.5*L2?V(1,0,0):V(0,1,0);
+        const m=bar(wireMat(col),a,p,.014,.014,up,og,false); m.userData.wire=id+1; meshes.push(m);
+        const h=bar(M.wHit,a,p,.1,.1,up,og,false); h.userData.wire=id+1; h.userData.off=true; wireHits.push(h); });
+      const lg=new LineGeometry(); lg.setPositions(pts2.flatMap(p=>[p.x,p.y,p.z])); wireGeos.push(lg);
+      const ln=new Line2(lg,wireLineMat(col,false)); ln.userData.wire=id+1; ln.userData.off=true; ln.visible=false; ln.renderOrder=2; og.add(ln); lines.push(ln); }
+    for(const q of seq){ const pw2=plateW(q.fr)+.06, ex=q.up?.15:0, a=q.vert?.16:pw2, h2=(q.vert?pw2:.16)+ex, alZ=Math.abs(q.n.x)>.5;   // click a socket to see its cable
+      const hb=box(M.wHit,alZ?.12:a,h2,alZ?a:.12,q.p.x,q.p.y+(q.vert&&ex?-ex:ex)/2,q.p.z,og,false); hb.userData.wire=id+1; hb.userData.off=true; hb.userData.osock=true; wireHits.push(hb); }
+    const Lm=polys.reduce((a,pl)=>a+plen(pl),0), last=seq[seq.length-1], i=id;
+    const an=new THREE.Object3D(); an.position.copy(last.p).setY(last.p.y+.3); og.add(an);
+    const el=document.createElement('div'); el.className='wlab'; el.innerHTML=`<i style="background:${col}"></i>О${L} · 230 В · ${f1(Lm)} м`; labelsEl.appendChild(el);
+    dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn() && P.office && (wireSel<0 || wireSel===i)});
+    const desc='230 В · своя линия 16 А · '+seq.map(q=>`${q.name}: ${sock(q.ns)}${q.usb?' + USB':''}${q.rj?` + ${q.rj} RJ45`:''} на ${fmt(q.p.y)}${q.extra?' '+q.extra:''}${q.via?', кабель '+q.via:''}`).join('; ');
+    wireData.push({i,no:'О'+L,grp:7,key:'o:'+L,feed:'r:office',name:OLINE[L],pw:{v:230,amp:16},block:0,room:false,sub:true,sy:last.p.y,bench:false,desc,Lm,Lf:0,col,meshes,lines,cab:cableFor({v:230,amp:16},Lm)});
+    id++; }
+  const an=new THREE.Object3D(); an.position.set(bd.x,bd.y+1.0,bd.z); og.add(an);
+  const el=document.createElement('div'); el.className='room'; el.innerHTML=`<b>Щиток офиса</b><span>4 линии · ${ns} розеток</span>`; labelsEl.appendChild(el);
+  dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn() && P.office});
+  offSum={pts:pts.length,ns,rj,usb,duct};
+}
+function buildWiring(){
+  if(wireGroup) wireGroup.removeFromParent(); wireGeos.forEach(g=>g.dispose()); wireGeos=[];
+  dims=dims.filter(d=>{ if(d.wire){ d.el.remove(); return false; } return true; });
+  wireGroup=new THREE.Group(); wireGroup.visible=wireOn(); G.add(wireGroup); wireHits=[]; wireData=[]; wireSockHits=[]; wireSockInfo={};
+  const pa=wirePa=wirePath(), smp=wireSamples(pa), loads=wireLoads(), {Ht,sock}=WIRE, y=Ht+.03, N=loads.length, spans=[];
+  loads.sort((a,b)=>a.grp-b.grp); const nG={};                                              // lines by group, numbered group.line
+  for(const ld of loads){ ld.no=`${ld.grp}.${nG[ld.grp]=(nG[ld.grp]||0)+1}`; ld.col=WGRP[ld.grp].c; }
+  const pw=V(1.13,1.8,.16); if(cabPanel){ cabPanel.updateWorldMatrix(true,false); cabPanel.getWorldPosition(pw); }
+  let sr=0, best=1e9; for(let s=0;s<=pa.len;s+=.05){ const {p,k}=pathAt(pa,s); if(pa.seg[k].up) continue;
+    const d=Math.hypot(p.x-pw.x,p.z-pw.z); if(d<best){ best=d; sr=s; } }
+  let lampRise=null, bid=N+10; LSCHEME=[];                                                              // the light rows share one rise; ids for the light cables
+  const seg=(a,b,t,i,meshes)=>{ const L2=a.distanceTo(b); if(L2<1e-3) return; const up=Math.abs(b.y-a.y)>.5*L2?V(1,0,0):V(0,1,0);
+    const m=bar(wireMat(loads[i].col),a,b,t,t,up,wireGroup,false); m.userData.wire=i+1; meshes.push(m);
+    const h=bar(M.wHit,a,b,.12,.12,up,wireGroup,false); h.userData.wire=i+1; wireHits.push(h); };
+  loads.forEach((ld,i)=>{
+    const q=V(), ov=SOCK[ld.key], ovW=ov && ov.w && !ld.bench; let bs=null, bc=1e9;
+    if(ld.bench && ov && ov.b){ ld.at=ld.bench.localToWorld(V(ov.x,ov.y,-.199)); }                // moved along the pegboard
+    if(ld.fix){ for(let s=0;s<=pa.len;s+=.05){ const {p,k}=pathAt(pa,s); if(pa.seg[k].up) continue;   // office: from the tray above it straight down to the board
+      const c=Math.hypot(p.x-ld.at.x,p.z-ld.at.z); if(c<bc){ bc=c; bs={s,k,w:V(ld.at.x,0,ld.at.z)}; } } }
+    else if(ovW){ for(const sm of smp){ const c=Math.abs(sm.s-ov.s); if(c<bc){ bc=c; bs=sm; } }       // moved along the wall: nearest allowed spot
+      if(!ld.block && !ld.room && bs){ const b=footprint(ld.m); q.set(Math.min(b.max.x,Math.max(b.min.x,bs.w.x)),0,Math.min(b.max.z,Math.max(b.min.z,bs.w.z))); } }
+    else if(ld.lamp){ if(lampRise) bs=lampRise; else for(const sm of smp){ const c=loopD(pa,sm.s,sr)+2*(Math.abs(ld.at.x-sm.w.x)+Math.abs(ld.at.z-sm.w.z)); if(c<bc){ bc=c; bs=sm; } }
+      lampRise=lampRise||bs;
+      if(ld.lampRow.follow && bs){ const RR=ld.lampRow, w0=bs.w, nx=Math.abs(pa.seg[bs.k].n.x)>.5; let bst=null, bv=1e9;   // owner: down at once onto the light the cable
+        RR.row.forEach((l,j)=>l.cs.forEach(c=>{ const v=nx?3*Math.abs(c.z-w0.z)+Math.abs(c.x-w0.x):3*Math.abs(c.x-w0.x)+Math.abs(c.z-w0.z); if(v<bv){ bv=v; bst=[c,j]; } }));   // meets along the frame
+        rowSetBox(RR,bst[0],bst[1]); } }                                                                  // owner: the next row's cable goes up at the same place   // light: tray, then up and under the roof
+    else if(ld.block || ld.room){ for(const sm of smp){ const c=Math.hypot(sm.w.x-ld.at.x,sm.w.z-ld.at.z)*10+loopD(pa,sm.s,sr)*.01; if(c<bc){ bc=c; bs=sm; } } }   // wall point nearest the spot
+    else { const b=footprint(ld.m);
+      for(const sm of smp){ const qx=Math.min(b.max.x,Math.max(b.min.x,sm.w.x)), qz=Math.min(b.max.z,Math.max(b.min.z,sm.w.z));
+        const c=loopD(pa,sm.s,sr)+3*(Math.abs(qx-sm.w.x)+Math.abs(qz-sm.w.z)); if(c<bc){ bc=c; bs=sm; q.set(qx,0,qz); } } }   // floor runs square to the wall
+    if(!bs) return;
+    spans.push(...loopSpan(pa,sr,bs.s));
+    const o=N>1?-.07+.14*i/(N-1):0, w=bs.w, meshes=[];
+    const lr=ld.lamp?(()=>{ const C=ld.lampRow?ld.lampRow.box:ld.at, rf=x=>yD(x)-.15, r=[V(w.x,rf(w.x),w.z)], hw=P.W/2;   // following the roof slope, over the ridge if it crosses
+      const runX=(z,x0,x1)=>{ if((x0-hw)*(x1-hw)<0) r.push(V(hw,rf(hw),z)); r.push(V(x1,rf(x1),z)); };
+      if(Math.abs(pa.seg[bs.k].n.x)>.5){ runX(w.z,w.x,C.x); r.push(V(C.x,rf(C.x),C.z)); } else { r.push(V(w.x,rf(w.x),C.z)); runX(C.z,w.x,C.x); }
+      r.push(V(C.x,C.y+.05,C.z)); return r; })():null;
+    const sy=ovW?ov.y:ld.room?ld.at.y:sock, yb=ld.face?ld.at.y:sy, end=ld.face ? [V(w.x,yb,w.z),ld.at.clone().addScaledVector(ld.face,-.02)]   // bench block: down behind the bench, into its back
+      : [V(w.x,yb+(ld.block?.05:ld.room?.2:.06),w.z)];
+    if(lr) end.splice(0,end.length,...lr);
+    const main=[V(pw.x+o,1.8,pw.z),V(pw.x+o,y,pw.z),...loopPath(pa,sr,bs.s,o).map(p=>p.setY(p.y+.03)),V(w.x,y,w.z),...end];
+    let floor=[];
+    if(!ld.block && !ld.room && !ld.lamp){ const nx=Math.abs(pa.seg[bs.k].n.x)>.5, cn=nx?V(q.x,.03,w.z):V(w.x,.03,q.z);   // out from the wall, then along it if needed
+      floor=[V(w.x,sy-.06,w.z),V(w.x,.03,w.z),cn,V(q.x,.03,q.z),V(q.x,.3,q.z)].filter((p,j,a)=>!j || p.distanceTo(a[j-1])>1e-3); }
+    main.forEach((p,j)=>{ if(j) seg(main[j-1],p,.02,i,meshes); }); floor.forEach((p,j)=>{ if(j) seg(floor[j-1],p,.014,i,meshes); });
+    const col=ld.col, v4=ld.pw.v===400;
+    const lines=[main,floor].filter(pts=>pts.length>1).flatMap(pts=>{ const lg=new LineGeometry(); lg.setPositions(pts.flatMap(p=>[p.x,p.y,p.z])); wireGeos.push(lg);
+      const ln=new Line2(lg,wireLineMat(col,false)); ln.userData.wire=i+1; ln.visible=false; ln.renderOrder=2; wireGroup.add(ln); if(!v4) return [ln];
+      const dl=new Line2(lg,wDash[0]); dl.computeLineDistances(); dl.userData.wire=i+1; dl.userData.dash=true; dl.visible=false; dl.renderOrder=3; wireGroup.add(dl);   // 400 V marking
+      return [ln,dl]; });
+    const n=ld.fix||pa.seg[bs.k].n, alongZ=Math.abs(n.x)>.5;                                 // socket: red 400 V, white 230 V; room line: small grey board
+    const sp=ld.lamp?(ld.lampRow?ld.lampRow.box.clone():ld.at.clone()):ld.face?V(ld.at.x,yb,ld.at.z):V(w.x,sy,w.z);
+    const bw=ld.lamp?(box(M.ebox,.16,.1,.16,sp.x,sp.y,sp.z,wireGroup,false).userData.keep=true,.16)   // junction box at the middle light
+      : ld.block?sockBlock(ld.block,sp,ld.face||n)
+      : ld.room?(box(M.ebox,alongZ?.08:.3,.4,alongZ?.3:.08,w.x,sy,w.z,wireGroup,false).userData.keep=true,.3)
+      : (box(v4?M.red:M.ceramic,alongZ?.05:.09,.12,alongZ?.09:.05,w.x,sy,w.z,wireGroup,false).userData.keep=true,.09);
+    if(!ld.fix && !ld.lamp){ const hp=box(M.wHit,.22,.22,.22,sp.x,sp.y,sp.z,wireGroup,false); hp.userData.keep=true; hp.userData.sock=ld.key; wireSockHits.push(hp); }   // grab handle
+    wireSockInfo[ld.key]=ld.bench?{mode:'bench',bench:ld.bench,lx:ld.lx,half:.965-bw/2}:{mode:'wall'};
+    const Lm=plen(main), Lf=plen(floor);
+    const an=new THREE.Object3D(); an.position.copy(sp).setY(sp.y+.34); wireGroup.add(an);
+    const el=document.createElement('div'); el.className='wlab'; el.innerHTML=`<i style="background:${wChip(col,ld.pw.v)}"></i>${ld.no} · ${v4?400:230} В · ${f1(Lm)} м`; labelsEl.appendChild(el);
+    dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn() && (wireSel<0 || wireSel===i)});
+    const R=ld.lampRow, na=R?R.row.filter(l=>l.g===1).length:0, nb=R?R.row.length-na:0;
+    const desc=R?`230 В · ${nb?`два автомата по 10 А: светильники ${rng(1,na)} и ${rng(na+1,na+nb)}`:'автомат 10 А'} · ${nb?5:3}-жильный кабель до распределительной коробки у светильника ${R.bi+1}, от неё к каждому светильнику свой 3 × 1,5`
+      : ld.room?(ld.key==='r:office'?'230 В · линия к щитку офиса, 32 А: в щитке 4 розеточные линии О1–О4 и свет':'230 В · линия к щитку помещения, взято 16 А: мощность помещения не задана')
+      : ld.block?`230 В · ${ld.block} розетки, своя линия 16 А`:`${v4?'400 В, 3 фазы':'230 В'}${ld.pw.kw?' · '+num(ld.pw.kw)+' кВт':''}`;
+    wireData.push({i,no:ld.no,grp:ld.grp,key:ld.key,name:ld.name,pw:ld.pw,block:ld.block||0,room:!!ld.room,lamp:!!ld.lamp,sy:sp.y,bench:!!ld.bench,desc,Lm,Lf,col,meshes,lines,cab:R?lightCab(Lm,Math.max(na,nb),nb?5:3,nb?'2 × 10':10):cableFor(ld.pw,Lm+Lf)});
+    const fl=pts=>pts.flatMap(p=>[+p.x.toFixed(2),+p.y.toFixed(2),+p.z.toFixed(2)]), fw=wireData[wireData.length-1];
+    if(R) LSCHEME.push({no:ld.no,name:ld.name,cab:fw.cab.txt,brk:fw.cab.brk,Lm:+Lm.toFixed(2),path:fl(main),box:fl([R.box]),bi:R.bi+1,lights:[]});
+    if(R){ const B=R.box, r0=R.row[0].c0, r1=R.row[R.row.length-1].c0, alZ=Math.abs(r1.z-r0.z)>=Math.abs(r1.x-r0.x), c3=R.row[R.bi].c0;   // light cables from the box, at the lights' height
+      const so=Math.sign(alZ?B.x-c3.x:B.z-c3.z)||1;
+      for(const l of R.row){ const T=l.t, o2=so*.03*Math.abs(l.no-1-R.bi), yb=B.y, q2=[V(B.x,yb,B.z)];   // side by side where they share the way
+        if(alZ) q2.push(V(B.x+o2,yb,B.z),V(B.x+o2,yb,T.z),V(T.x,yb,T.z)); else q2.push(V(B.x,yb,B.z+o2),V(T.x,yb,B.z+o2),V(T.x,yb,T.z));
+        q2.push(V(T.x,T.y+.05,T.z));
+        const P2=q2.filter((p,j)=>!j || p.distanceTo(q2[j-1])>1e-3), id=bid++, ms=[], ls=[];
+        P2.forEach((p,j)=>{ if(!j) return; const a2=P2[j-1], L2=a2.distanceTo(p), up=Math.abs(p.y-a2.y)>.5*L2?V(1,0,0):V(0,1,0);
+          const m=bar(wireMat(col),a2,p,.012,.012,up,wireGroup,false); m.userData.wire=id+1; ms.push(m);
+          const h=bar(M.wHit,a2,p,.1,.1,up,wireGroup,false); h.userData.wire=id+1; wireHits.push(h); });
+        const lg=new LineGeometry(); lg.setPositions(P2.flatMap(p=>[p.x,p.y,p.z])); wireGeos.push(lg);
+        const ln=new Line2(lg,wireLineMat(col,false)); ln.userData.wire=id+1; ln.visible=false; ln.renderOrder=2; wireGroup.add(ln); ls.push(ln);
+        box(M.ebox,.07,.05,.07,T.x,T.y+.065,T.z,wireGroup,false).userData.keep=true;                    // connection on the light's corner
+        const L3=plen(P2), an=new THREE.Object3D(); an.position.set(T.x,T.y+.3,T.z); wireGroup.add(an);
+        const el=document.createElement('div'); el.className='wlab'; el.innerHTML=`<i style="background:${col}"></i>${ld.no}.${l.no} · ${f1(L3)} м`; labelsEl.appendChild(el);
+        dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn() && (wireSel===id || wireSel===i)});
+        wireData.push({i:id,no:`${ld.no}.${l.no}`,grp:8,key:`${ld.key}.${l.no}`,feed:ld.key,name:`Светильник ${l.no}${l.no===1?', ближний к воротам':''}`,pw:{v:230,light:true},block:0,room:false,sub:true,lampSub:true,sy:T.y,bench:false,
+          desc:`230 В · от коробки у светильника ${R.bi+1}, автомат ${l.g} этого ряда (светильники ${l.g===1?rng(1,na):rng(na+1,na+nb)}) · в углу крайней соты${l.no-1===R.bi?', короткий кабель':', ближайшей к коробке'}`,
+          Lm:L3,Lf:0,col,meshes:ms,lines:ls,cab:lightCab(L3,1,3,10)});
+        const mvr=movers['inv'+l.it.id]; LSCHEME[LSCHEME.length-1].lights.push({no:l.no,c:[+l.c0.x.toFixed(2),+l.c0.z.toFixed(2)],rot:mvr?+mvr.rotation.y.toFixed(4):0,hy:+l.c0.y.toFixed(2),t:fl([T]),g:l.g,cab:wireData[wireData.length-1].cab.txt,Lm:+L3.toFixed(2),path:fl(P2)}); } }
+  });
+  officeLines(N);
+  // the tray itself, only where cables run, with wall brackets every 1.5 m
+  wireTray={len:0,turns:0,rise:0};
+  if(wireData.length){
+    spans.sort((u,v)=>u[0]-v[0]); const mg=[];
+    for(const [u,v] of spans){ const l=mg[mg.length-1]; if(l && u<=l[1]+.05) l[1]=Math.max(l[1],v); else mg.push([u,v]); }
+    for(const iv of mg){ const sa=Math.max(0,iv[0]-.15), sb=Math.min(pa.len,iv[1]+.15);
+      for(let k=0;k<pa.seg.length;k++){ const a0=Math.max(sa,pa.S[k]), b0=Math.min(sb,pa.S[k+1]); if(b0-a0<.01) continue;
+        const {n,off}=pa.seg[k], p=pathAt(pa,a0).p, q2=pathAt(pa,b0).p, u=q2.clone().sub(p).normalize(), vert=Math.abs(u.y)>.5;
+        const up=vert?V(n.z,0,-n.x):V(0,1,0);                                                  // tray floor faces up, or along the wall when it climbs
+        const a=p.clone().addScaledVector(u,a0>sa+.01?-.1:0), b=q2.clone().addScaledVector(u,b0<sb-.01?.1:0);
+        bar(M.wTray,a,b,.004,.2,up,wireGroup,false);
+        for(const s2 of [-1,1]) bar(M.wTray,a.clone().addScaledVector(n,s2*.1).addScaledVector(up,.025),b.clone().addScaledVector(n,s2*.1).addScaledVector(up,.025),.05,.003,up,wireGroup,false);
+        if(!vert) for(let t=.3;t<b0-a0;t+=1.5){ const c=p.clone().addScaledVector(u,t); c.y-=.02;
+          bar(M.wTray,c.clone().addScaledVector(n,-off),c.clone().addScaledVector(n,.1),.03,.03,V(0,1,0),wireGroup,false); }
+        wireTray.len+=b0-a0; if(a0>sa+.01) wireTray.turns++;
+      }
+    }
+    const tp=pathAt(pa,sr).p, r0=Math.max(P.cabH+.05,1.85);                                   // riser above the unit, bridge to the tray
+    if(Ht>r0){ box(M.wTray,.2,Ht-r0,.06,pw.x,(r0+Ht)/2,pw.z,wireGroup,false); wireTray.rise=Ht-r0; }
+    if(Math.hypot(tp.x-pw.x,tp.z-pw.z)>.25){ bar(M.wTray,V(pw.x,Ht,pw.z),tp.clone().setY(Ht),.004,.2,V(0,1,0),wireGroup,false); wireTray.len+=Math.hypot(tp.x-pw.x,tp.z-pw.z); }
+    const an=new THREE.Object3D(); an.position.set(pw.x,Ht+.45,pw.z); wireGroup.add(an);
+    const el=document.createElement('div'); el.className='room'; const nm=wireData.filter(w=>!w.sub).length; el.innerHTML=`<b>Щит</b><span>${nm} ${nm===1?'линия':nm<5?'линии':'линий'}</span>`; labelsEl.appendChild(el);
+    dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn()});
+  }
+  if(wireSel>=wireData.length) wireSel=-1;
+  wireGroup.updateMatrixWorld(true);                                                        // so cables and sockets can be clicked before the next frame
+  renderWire(); applyFocus(); renderSockCard(); queueScheme();
+}
+// ---------- the light layout for the electrician's drawing: kept in the artifact's data store, so Claude reads the owner's real
+// layout (it lives only in this browser otherwise). Written a few seconds after the wiring changes, and only when it did ----------
+let LSCHEME=[], schemeDb=null, schemeLast=null, schemeTimer=0, schemeOff=false, schemeBusy=false;
+function schemeJson(){
+  const o=offBox(), cb=movers.cabin?footprint(movers.cabin):null, pp=V(1.13,1.8,.16); if(cabPanel){ cabPanel.updateWorldMatrix(true,false); cabPanel.getWorldPosition(pp); }
+  const r2=v=>+v.toFixed(2);
+  return JSON.stringify({v:1,hall:{W:P.W,L:r2(L()),H:P.H,ridge:r2(ridgeH()),bay:P.bay,bays:P.bays,doorX:P.doorX,doorW:P.doorW,doorH:P.doorH,tray:WIRE.Ht},
+    office:{x0:r2(o.a),x1:r2(o.b),z1:r2(o.d)},cabin:cb?{x0:r2(cb.min.x),x1:r2(cb.max.x),z0:r2(cb.min.z),z1:r2(cb.max.z)}:null,
+    store:{x1:r2(Math.min(P.stW,P.W-1.5)),z0:r2((P.bays-2)*P.bay)},panel:[r2(pp.x),r2(pp.y),r2(pp.z)],rows:LSCHEME});
+}
+function queueScheme(){ if(!schemeDb || schemeOff) return; clearTimeout(schemeTimer);
+  schemeTimer=setTimeout(async()=>{ if(schemeBusy){ queueScheme(); return; } const j=schemeJson(); if(j===schemeLast) return;
+    schemeBusy=true; try{ await schemeDb.doc('scheme/lighting').set({json:j}); schemeLast=j; }catch(e){ if(!e || e.code!=='unavailable') schemeOff=true; } schemeBusy=false; },3000); }
+(async()=>{ try{ schemeDb=window.claude && window.claude.use ? await window.claude.use('db') : null; }catch(e){ schemeDb=null; }
+  if(!schemeDb) return; try{ const d=await schemeDb.doc('scheme/lighting').get(); schemeLast=d.exists?(d.data().json||null):null; }catch(e){}
+  queueScheme(); })();
+function renderSockCard(){   // card for the socket being moved or last clicked
+  const w=wireData.find(w=>w.key===sockSel); $('ssel').hidden=!w; if(!w) return;
+  $('sselName').textContent=`${w.no} · ${w.name}`;
+  $('sselInfo').textContent=`высота ${fmt(w.sy)} · кабель до ${w.room?'щитка':w.block?'розеток':'розетки'} ${f1(w.Lm)} м${w.block||w.room?'':`, до станка ещё ${f1(w.Lf)} м`} · ${SOCK[w.key]?'место выбрано вами':'место выбрано автоматически'}. Тяните мышью ${w.bench?'по перфопанели':'по стене'}`;
+  $('sselAuto').disabled=!SOCK[w.key];
+}
+function selectSock(key){ sockSel=key; select(null); if(wireSel>=0){ wireSel=-1; applyFocus(); } renderSockCard(); }
+function pickSock(e){ if(!wireOn() || !wireSockHits.length) return null; setRay(e); const h=ray.intersectObjects(wireSockHits,false)[0]; return h?{key:h.object.userData.sock,d:h.distance}:null; }
+function moveSock(){   // ray from the pointer onto the wall (first wall it meets) or onto the bench pegboard
+  const inf=wireSockInfo[sockDrag.key]; if(!inf) return; const o=ray.ray.origin, d=ray.ray.direction;
+  if(inf.mode==='bench'){ const m=inf.bench, f=V(Math.sin(m.rotation.y),0,Math.cos(m.rotation.y)), p0=m.localToWorld(V(0,0,-.199)), dn=d.dot(f); if(dn>-1e-4) return;
+    const t=p0.clone().sub(o).dot(f)/dn; if(t<=0) return; const l=m.worldToLocal(o.clone().addScaledVector(d,t));
+    SOCK[sockDrag.key]={b:1,x:+Math.min(inf.lx+inf.half,Math.max(inf.lx-inf.half,l.x)).toFixed(3),y:+Math.min(1.45,Math.max(1.0,Math.round(l.y/.025)*.025)).toFixed(3)}; }
+  else { const pa=wirePa; let best=null;
+    for(let k=0;k<pa.seg.length;k++){ const sg=pa.seg[k]; if(sg.up) continue;
+      const n=sg.n, a=pa.pts[k].clone().addScaledVector(n,-(sg.off-.05)), b=pa.pts[k+1].clone().addScaledVector(n,-(sg.off-.05)), dn=d.dot(n); if(dn>-1e-4) continue;
+      const t=a.clone().sub(o).dot(n)/dn; if(t<=0 || (best && t>=best.t)) continue;
+      const h=o.clone().addScaledVector(d,t), L=b.clone().sub(a).setY(0), len=L.length(); if(len<1e-3) continue;
+      const al=h.clone().sub(a).setY(0).dot(L.divideScalar(len)); if(al<-.3 || al>len+.3) continue;
+      best={t,s:pa.S[k]+Math.min(len,Math.max(0,al)),y:h.y}; }
+    if(!best) return;
+    SOCK[sockDrag.key]={w:1,s:+best.s.toFixed(3),y:+Math.min(WIRE.Ht-.25,Math.max(.3,Math.round(best.y/.05)*.05)).toFixed(2)}; }
+  wireDirty=true;
+}
+function renderWire(){
+  const list=$('wireList'), sum=$('wireSum');
+  if(!wireData.length){ list.innerHTML='<p class="note">Нет оборудования с питанием. Поставьте его из раздела «Оборудование».</p>'; sum.innerHTML=''; return; }
+  const gs=[...new Set(wireData.map(w=>w.grp))];
+  list.innerHTML=`<div class="wleg">${gs.map(g=>`<div><i style="background:${WGRP[g].c}"></i>Группа ${g} · ${WGRP[g].n}</div>`).join('')}
+    <div><i style="background:${wChip('#868e96',400)}"></i>белые штрихи на кабеле — 400 В, сплошной — 230 В</div></div>`
+    +gs.map(g=>`<p class="wgh">Группа ${g} · ${WGRP[g].n}</p>`+wireData.filter(w=>w.grp===g).map(w=>`<button type="button" data-w="${w.i}" class="${w.sub?'sub':''}${wireSel===w.i?' on':''}"><i style="background:${wChip(w.col,w.pw.v)}"></i><b>${w.no} · ${w.name}</b><em>${f1(w.Lm)} м</em>
+    <span>${w.desc} · кабель ${w.cab.txt} · ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А${w.cab.guess?', мощность не указана':''}</span>
+    <span>${w.lampSub?`от коробки до угла соты ${f1(w.Lm)} м`:w.lamp?`от щита до коробки ${f1(w.Lm)} м: по кабель-каналу, вверх по стене, под кровлей и вниз к среднему светильнику`:w.sub?`от щитка офиса ${f1(w.Lm)} м: над потолком, вниз по стене к розеткам`:w.room?`от щита до щитка помещения ${f1(w.Lm)} м`:w.block?`от щита до розеток ${f1(w.Lm)} м`:`от щита до розетки ${f1(w.Lm)} м, от розетки до станка ${f1(w.Lf)} м`}</span></button>`).join('')).join('');
+  const grp=new Map(); for(const w of wireData){ const e=grp.get(w.cab.txt)||{n:0,m:0}; e.n++; e.m+=w.Lm; grp.set(w.cab.txt,e); }
+  const lf=wireData.reduce((a,w)=>a+w.Lf,0), mach=wireData.filter(w=>!w.block && !w.room && !w.sub && !w.lamp), lamps=wireData.filter(w=>w.lamp), s4=mach.filter(w=>w.pw.v===400).length, s2=mach.length-s4, rooms=wireData.filter(w=>w.room);
+  const bl=wireData.filter(w=>w.block), ns=bl.reduce((a,w)=>a+w.block,0);
+  sum.innerHTML=`<p class="cap">Что купить</p>`
+    +[...grp].map(([t,e])=>`<div><b>Кабель ${t}</b><span>${e.n} ${e.n===1?'линия':e.n<5?'линии':'линий'} · ${f1(e.m)} м, с запасом 10 % ${Math.ceil(e.m*1.1)} м</span></div>`).join('')
+    +`<div><b>Кабель-канал 200 × 50</b><span>по стенам ${f1(wireTray.len)} м, поворотов ${wireTray.turns}, подъём над санблоком ${f1(wireTray.rise)} м</span></div>`
+    +(mach.length?`<div><b>Розетки станков на 1,2 м</b><span>${[s4?`400 В: ${s4}`:'',s2?`230 В: ${s2}`:''].filter(Boolean).join(' · ')}</span></div>`:'')
+    +(bl.length?`<div><b>Розеточные блоки 230 В</b><span>${bl.length} шт., всего ${ns} розеток</span></div>`:'')
+    +(rooms.length?`<div><b>Щитки помещений</b><span>${rooms.map(w=>`${w.name.toLowerCase()} ${w.pw.amp} А`).join(', ')}: по одной линии от щита. Группы склада и комнаты решает электрик, в офисе 4 линии О1–О4</span></div>`:'')
+    +(lamps.length?`<div><b>Светильники «соты»</b><span>${lamps.map(w=>`${w.name.replace('Освещение, ','')}: ${w.cab.txt}, ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А`).join('; ')}. Распределительная коробка: в первом ряду у 3-го светильника, в следующих — у светильника, на который кабель спускается сразу с рамы. От коробки к каждому светильнику свой 3 × 1,5. Мощность по паспорту: кабели взяты под 700 Вт на светильник</span></div>`:'')
+    +(offSum?`<div><b>Розетки офиса</b><span>${offSum.pts} мест, ${offSum.ns} розеток 230 В (${offSum.usb} с USB) + блок в барном столе: 2 розетки, USB-A и USB-C · сетевых RJ45: ${offSum.rj}, кабель до роутера отдельно${offSum.duct?` · плинтус-канал за столом менеджера ${f1(offSum.duct)} м`:''}</span></div>`:'')
+    +`<div><b>От розеток до станков</b><span>${f1(lf)} м по полу. Обычно это шнур самого станка; если его нет, нужен такой же кабель</span></div>`;
+}
+function applyFocus(){   // cables-only view: everything else turns light grey, the chosen cable stays bright
+  const on=wireFocus && wireOn();
+  if(on || wireGreyed) G.traverse(o=>{ if(!o.isMesh || o.userData.wire || o.userData.keep) return;
+    if(on){ if(!o.userData._m){ o.userData._m=o.material; o.material=o.material.transparent||o.userData.thru?M.wGreyGlass:M.wGrey; } }
+    else if(o.userData._m){ o.material=o.userData._m; delete o.userData._m; } });
+  wireGreyed=on;
+  const sw=wireData.find(w=>w.i===wireSel);
+  for(const w of wireData){ const top=on && sw===w, dim=on && !!sw && sw!==w && !(sw.feed && w.key===sw.feed) && !(w.feed && w.feed===sw.key);   // a branch keeps its feed lit, a feed its branches
+    for(const m of w.meshes) m.material=wireMat(w.col,dim);
+    for(const l of w.lines){ l.visible=on; l.material=l.userData.dash?wDash[top?2:dim?1:0]:top?wireLineTop(w.col):wireLineMat(w.col,dim); l.renderOrder=(top?10:2)+(l.userData.dash?1:0); } }
+  document.body.classList.toggle('wfocus',on);
+  const fb=$('wireFocus'); fb.textContent=on?'Обычный вид':'Только кабели'; fb.setAttribute('aria-pressed',on);
+  document.querySelectorAll('#wireList [data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===wireSel));
+  const w=wireData.find(w=>w.i===wireSel); $('wsel').hidden=!(on && w);
+  if(on && w){ $('wselName').textContent=`${w.no} · ${w.name} · группа ${w.grp}, ${WGRP[w.grp].n.toLowerCase()}`;
+    const fd=w.feed && wireData.find(x=>x.key===w.feed);
+    $('wselInfo').textContent=`${w.desc} · ${w.cab.txt} · ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А · ${w.lampSub?`от коробки ${f1(w.Lm)} м${fd?`, коробка питается линией ${fd.no} от щита: ${fd.cab.txt}, ${f1(fd.Lm)} м`:''}`:w.lamp?`от щита до коробки ${f1(w.Lm)} м, дальше к каждому светильнику свой 3 × 1,5`:w.sub?`от розеток до щитка офиса ${f1(w.Lm)} м${fd?`, дальше линия ${fd.no} до главного щита ${f1(fd.Lm)} м`:''}`:w.room?`до щитка ${f1(w.Lm)} м`:w.block?`до розеток ${f1(w.Lm)} м`:`до розетки ${f1(w.Lm)} м, до станка ещё ${f1(w.Lf)} м`}`; }
+}
+function selectWire(i){ if(!P.wires){ P.wires=true; $('t-wires').checked=true; } wireFocus=true; wireSel=i; select(null); applyFocus(); }
+function exitFocus(){ wireFocus=false; wireSel=-1; applyFocus(); }
+function pickWire(e){   // a cable under the pointer, unless something solid is in front of it
+  if(!wireOn() || !wireHits.length) return null;
+  setRay(e); ray.params.Line2={threshold:6};                                                 // the screen-width lines make cables easy to hit from afar
+  const h=ray.intersectObjects([...wireHits,...wireData.flatMap(w=>w.lines)],false).find(h=>P.office || !h.object.userData.off); if(!h) return null;
+  for(const o of ray.intersectObject(G,true)){ if(o.distance>=h.distance-.05) break; const ob=o.object;
+    if(ob.userData.dim || ob.userData.wire || !ob.material.visible || ob.material.transparent || !shown(ob)) continue; return null; }
+  return {i:h.object.userData.wire-1, d:h.distance, sock:!!h.object.userData.osock};
 }
 
 // ---------- dimension lines: each set lives inside what it measures, so it moves with it ----------
@@ -1033,12 +2174,79 @@ function buildDims(){
   dim(s,V(W/2,0,Lh-.4),V(W/2,ridgeH(),Lh-.4),fmt(ridgeH())+' · конёк',V(1,0,0));
 }
 
+// ---------- detailing booth on the office side, opposite the two-post lift (owner's photo): black square-tube frame, clear PVC
+// curtains on rails along both sides and tied back at the front posts, black back wall with a shelf, cabinets, a vacuum and a cart.
+// No ceiling and no light of its own: the hex lights above shine in; a vertical LED bar on each of the four posts ----------
+Object.assign(M,{ dtFrame: std(0x1c1d20,{roughness:.5,metalness:.35}), dtPanel: std(0x111214,{roughness:.85}), dtCab: std(0x26272b,{roughness:.6}),
+  dtRed: std(0xd01f2a,{roughness:.4}), dtTowelG: std(0x8e9196,{roughness:.95}), dtTowelR: std(0xb3202a,{roughness:.95}),
+  dtPvc: new THREE.MeshStandardMaterial({color:0xe6edf1,roughness:.1,metalness:0,transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false}) });
+const DT={D:6.6, Wd:4.6, H:3.0, t:.1};                                       // depth across the hall, width along it, height; tube 100 × 100
+function pleat(w,h,n,amp,gather){   // hanging PVC: width w along local x from the rail's start, height h, n folds; gather(v) narrows a tied-back curtain
+  const nu=Math.max(12,Math.round(n*4)), nv=16, pos=[], idx=[];
+  for(let j=0;j<=nv;j++){ const v=j/nv, sq=gather?gather(v):1;
+    for(let i=0;i<=nu;i++){ const u=i/nu; pos.push(u*w*sq, v*h, Math.sin(u*n*Math.PI)*amp*(gather?Math.min(2.6,1/sq):1)); } }
+  for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ const a=j*(nu+1)+i, b=a+1, c=a+nu+1, d=c+1; idx.push(a,c,b,b,c,d); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return keep(g);
+}
+function buildDetail(){
+  const {D,Wd,H,t}=DT, x1=P.W-.5, x0=x1-D, o=offBox();                         // back clear of the wall columns (0,43 m), front towards the lift
+  const lift=Object.values(movers).find(m=>m.userData.k==='twopost'); let cz=20;
+  if(lift){ const b=footprint(lift); cz=(b.min.z+b.max.z)/2; }
+  cz=Math.min(L()-.6-Wd/2,Math.max(o.d+.4+Wd/2,cz)); const z0=cz-Wd/2, z1=cz+Wd/2, cx=(x0+x1)/2, g=new THREE.Group(), F=M.dtFrame;
+  // frame: four posts on base plates, a ring of top beams; no roof
+  const posts=[[x0+t/2,z0+t/2],[x0+t/2,z1-t/2],[x1-t/2,z0+t/2],[x1-t/2,z1-t/2]];
+  for(const [x,z] of posts){ box(F,t,H,t,x,H/2,z,g); box(F,.26,.012,.26,x,.006,z,g); }
+  box(F,D,.12,t,cx,H-.06,z0+t/2,g); box(F,D,.12,t,cx,H-.06,z1-t/2,g); box(F,t,.12,Wd-2*t,x0+t/2,H-.06,cz,g); box(F,t,.12,Wd-2*t,x1-t/2,H-.06,cz,g);
+  // curtain rails under the beams, red runners along them
+  const ry=H-.17, rails=[[V(x0+.12,ry,z0+.13),V(x1-.12,ry,z0+.13)],[V(x0+.12,ry,z1-.13),V(x1-.12,ry,z1-.13)],[V(x0+.13,ry,z0+.12),V(x0+.13,ry,z1-.12)]];
+  for(const [a,b] of rails){ bar(F,a,b,.025,.03,V(0,1,0),g,false); const n=Math.round(a.distanceTo(b)/.32);
+    for(let i=0;i<=n;i++){ const p=a.clone().lerp(b,i/n); box(M.dtRed,.035,.03,.035,p.x,ry-.03,p.z,g,false); } }
+  for(const [x,z] of posts.slice(0,2)) cyl(M.dtRed,.035,.05,x,ry+.01,z,'y',g,12);  // red rollers at the front corners
+  // side curtains, rail to floor, the whole length between the posts
+  for(const z of [z0+.13,z1-.13]){ const m=mesh(pleat(D-.26,H-.24,Math.round((D-.26)/.2),.045),M.dtPvc,g,false); m.position.set(x0+.13,.05,z); }
+  // front curtains drawn back to each front post and tied at 1.25 m with a black strap
+  const vt=1.2/(H-.24), gat=v=>v>vt?.18+.82*Math.pow((v-vt)/(1-vt),1.25):.18+.4*(vt-v)/vt;
+  for(const [zp,dir] of [[z0+.1,1],[z1-.1,-1]]){ const m=mesh(pleat(.75,H-.24,7,.03,gat),M.dtPvc,g,false); m.position.set(x0+.13,.05,zp); m.rotation.y=-dir*Math.PI/2;
+    box(M.dtPanel,.07,.06,.2,x0+.13,1.25,zp+dir*.08,g,false); box(M.dtRed,.075,.03,.04,x0+.13,1.25,zp+dir*.01,g,false); }
+  // back wall, shelf with products and towels, cabinets with a red top edge
+  const bw=Wd-2*t, bx=x1-t-.02; box(M.dtPanel,.03,H-.12,bw,bx,(H-.12)/2,cz,g);
+  const sy=1.62, sw=Math.min(3.2,bw-.5); box(F,.3,.03,sw,bx-.16,sy,cz,g);
+  const caps=[M.dtRed,M.ceramic,M.dtPanel];
+  for(let i=0;i<9;i++){ const z=cz-sw/2+.12+i*.13, h=.2+(i%3)*.04; cyl(i%4===1?M.dtPanel:M.dtTowelG,.035,h,bx-.14,sy+.015+h/2,z,'y',g,10); cyl(caps[i%3],.022,.05,bx-.14,sy+.04+h,z,'y',g,8); cyl(M.dtRed,.036,.05,bx-.14,sy+.015+h*.45,z,'y',g,10); }
+  [M.dtTowelG,M.dtTowelG,M.dtTowelR].forEach((m,k)=>{ for(let j=0;j<4;j++) box(m,.25,.035,.3,bx-.16,sy+.03+j*.036,cz+sw/2-.25-k*.36,g); });
+  const cw=Math.min(3.0,bw-.6), ch=.86, cd=.5, cxx=bx-.02-cd/2;
+  box(M.dtCab,cd,ch-.08,cw,cxx,.08+(ch-.08)/2,cz,g); box(M.dtPanel,cd-.04,.08,cw-.04,cxx,.04,cz,g); box(M.dtPanel,cd+.02,.03,cw+.02,cxx,ch+.015,cz,g);
+  box(M.dtRed,.012,.012,cw+.02,cxx-cd/2-.006,ch+.002,cz,g,false);
+  const nd=Math.round(cw/.6); for(let i=0;i<nd;i++){ const z=cz-cw/2+(i+.5)*cw/nd; box(M.dtPanel,.012,ch-.18,cw/nd-.012,cxx-cd/2-.006,.08+(ch-.08)/2,z,g,false); box(M.eqHandle,.02,.012,.14,cxx-cd/2-.02,ch-.12,z,g,false); }
+  for(let i=0;i<4;i++) cyl(caps[i%3],.035,.22,cxx-.05,ch+.14,cz-cw/2+.2+i*.1,'y',g,10);
+  // wet-and-dry vacuum in the back corner, red top, hose looped beside it
+  const vx=x1-.75, vz=z0+.45; cyl(M.dtPanel,.21,.48,vx,.32,vz,'y',g,20); cyl(M.dtRed,.215,.14,vx,.63,vz,'y',g,20); cyl(M.dtPanel,.1,.06,vx,.73,vz,'y',g,14);
+  box(M.dtPanel,.04,.04,.24,vx,.79,vz,g); for(const [dx,dz] of [[.15,.15],[-.15,.15],[.15,-.15],[-.15,-.15]]) cyl(M.rubber,.035,.03,vx+dx,.035,vz+dz,'z',g,10);
+  const hose=[V(vx-.2,.55,vz),V(vx-.35,.3,vz+.1),V(vx-.3,.06,vz+.3),V(vx,.06,vz+.42),V(vx+.25,.12,vz+.3)];
+  for(let i=1;i<hose.length;i++) bar(M.dtPanel,hose[i-1],hose[i],.045,.045,V(0,1,0),g,false);
+  // three-shelf cart with a polisher and products, at the other back corner
+  const kx=x1-.85, kz=z1-.55, kw=.42, kl=.7;
+  for(const [dx,dz] of [[-kw/2,-kl/2],[kw/2,-kl/2],[-kw/2,kl/2],[kw/2,kl/2]]){ box(F,.025,.86,.025,kx+dx,.5,kz+dz,g); cyl(M.rubber,.04,.03,kx+dx,.04,kz+dz,'z',g,10); }
+  for(const y of [.18,.52,.86]){ box(F,kw+.03,.03,kl+.03,kx,y,kz,g); box(F,kw+.03,.05,.012,kx,y+.03,kz-kl/2-.01,g); }
+  cyl(M.dtPanel,.07,.24,kx,.98,kz-.05,'x',g,14); cyl(M.dtRed,.075,.05,kx-.14,.98,kz-.05,'x',g,16); cyl(M.dtPanel,.07,.035,kx+.08,.9,kz+.12,'y',g,16);   // polisher
+  cyl(M.dtRed,.075,.02,kx,.89,kz+.22,'y',g,16); for(let i=0;i<3;i++){ cyl(M.dtPanel,.035,.2,kx-.1+i*.1,.64,kz+.15,'y',g,10); box(M.dtTowelG,.2,.03,.25,kx,.215+i*.032,kz-.15,g); }
+  // a vertical LED bar on the inner corner of every post
+  for(const [x,z] of posts){ const dx=cx-x, dz=cz-z, n=Math.hypot(dx,dz), ux=dx/n, uz=dz/n, ry=Math.atan2(ux,uz);   // facing the middle of the booth
+    const h=box(M.dtPanel,.09,2.5,.035,x+ux*.085,1.55,z+uz*.085,g,false); h.rotation.y=ry;
+    const l=box(M.hexLed,.07,2.44,.012,x+ux*.105,1.55,z+uz*.105,g,false); l.rotation.y=ry; }
+  // sizes and a name tag
+  const ds=dimSet(g);
+  dim(ds,V(x0,.03,z0-.25),V(x1,.03,z0-.25),fmt(D),V(0,0,1)); dim(ds,V(x0-.25,.03,z0),V(x0-.25,.03,z1),fmt(Wd),V(1,0,0)); dim(ds,V(x0-.2,0,z0-.2),V(x0-.2,H,z0-.2),fmt(H),V(1,0,1).normalize());
+  storeLabel(ds,'Детейлинг-зона',`${String(D).replace('.',',')} × ${String(Wd).replace('.',',')} м, высота ${String(H).replace('.',',')} м · без потолка, свет сверху`,cx,H+.45,cz,()=>P.dims);
+  movable('detail','Детейлинг-зона',g,cx,cz,G);
+}
+
 // ---------- build / rebuild ----------
 function build(){
   if(G){ scene.remove(G); buildGeos.forEach(g=>g.dispose()); buildMats.forEach(m=>{ m.map&&m.map.dispose(); m.dispose(); }); }
   select(null); buildGeos=[]; buildMats=[]; dims.forEach(d=>d.el.remove()); dims=[]; dimSets=[]; movers={}; HOME={}; doorParts=null;
   G=new THREE.Group(); scene.add(G);
-  buildFloor(); buildWalls(); buildFrames(); buildRoof(); buildFittings(); buildDoor(); buildCabin(); buildOffice(); buildTireZone(); buildStore(); buildDims();
+  buildFloor(); buildWalls(); buildFrames(); buildRoof(); buildFittings(); buildDoor(); buildCabin(); buildOffice(); buildTireZone(); buildStore(); buildDims(); buildInventory(); buildDetail(); buildWiring();
   sun.position.set(P.W/2+16,34,L()/2-20); sun.target.position.set(P.W/2,0,L()/2);
   $('door').max=P.doorH; P.doorOpen=Math.min(P.doorOpen,P.doorH); syncUI();
 }
@@ -1058,6 +2266,7 @@ const PRESETS = {
   st1: ()=>{ const zm=((P.bays-2)*P.bay+L())/2, xm=P.stW/2; return [[xm+2.6,10.5,zm+.01],[xm,0,zm]]; },
   cabtop: ()=>{ const m=movers.cabin, o=V(1.8,8.6,.01).applyAxisAngle(V(0,1,0),m.rotation.y); return [[m.position.x+o.x,o.y,m.position.z+o.z],[m.position.x,0,m.position.z]]; },
   office: ()=>{ const {a,b,d}=offBox(); return [[a-5.5,3.6,d+5.0],[(a+b)/2-1,1.2,d*.45]]; },   // both glazed walls at about 45°, over the tyre trolley
+  detail: ()=>{ const b=footprint(movers.detail), cz=(b.min.z+b.max.z)/2; return [[b.min.x-6.2,2.5,cz-2.4],[(b.min.x+b.max.x)/2+.6,1.35,cz]]; },
   offtop: ()=>{ const {a,b,d}=offBox(); return [[(a+b)/2+2.2,15,d/2+.01],[(a+b)/2,0,d/2]]; },
 };
 function layout(){
@@ -1083,7 +2292,7 @@ function layout(){
 }
 function setPressed(){ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode))); }
 function goView(key){
-  const ph=PHOTOS[key]; mode=key; tween=null; setPressed();
+  const ph=PHOTOS[key]; mode=key; tween=null; setPressed(); if(ph && wireFocus) exitFocus();
   $('hint').textContent = ph ? ph.hint : HINTS[key];
   $('ovrow').hidden = $('ov').hidden = photo.hidden = !ph;
   if(ph){
@@ -1095,7 +2304,7 @@ function goView(key){
     const fx=Math.cos(ph.yaw), fz=Math.sin(ph.yaw), tgt=V(ph.pos[0]+fx*6,ph.pos[1],ph.pos[2]+fz*6);
     camera.position.set(...ph.pos); controls.target.copy(tgt); camera.lookAt(tgt);
     const Wf=2*Math.max(ph.cx,ph.w-ph.cx), Hf=2*Math.max(ph.cy,ph.h-ph.cy);
-    camera.fov=2*Math.atan(Hf/2/ph.f)*180/Math.PI; camera.aspect=Wf/Hf;
+    const fy=ph.fy||ph.f; camera.fov=2*Math.atan(Hf/2/fy)*180/Math.PI; camera.aspect=Wf/Hf*fy/ph.f;   // fy ≠ f: photo pixels not square
     camera.setViewOffset(Wf,Hf,Wf/2-ph.cx,Hf/2-ph.cy,ph.w,ph.h);
     layout(); controls.update();
   } else {
@@ -1104,7 +2313,7 @@ function goView(key){
     if(key==='cabtop'){ P.cabin=true; P.cabRoof=false; setRoof(false); syncUI(); }
     if(key==='store'){ P.store=true; P.storeCut=0; syncUI(); }
     if(key==='st2'||key==='st1'){ P.store=true; P.storeCut=key==='st2'?1:2; setRoof(false); syncUI(); }
-    if(key==='office'||key==='offtop'){ P.office=true; P.offRoof=key==='office'; if(key==='offtop') setRoof(false); syncUI(); }
+    if(key==='office'||key==='offtop'){ P.office=true; P.offRoof=key==='office'; if(key==='offtop'){ setRoof(false); P.offBeams=false; } syncUI(); }
     if(['tires','mo320','wb220'].includes(key) && !P.tires){ P.tires=true; syncUI(); }
     const [p,t]=PRESETS[key](); flyTo(p,t);
   }
@@ -1118,7 +2327,8 @@ function syncUI(){
   $('t-cabin').checked=P.cabin; $('t-tires').checked=P.tires; $('t-dims').checked=P.dims; $('t-roof').checked=P.roof;
   $('t-cabroof').checked=P.cabRoof; if(cabRoofGroup) cabRoofGroup.visible=P.cabRoof; placeCabDoors(); setRoof(P.roof);
   $('t-store').checked=P.store; if(storeGroup){ storeGroup.visible=P.store; stCeil.visible=P.storeCut<1; stUpper.visible=P.storeCut<2; stFrameDims.visible=P.storeCut===2; }
-  $('t-office').checked=P.office; $('t-offroof').checked=P.offRoof; if(officeGroup){ officeGroup.visible=P.office; offRoofGroup.visible=P.offRoof; offFrameDims.visible=!P.offRoof; }
+  $('t-office').checked=P.office; $('t-offroof').checked=P.offRoof; if(officeGroup){ officeGroup.visible=P.office; offRoofGroup.visible=P.offRoof; offBeamGroup.visible=P.offBeams; offFrameDims.visible=!P.offRoof && P.offBeams; }
+  $('t-offbeams').checked=P.offBeams;
   if(tireGroup) tireGroup.visible=P.tires;
   $('door').value=P.doorOpen; $('doorv').textContent=fmt(P.doorOpen);
   const spec=[[fmt(L()).replace(',00',''),'длина'],[fmt(P.W),'ширина'],[`${P.bays}×${String(P.bay).replace('.',',')} м`,'пролёты'],
@@ -1144,9 +2354,9 @@ function buildForm(){
 }
 $('views').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) goView(b.dataset.view); });
 $('t-cabin').addEventListener('change',e=>{ P.cabin=e.target.checked; cabinGroup.visible=P.cabin; behindCabin.visible=!P.cabin; if(!P.cabin&&sel===movers.cabin) select(null); });
-$('t-tires').addEventListener('change',e=>{ P.tires=e.target.checked; tireGroup.visible=P.tires; if(!P.tires&&sel&&sel.parent===tireGroup) select(null); });
+$('t-tires').addEventListener('change',e=>{ P.tires=e.target.checked; tireGroup.visible=P.tires; if(!P.tires&&sel&&sel.parent===tireGroup) select(null); renderInv(); buildWiring(); });
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.go)));
-$('t-dims').addEventListener('change',e=>{ P.dims=e.target.checked; dimSets.forEach(s=>s.visible=P.dims); });
+$('t-dims').addEventListener('change',e=>{ P.dims=e.target.checked; dimSets.forEach(s=>s.visible=P.dims); if(sel && sel.userData.selDims) sel.userData.selDims.visible=P.dims; });
 $('t-roof').addEventListener('change',e=>setRoof(e.target.checked));
 $('t-cabroof').addEventListener('change',e=>{ P.cabRoof=e.target.checked; cabRoofGroup.visible=P.cabRoof; placeCabDoors(); });
 $('cabTop').addEventListener('click',()=>goView('cabtop'));
@@ -1155,8 +2365,10 @@ $('storeView').addEventListener('click',()=>goView('store'));
 $('st2View').addEventListener('click',()=>goView('st2'));
 $('st1View').addEventListener('click',()=>goView('st1'));
 $('t-office').addEventListener('change',e=>{ P.office=e.target.checked; officeGroup.visible=P.office; });
-$('t-offroof').addEventListener('change',e=>{ P.offRoof=e.target.checked; offRoofGroup.visible=P.offRoof; offFrameDims.visible=!P.offRoof; });
+$('t-offroof').addEventListener('change',e=>{ P.offRoof=e.target.checked; offRoofGroup.visible=P.offRoof; offFrameDims.visible=!P.offRoof && P.offBeams; });
+$('t-offbeams').addEventListener('change',e=>{ P.offBeams=e.target.checked; offBeamGroup.visible=P.offBeams; offFrameDims.visible=!P.offRoof && P.offBeams; });
 $('officeView').addEventListener('click',()=>goView('office'));
+$('detailView').addEventListener('click',()=>goView('detail'));
 $('offTop').addEventListener('click',()=>goView('offtop'));
 $('door').addEventListener('input',e=>{ P.doorOpen=parseFloat(e.target.value); $('doorv').textContent=fmt(P.doorOpen); placeDoor(); });
 $('ov').addEventListener('input',e=>{ photo.style.opacity=e.target.value/100; $('ovv').textContent=e.target.value+'%'; });
@@ -1170,13 +2382,18 @@ M.selFill=new THREE.MeshBasicMaterial({color:0xe2ad2a,transparent:true,opacity:.
 let sel=null, drag=null, downAt=null, selMark=null, lastHover=0;
 function setRay(e){ const r=canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,camera); }
 function pick(e){
-  setRay(e);
+  setRay(e); let soft=null;
   for(const h of ray.intersectObjects(Object.values(movers),true)){
     if(h.object.userData.dim || !shown(h.object)) continue;
-    let o=h.object; while(o && !o.userData.movable) o=o.parent; if(o) return o;
+    let o=h.object; while(o && !o.userData.movable) o=o.parent; if(!o) continue;
+    if(h.object.userData.hangHit){ if(!soft) soft={o,d:h.distance}; continue; }               // a light's open cells give way to a machine under them
+    pick.d=h.distance; return o;
   }
+  if(soft){ pick.d=soft.d; return soft.o; }
   return null;
 }
+function dragPlane(m){ const lp=m.children[0] && m.children[0].userData.lamp;               // floor, or the hanging height for a light
+  return new THREE.Plane(V(0,1,0),lp?-lp.position.y:0); }
 function footprint(m){   // world-space box of the object itself, without its dimension lines
   const b=new THREE.Box3(), bb=new THREE.Box3(); m.updateMatrixWorld(true);
   m.traverse(o=>{ if(!o.isMesh||o.userData.dim) return; if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b.union(bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); });
@@ -1193,18 +2410,27 @@ function selInfo(){
 }
 function select(m){
   if(selMark){ selMark.removeFromParent(); selMark=null; }
-  sel=m; $('sel').hidden=!m; document.body.classList.toggle('has-sel',!!m); if(!m) return;
+  if(sel && sel.userData.selDims) sel.userData.selDims.visible=false;
+  sel=m; $('sel').hidden=!m; $('selDel').hidden=!m||!m.userData.inv; $('selSplit').hidden=!(m && m.userData.k && CAT[m.userData.k].parts);
+  const lp=m && m.children[0] && m.children[0].userData.lamp; $('selHang').hidden=!lp;
+  if(lp){ const b=footprint(m), r=$('selHangR'); r.max=Math.max(3,Math.min(yD(Math.max(0,b.min.x)),yD(Math.min(P.W,b.max.x)))-.15).toFixed(2); r.value=lp.position.y; $('selHangV').textContent=fmt(lp.position.y); }
+  if(m && wireSel>=0){ wireSel=-1; applyFocus(); }
+  if(m && sockSel){ sockSel=null; renderSockCard(); }
+  document.body.classList.toggle('has-sel',!!m); if(!m) return;
+  if(m.userData.selDims) m.userData.selDims.visible=P.dims;
   const r=m.rotation.y, p=m.position.clone(); m.rotation.y=0; m.position.set(0,0,0);
   const b=footprint(m); m.rotation.y=r; m.position.copy(p);
   const w=b.max.x-b.min.x, d=b.max.z-b.min.z, cx=(b.max.x+b.min.x)/2, cz=(b.max.z+b.min.z)/2;
   selMark=new THREE.Group();
   for(const [sx,sz,x,z] of [[w+.03,.03,cx,b.min.z],[w+.03,.03,cx,b.max.z],[.03,d,b.min.x,cz],[.03,d,b.max.x,cz]]) box(M.dim,sx,.006,sz,x,.008,z,selMark,false).userData.dim=true;
   box(M.selFill,w,.002,d,cx,.004,cz,selMark,false).userData.dim=true;
-  m.add(selMark); $('selName').textContent=m.userData.name; selInfo();
+  m.add(selMark); if(lp) selMark.position.y=lp.position.y-.05;                                 // a light: outline right under it
+  $('selName').textContent=m.userData.name; selInfo();
 }
 function saveLayout(){
   for(const [k,m] of Object.entries(movers)) LAYOUT[k]={x:+m.position.x.toFixed(3),z:+m.position.z.toFixed(3),r:+m.rotation.y.toFixed(4),hx:HOME[k].x,hz:HOME[k].z};
   try{ localStorage.setItem(LS_KEY,JSON.stringify(LAYOUT)); }catch(e){}
+  buildWiring();
 }
 function rotateSel(deg){ if(!sel) return; sel.rotation.y+=deg*Math.PI/180; keepInside(sel); selInfo(); saveLayout(); }
 function homeSel(){ if(!sel) return; const h=HOME[sel.userData.movable]; sel.position.set(h.x,0,h.z); sel.rotation.y=0; selInfo(); saveLayout(); }
@@ -1212,31 +2438,57 @@ canvas.addEventListener('pointerdown',e=>{
   const ae=document.activeElement; if(ae && ae!==canvas && ae.tagName==='INPUT') ae.blur();
   if(e.pointerType==='mouse' && e.button!==0) return;
   downAt={x:e.clientX,y:e.clientY};
-  const m=pick(e); if(!m) return;
+  const sk=pickSock(e);
+  if(sk){ const m0=pick(e); if(!m0 || sk.d<=pick.d+.05){                                      // grab a socket: it slides along its wall or pegboard
+    e.stopImmediatePropagation(); e.preventDefault(); controls.enabled=false; tween=null; leavePhoto();
+    sockDrag={key:sk.key,id:e.pointerId}; selectSock(sk.key); canvas.setPointerCapture(e.pointerId); canvas.style.cursor='grabbing'; return; } }
+  const m=pick(e), md=pick.d, wp=(!m || wireFocus || P.office)?pickWire(e):null;
+  wireDown=wp && (!m || wireFocus || (wp.sock && wp.d<md))?wp:null; if(!m || wireDown) return;   // machines win, except in the cables-only view or an office socket in front
   e.stopImmediatePropagation(); e.preventDefault(); controls.enabled=false; tween=null; leavePhoto();
-  setRay(e); if(!ray.ray.intersectPlane(floorPlane,_p)){ controls.enabled=true; return; }
-  select(m); drag={m,id:e.pointerId,ox:m.position.x-_p.x,oz:m.position.z-_p.z};
+  const pl=dragPlane(m); setRay(e); if(!ray.ray.intersectPlane(pl,_p)){ controls.enabled=true; return; }
+  select(m); drag={m,pl,id:e.pointerId,ox:m.position.x-_p.x,oz:m.position.z-_p.z};
   canvas.setPointerCapture(e.pointerId); canvas.style.cursor='grabbing';
 },{capture:true});
 canvas.addEventListener('pointermove',e=>{
+  if(sockDrag && e.pointerId===sockDrag.id){ setRay(e); moveSock(); return; }
   if(drag && e.pointerId===drag.id){
-    setRay(e); if(!ray.ray.intersectPlane(floorPlane,_p)) return;
+    setRay(e); if(!ray.ray.intersectPlane(drag.pl,_p)) return;
     const s=e.altKey?0:.05; let x=_p.x+drag.ox, z=_p.z+drag.oz; if(s){ x=Math.round(x/s)*s; z=Math.round(z/s)*s; }
     drag.m.position.x=x; drag.m.position.z=z; keepInside(drag.m); selInfo(); return;
   }
-  if(e.pointerType==='mouse' && !e.buttons && performance.now()-lastHover>60){ lastHover=performance.now(); canvas.style.cursor=pick(e)?'grab':''; }
+  if(e.pointerType==='mouse' && !e.buttons && performance.now()-lastHover>60){ lastHover=performance.now(); canvas.style.cursor=(pick(e)||pickSock(e))?'grab':pickWire(e)?'pointer':''; }
 });
 function endPointer(e){
+  if(sockDrag && e.pointerId===sockDrag.id){ sockDrag=null; controls.enabled=true; canvas.style.cursor='grab'; saveSock(); wireDirty=false; buildWiring(); downAt=null; return; }
   if(drag && e.pointerId===drag.id){ drag=null; controls.enabled=true; canvas.style.cursor='grab'; saveLayout(); downAt=null; return; }
-  if(downAt && e.type==='pointerup' && Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<4 && !pick(e)) select(null);
-  downAt=null;
+  if(downAt && e.type==='pointerup' && Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<4){
+    if(wireDown) selectWire(wireDown.i);
+    else if(!pick(e)){ select(null); if(sockSel){ sockSel=null; renderSockCard(); } if(wireFocus && wireSel>=0){ wireSel=-1; applyFocus(); } } }
+  downAt=null; wireDown=null;
 }
 canvas.addEventListener('pointerup',endPointer); canvas.addEventListener('pointercancel',endPointer);
 document.querySelectorAll('[data-rot]').forEach(b=>b.addEventListener('click',()=>rotateSel(+b.dataset.rot)));
 $('selHome').addEventListener('click',homeSel);
+$('selDel').addEventListener('click',()=>{ if(sel && sel.userData.inv) removeInv(sel); });
+$('selSplit').addEventListener('click',()=>{ if(sel && sel.userData.k) splitInv(sel); });
+$('selHangR').addEventListener('change',()=>buildWiring());   // the light's cable follows its new height
+$('selHangR').addEventListener('input',e=>{   // hanging height of the selected light, kept with the item
+  const inner=sel && sel.children[0], lp=inner && inner.userData.lamp, it=lp && INV.items.find(i=>i.id===sel.userData.inv); if(!it) return;
+  it.hy=+(+e.target.value).toFixed(2); lp.position.y=it.hy; $('selHangV').textContent=fmt(it.hy); if(selMark) selMark.position.y=it.hy-.05;
+  if(inner.userData.tagEl) inner.userData.tagEl.querySelector('span').textContent=`${CAT[it.k].tag} ${fmt(it.hy)}`;
+  saveInv(); });
+$('t-wires').addEventListener('change',e=>{ P.wires=e.target.checked; if(!P.wires){ wireFocus=false; wireSel=-1; } applyFocus(); });
+$('t-wlen').addEventListener('change',e=>{ P.wireLen=e.target.checked; });
+$('wireFocus').addEventListener('click',()=>{ if(wireFocus && wireOn()) exitFocus(); else selectWire(-1); });
+$('wireList').addEventListener('click',e=>{ const b=e.target.closest('[data-w]'); if(b) selectWire(+b.dataset.w); });
+$('wselAll').addEventListener('click',()=>{ wireSel=-1; applyFocus(); });
+$('wselExit').addEventListener('click',exitFocus);
+$('sselAuto').addEventListener('click',()=>{ if(sockSel && SOCK[sockSel]){ delete SOCK[sockSel]; saveSock(); buildWiring(); } });
+$('sselClose').addEventListener('click',()=>{ sockSel=null; renderSockCard(); });
+$('inv').addEventListener('click',e=>{ const b=e.target.closest('[data-add]'); if(b) addInv(b.dataset.add); });
 $('selClose').addEventListener('click',()=>select(null));
 $('resetLayout').addEventListener('click',()=>{ for(const [k,m] of Object.entries(movers)){ const h=HOME[k]; m.position.set(h.x,0,h.z); m.rotation.y=0; }
-  LAYOUT={}; try{ localStorage.removeItem(LS_KEY); }catch(e){} selInfo(); });
+  LAYOUT={}; try{ localStorage.removeItem(LS_KEY); }catch(e){} selInfo(); buildWiring(); });
 
 // ---------- fly the camera: arrows / WASD / E Q, plus the on-screen pad ----------
 const KEYS={ArrowUp:'fwd',KeyW:'fwd',ArrowDown:'back',KeyS:'back',ArrowLeft:'tl',ArrowRight:'tr',KeyA:'sl',KeyD:'sr',
@@ -1245,8 +2497,11 @@ const HELD=new Set(), held=HELD, YAX=V(0,1,0), _f=new THREE.Vector3(), _r=new TH
 function press(k){ held.add(k); if(k!=='fast'){ tween=null; leavePhoto(); } }
 addEventListener('keydown',e=>{
   const t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
+  if(e.code==='Escape' && sockSel && !sel){ sockSel=null; renderSockCard(); return; }
+  if(e.code==='Escape' && wireFocus && !sel){ exitFocus(); return; }
   if(sel){ const r={BracketLeft:15,BracketRight:-15,KeyR:-90}[e.code];
-    if(r){ e.preventDefault(); rotateSel(r); return; } if(e.code==='Escape'){ select(null); return; } }
+    if(r){ e.preventDefault(); rotateSel(r); return; } if(e.code==='Escape'){ select(null); return; }
+    if((e.code==='Delete'||e.code==='Backspace') && sel.userData.inv){ e.preventDefault(); removeInv(sel); return; } }
   const k=KEYS[e.code]; if(!k || e.metaKey || e.ctrlKey) return; e.preventDefault(); press(k);
   if(!e.repeat && k!=='fast') fly(.1,new Set(held.has('fast')?[k,'fast']:[k]));   // a short tap still moves a step
 });
@@ -1279,9 +2534,10 @@ function labels(){
   const c=camera.position;   // labels sit inside the hall; hide them when looking at it from outside
   const inside=(c.x>-0.3&&c.x<P.W+0.3&&c.z>-0.6&&c.z<L()+0.3&&c.y<yD(c.x)) || !P.roof;
   for(const d of dims){
+    if(wireFocus && !d.wire){ d.el.hidden=true; continue; }   // cables-only view keeps just the cable labels
     d.anchor.getWorldPosition(_w);
     const on=d.vis ? (d.vis() && inside && shown(d.anchor)) : d.room ? (!P.cabRoof && inside && shown(d.anchor))
-      : (P.dims && inside && shown(d.anchor) && (!d.near || c.distanceTo(_w)<9));
+      : (P.dims && inside && shown(d.anchor) && (!d.near || c.distanceTo(_w)<(d.near===true?9:d.near)));
     if(!on){ d.el.hidden=true; continue; }
     _v.copy(_w).applyMatrix4(camera.matrixWorldInverse); const behind=_v.z>-0.2;
     _v.copy(_w).project(camera);
@@ -1294,6 +2550,11 @@ function tick(now){
   fly(Math.min(.05,Math.max(0,(now-lastT)/1000))); lastT=now;
   if(tween){ const k=Math.min(1,(now-tween.s)/tween.d), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
     camera.position.lerpVectors(tween.p0,tween.p1,e); controls.target.lerpVectors(tween.t0,tween.t1,e); if(k>=1) tween=null; }
+  if(wireDirty){ wireDirty=false; buildWiring(); }                                          // a socket is being dragged
+  if(HANG.length) hangWires();
+  if(wireGroup) wireGroup.visible=wireOn();
+  if(offWire) offWire.visible=P.office;
+  for(const T of [wLine,wLineDim,wLineTop,wDash]) for(const m of Object.values(T)) m.resolution.set(canvas.clientWidth,canvas.clientHeight);
   controls.update(); renderer.render(scene,camera); labels(); requestAnimationFrame(tick);
 }
 buildForm(); build();
