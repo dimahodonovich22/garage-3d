@@ -348,7 +348,7 @@ const HINTS = {
   store:'Склад в дальнем правом углу, если смотреть от ворот: 6,32 × 9,83 м, первый этаж 2,60 м, второй 2,40 м с полом. Деревянная лестница снаружи вдоль длинной стены: поднимается от ворот к площадке у двери второго этажа. Входная дверь первого этажа — в 1 м от дальнего торца.',
   st2:'Второй этаж склада без потолка, одна открытая комната: кухня с микроволновкой, кофемашиной и кулером, стол на 6 человек, диван, раздевалка со шкафчиками.',
   st1:'Первый этаж склада без второго этажа: стеллажи с запчастями, бочки для ветоши, аэрозолей и мусора, два еврокуба по 1000 л под масло и грязь. По центру столб 200 × 200, на нём брус 100 × 200 поперёк склада, от него к поперечной стене и к дальнему торцу балки 50 × 120 через 400 мм.',
-  cabtop:'Санблок без крыши, сверху: три прямые комнаты от входа до задней стены. Слева туалет, по центру умывальная со входом, справа электрощитовая.',
+  cabtop:'Санблок без крыши, сверху: четыре прямые комнаты от входа до задней стены. Слева туалет 2 со своей дверью Д6 из зала (открывается наружу), за ним туалет, по центру умывальная со входом, справа электрощитовая.',
   office:'Офис справа от ворот, 7,5 × 10 м. Стена от ворот: 0,75 белой + дверной блок 1,15 + 7,35 м стекла + 0,75 белой; фасад: 0,75 + 6 м стекла + 0,75; стена вдоль продольной — глухая. Рама алюминиевая 35 мм, секции стекла одинаковые. По высоте: профиль 35 + стекло 2500 + профиль 35 = 2,57 м до потолка, верх офиса 2,87 м. Дверь стеклянная, на всю высоту рамы, без фрамуги.',
   detail:'Детейлинг-зона со стороны офиса, напротив двухстоечного подъёмника: каркас из чёрной профильной трубы 100 × 100, 6,6 × 4,6 м, высота 3,0 м. По бокам прозрачные ПВХ-шторы на направляющих, спереди шторы подвязаны к стойкам, сзади чёрная стенка с полкой, тумбами, пылесосом и тележкой. Потолка нет, свет падает с «сот» над зоной; на каждой стойке вертикальный светильник. Зону можно перетаскивать.',
   offtop:'Офис сверху без крыши, потолка и балок: ТВ в правом углу фасадной стены, П-образный диван напротив, дверь на улицу и окно с барным столом для гостей под ним, кофейный уголок слева от ТВ, стол менеджера в заднем правом углу, полки с модельками в заднем левом. Мебель можно перетаскивать. Балки перекрытия включаются галочкой «Балки офиса».',
@@ -708,27 +708,34 @@ function placeDoor(){
     sg.position.set(cx,(a[0]+b[0])/2,(a[1]+b[1])/2); sg.rotation.x=Math.atan2(b[1]-a[1],b[0]-a[0]); });
 }
 
-let cabinGroup, cabinLight, cabRoofGroup, cabLeaves=[], behindCabin, cabPanel=null;
-function placeCabDoors(){ for(const p of cabLeaves) p.rotation.y=P.cabRoof?0:1.05; }   // doors swing open when the roof is off
+let cabinGroup, cabinLight, cabRoofGroup, cabLeaves=[], cabLeafOut=null, behindCabin, cabPanel=null;
+function placeCabDoors(){ for(const p of cabLeaves) p.rotation.y=P.cabRoof?0:1.05; if(cabLeafOut) cabLeafOut.rotation.y=P.cabRoof?0:-1.05; }   // doors swing open when the roof is off; Д6 opens out into the hall
 function buildCabin(){
   const g=cabinGroup=new THREE.Group();
   // back wall runs inside the columns; the end wall at the 5 m column runs through its centre, the unit stays cabW long.
   // The electrical room has no back wall (owner): its end wall and partition run on to the black wall.
   const t=.06, x0=.12, D=P.cabD, Wc=P.cabW, Hc=P.cabH, x1=x0+D, z1=Math.max(Wc+.01,P.bay+t/2), z0=z1-Wc;
+  const r4=1.2, z2=z1+r4+t, n0=z1, n1=z2-t, nc=(n0+n1)/2, na=nc-.4, nb=nc+.4;              // 4th room (toilet 2) past the toilet: 1.20 inside, door Д6 800 in the middle
   const dw=.8, dh=Math.min(2.3,Hc-0.35), dc=z0+Wc/2, da=dc-dw/2, db=dc+dw/2;
   box(M.cab,x1,Hc,t,x1/2,Hc/2,z0+t/2,g); box(M.cab,D,Hc,t,x0+D/2,Hc/2,z1-t/2,g);
   box(M.cab,t,Hc,da-z0,x1-t/2,Hc/2,(z0+da)/2,g); box(M.cab,t,Hc,z1-db,x1-t/2,Hc/2,(db+z1)/2,g); box(M.cab,t,Hc-dh,dw,x1-t/2,(dh+Hc)/2,dc,g);
   box(M.skirt,.012,.11,da-z0,x1+.006,.055,(z0+da)/2,g); box(M.skirt,.012,.11,z1-db,x1+.006,.055,(db+z1)/2,g);
-  box(M.skirt,D,.11,.012,x0+D/2,.055,z1+.006,g); box(M.skirt,x1,.11,.012,x1/2,.055,z0-.006,g);
+  box(M.skirt,D,.11,.012,x0+D/2,.055,z2+.006,g); box(M.skirt,x1,.11,.012,x1/2,.055,z0-.006,g);
+  box(M.cab,t,Hc,z2-z1,x0+t/2,Hc/2,(z1+z2)/2,g); box(M.cab,D,Hc,t,x0+D/2,Hc/2,z2-t/2,g);        // toilet 2: back wall, new end wall
+  box(M.cab,t,Hc,na-z1,x1-t/2,Hc/2,(z1+na)/2,g); box(M.cab,t,Hc,z2-nb,x1-t/2,Hc/2,(nb+z2)/2,g); box(M.cab,t,Hc-dh,nb-na,x1-t/2,(dh+Hc)/2,nc,g);
+  box(M.skirt,.012,.11,na-z1,x1+.006,.055,(z1+na)/2,g); box(M.skirt,.012,.11,z2-nb,x1+.006,.055,(nb+z2)/2,g);
   for(const zj of [z0+1.15,z1-1.15]) if(zj<da-0.08||zj>db+0.08) box(M.cabJoint,.004,Hc-.13,.008,x1+.002,Hc/2+.06,zj,g);
-  for(const xj of [x0+D/2]) box(M.cabJoint,.008,Hc-.13,.004,xj,Hc/2+.06,z1+.002,g);
+  for(const xj of [x0+D/2]) box(M.cabJoint,.008,Hc-.13,.004,xj,Hc/2+.06,z2+.002,g);
   const fw=.045;                                                                      // frame + leaf (opens inward, hinged on the electrical-room side)
   box(M.door,.1,dh,fw,x1+.01,dh/2,da+fw/2,g); box(M.door,.1,dh,fw,x1+.01,dh/2,db-fw/2,g); box(M.door,.1,fw,dw,x1+.01,dh-fw/2,dc,g);
   const piv=new THREE.Group(); piv.position.set(x1-t,0,da+fw); piv.rotation.y=-1.4; g.add(piv);
   const lw=dw-2*fw; box(M.door,.045,dh-fw-.01,lw,-.0225,(dh-fw)/2,lw/2,piv);
   box(M.chrome,.05,.022,.14,-.07,1.05,lw-.1,piv); box(M.chrome,.05,.022,.14,.025,1.05,lw-.1,piv);
   box(M.lamp,.07,.09,.46,x1+.035,dh+.28,dc,g);
-  // ---- interior: three straight rooms, each from the entrance wall to the back wall:
+  box(M.door,.1,dh,fw,x1+.01,dh/2,na+fw/2,g); box(M.door,.1,dh,fw,x1+.01,dh/2,nb-fw/2,g); box(M.door,.1,fw,.8,x1+.01,dh-fw/2,nc,g);   // Д6: frame
+  { const q=cabLeafOut=new THREE.Group(); q.position.set(x1,0,nb-fw); g.add(q); const lw4=.8-2*fw;                // leaf hinged on the far side, opens out into the hall
+    box(M.door,.045,dh-fw-.01,lw4,.0225,(dh-fw)/2,-lw4/2,q); box(M.chrome,.05,.022,.14,.07,1.05,-lw4+.1,q); box(M.chrome,.05,.022,.14,-.025,1.05,-lw4+.1,q); }
+  // ---- interior: four straight rooms, each from the entrance wall to the back wall (toilet 2 is built with the shell above):
   //      toilet (left), washroom with the entrance (middle), electrical room (right) ----
   const pt=.07, ih=Hc-.3, ix0=x0+t, ix1=x1-t, iz0=z0+t, iz1=z1-t, inD=ix1-ix0;
   const rw=(iz1-iz0-2*pt)/3, lz0=iz0+rw+pt/2, lz1=lz0+rw+pt;                                   // equal widths, partition centre lines
@@ -736,13 +743,15 @@ function buildCabin(){
   const eb=lz0-pt/2;                                                                             // electrical room: iz0..eb, reaching the black wall
   box(M.cab,t,Hc,z1-eb,x0+t/2,Hc/2,(eb+z1)/2,g);                                               // back wall behind the washroom and the toilet only
   const rg=cabRoofGroup=new THREE.Group(); g.add(rg); cabLeaves=[];
-  box(M.cabCap,D+.04,.05,Wc+.04,x0+D/2,Hc+.02,z0+Wc/2,rg);                                   // roof slab
+  box(M.cabCap,D+.04,.05,z2-z0+.04,x0+D/2,Hc+.02,(z0+z2)/2,rg);                               // roof slab, over toilet 2 too
   box(M.cabCap,x0,.05,eb-z0,x0/2,Hc+.02,(z0+eb)/2,rg);                                        // and over the electrical room to the black wall
   box(M.inCeil,inD,.03,iz1-iz0,(ix0+ix1)/2,ih+.015,(iz0+iz1)/2,rg);                           // suspended ceiling
   box(M.inCeil,ix0,.03,eb-iz0,ix0/2,ih+.015,(iz0+eb)/2,rg);
+  box(M.inCeil,inD,.03,n1-n0,(ix0+ix1)/2,ih+.015,nc,rg); box(M.lamp,.12,.01,.12,(ix0+ix1)/2,ih-.005,nc,rg,false);
   for(const z of [(lz1+iz1)/2,dc,(iz0+lz0)/2]) box(M.lamp,.12,.01,.12,(ix0+ix1)/2,ih-.005,z,rg,false);
   const tm=texMat(M.tile,inD/.6,(iz1-iz0)/.6); box(tm,inD,.01,iz1-iz0,(ix0+ix1)/2,.006,(iz0+iz1)/2,g);
   box(texMat(M.tile,ix0/.6,(eb-iz0)/.6),ix0,.01,eb-iz0,ix0/2,.006,(iz0+eb)/2,g);
+  box(texMat(M.tile,inD/.6,(n1-n0)/.6),inD,.01,n1-n0,(ix0+ix1)/2,.006,nc,g);
   const part=(xa,xb,z)=>{ if(xb-xa>.01) box(M.inWall,xb-xa,ih,pt,(xa+xb)/2,ih/2,z,g); };
   for(const z of [lz0,lz1]){ part(z===lz0?0:ix0,dA,z); part(dB,ix1,z); box(M.inWall,dB-dA,ih-dh2,pt,(dA+dB)/2,(ih+dh2)/2,z,g); }
   for(const [z,hx,s] of [[lz1,dB,-1],[lz0,dA,1]]){                                             // toilet door hinged at the front so it clears the WC
@@ -761,6 +770,11 @@ function buildCabin(){
   cyl(M.ceramic,.055,.1,ix0+.75,.75,iz1-.07,'x',g,16);                                        // paper roll on the outer wall
   box(M.ceramic,.4,.1,.3,ix0+1.25,.82,iz1-.15,g); cyl(M.chrome,.01,.12,ix0+1.25,.92,iz1-.05,'y',g);   // small hand basin and mirror
   box(M.mirror,.35,.45,.01,ix0+1.25,1.32,iz1-.005,g);
+  box(M.inWall,.2,1.1,.62,ix0+.1,.55,nc,g); box(M.ceramic,.01,.15,.24,ix0+.205,.98,nc,g);             // toilet 2: wall-hung WC on a frame
+  cyl(M.ceramic,.18,.3,ix0+.43,.28,nc,'y',g,24).scale.x=1.45; cyl(M.ceramic,.19,.03,ix0+.43,.445,nc,'y',g,24).scale.x=1.45;
+  cyl(M.ceramic,.055,.1,ix0+.75,.75,n0+.07,'x',g,16);                                          // paper roll on the wall to the toilet
+  box(M.ceramic,.4,.1,.3,ix0+1.25,.82,n1-.15,g); cyl(M.chrome,.01,.12,ix0+1.25,.92,n1-.05,'y',g);    // small basin on the end wall, near the door
+  box(M.mirror,.35,.45,.01,ix0+1.25,1.32,n1-.005,g);
   const ze=(iz0+lz0-pt/2)/2;                                                                    // electrical room: boards on the walls, cable tray
   box(M.ebox,.55,.8,.14,ix0+.95,1.4,iz0+.07,g); box(M.yellow,.06,.06,.005,ix0+.95,1.62,iz0+.142,g,false);
   cabPanel=new THREE.Object3D(); cabPanel.position.set(ix0+.95,1.8,iz0+.07); g.add(cabPanel);          // main board: the wiring starts at its top
@@ -769,16 +783,16 @@ function buildCabin(){
   box(M.galv,inD-.1,.05,.2,(ix0+ix1)/2,2.25,iz0+.12,g); box(M.galv,.2,.05,rw-.1,.12,2.25,ze,g);
   for(const x of [ix0+.35,ix0+.95]) bar(M.cable,V(x,1.73,iz0+.07),V(x,2.23,iz0+.07),.04,.04,V(1,0,0),g);
   const f2=v=>v.toFixed(2).replace('.',','), m2=v=>v.toFixed(1).replace('.',',')+' м²';         // room labels for the roofless view
-  const rl=(name,x,z,d=inD)=>{ const an=new THREE.Object3D(); an.position.set(x,.15,z); g.add(an);
-    const el=document.createElement('div'); el.className='room'; el.innerHTML=`<b>${name}</b><span>${f2(rw)} × ${f2(d)} м · ${m2(rw*d)}</span>`;
+  const rl=(name,x,z,d=inD,w=rw)=>{ const an=new THREE.Object3D(); an.position.set(x,.15,z); g.add(an);
+    const el=document.createElement('div'); el.className='room'; el.innerHTML=`<b>${name}</b><span>${f2(w)} × ${f2(d)} м · ${m2(w*d)}</span>`;
     labelsEl.appendChild(el); dims.push({el,anchor:an,room:true}); };
-  rl('Туалет',ix0+inD*.72,zl); rl('Умывальная',ix0+inD*.6,dc); rl('Электрощитовая',ix0+inD*.64,ze,ix1);
+  rl('Туалет',ix0+inD*.72,zl); rl('Умывальная',ix0+inD*.6,dc); rl('Электрощитовая',ix0+inD*.64,ze,ix1); rl('Туалет 2',ix0+inD*.72,nc,inD,r4);
   cabinLight=new THREE.PointLight(0xfff1dc,1.6,4,2); cabinLight.position.set(ix1-.7,ih-.15,dc); g.add(cabinLight);
   const ds=dimSet(g), h=Hc+.18;
-  dim(ds,V(x1+.12,h,z0),V(x1+.12,h,z1),fmt(Wc),V(1,0,0));
-  dim(ds,V(x0,h,z1+.12),V(x1,h,z1+.12),fmt(D),V(0,0,1));
-  dim(ds,V(x1+.18,0,z1+.18),V(x1+.18,Hc,z1+.18),fmt(Hc),V(1,0,1).normalize());
-  movable('cabin','Санблок',g,x0+D/2,z0+Wc/2,G);
+  dim(ds,V(x1+.12,h,z0),V(x1+.12,h,z2),fmt(z2-z0),V(1,0,0));
+  dim(ds,V(x0,h,z2+.12),V(x1,h,z2+.12),fmt(D),V(0,0,1));
+  dim(ds,V(x1+.18,0,z2+.18),V(x1+.18,Hc,z2+.18),fmt(Hc),V(1,0,1).normalize());
+  movable('cabin','Санблок',g,x0+D/2,(z0+z2)/2,G);
   g.visible=P.cabin;
 }
 
@@ -1104,7 +1118,7 @@ function tireGeo(){
 }
 function buildChanger(parent){
   // envelope of the class (Balticdiag BD-810 + BD310 arm): 1.2 deep × 0.8 wide (1.25 with the arm), table 0.9, shaft top 1.9
-  const g=new THREE.Group(); g.position.set(1.0,0,6.5); parent.add(g);            // front faces the hall (+x)
+  const g=new THREE.Group(); g.position.set(1.0,0,7.4); parent.add(g);            // front faces the hall (+x); z was 6.5, moved past toilet 2
   const B=M.blue, K=M.blackSteel, S=M.alu;
   box(B,.85,.78,.8,0,.41,0,g); box(B,.95,.025,.86,0,.0125,0,g);
   box(K,.04,.36,.42,.445,.48,-.17,g); decal(LOGO(),.34,.12,g,.467,.5,-.17);
@@ -1131,7 +1145,7 @@ function buildChanger(parent){
   dim(ds,V(-.58,.03,.62),V(.62,.03,.62),'1,20 м',V(0,0,1),true);
   dim(ds,V(.78,.03,-.79),V(.78,.03,.46),'1,25 м с лапой',V(1,0,0),true);
   dim(ds,V(.78,0,.62),V(.78,1.9,.62),'1,90 м',V(1,0,0),true);
-  movable('mo320','Шиномонтаж NORTEC MO320',g,1.0,6.5,parent);
+  movable('mo320','Шиномонтаж NORTEC MO320',g,1.0,7.4,parent);   // was 6.5: moved past toilet 2 (24.11.2026)
 }
 function buildBalancer(parent){
   const g=new THREE.Group(); g.position.set(.8,0,9.0); parent.add(g);           // shaft and hood on the right (−z)
@@ -1179,9 +1193,10 @@ function buildTireZone(){
   tireGroup=new THREE.Group(); G.add(tireGroup);
   buildChanger(tireGroup); buildBalancer(tireGroup); buildTrolley(tireGroup);
   const bk=new THREE.Group();                                                                          // bead paste bucket
-  cyl(M.blackSteel,.13,.22,.75,.11,5.45,'y',bk,20); cyl(M.ceramic,.12,.01,.75,.225,5.45,'y',bk,20);
-  bar(M.yellow,V(.75,.23,5.45),V(.83,.42,5.5),.03,.03,V(0,1,0),bk);
-  movable('paste','Ведро с монтажной пастой',bk,.75,5.45,tireGroup);
+  const bx=1.85, bz=6.75;                                                                              // was 0.75, 5.45: moved past toilet 2 (24.11.2026)
+  cyl(M.blackSteel,.13,.22,bx,.11,bz,'y',bk,20); cyl(M.ceramic,.12,.01,bx,.225,bz,'y',bk,20);
+  bar(M.yellow,V(bx,.23,bz),V(bx+.08,.42,bz+.05),.03,.03,V(0,1,0),bk);
+  movable('paste','Ведро с монтажной пастой',bk,bx,bz,tireGroup);
   tireGroup.visible=P.tires;
 }
 
