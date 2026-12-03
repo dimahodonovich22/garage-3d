@@ -7,15 +7,15 @@
 <style>
 /* Layout: full-bleed 3D stage; a floating spec sheet docks top-left on desktop and becomes a bottom sheet on phones */
 :root{
-  --stage:#d5d9dc; --panel:rgba(248,247,243,.94); --ink:#1b1c1e; --muted:#5f6267; --line:#d6d2c8;
+  --stage:#d5d9dc; --panel:rgba(248,247,243,.94); --ink:#1b1c1e; --muted:#5f6267; --line:#d6d2c8; --on-ink:#f8f7f3; --sw-off:#c4c0b6;
   --chip:#eae8e2; --accent:#a87c14; --label-bg:rgba(24,25,27,.86); --label-ink:#f5f3ee;
   --room-bg:rgba(255,255,253,.94); --room-ink:#1b1c1e; --room-line:#cfc9bd;   /* room tags sit on the light 3D scene in both themes */
   --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--stage:#16181b;--panel:rgba(27,28,31,.93);--ink:#ebe9e4;--muted:#a3a49f;--line:#3a3b3e;--chip:#2a2b2f;--accent:#e0b443;color-scheme:dark}}
-:root[data-theme="dark"]{--stage:#16181b;--panel:rgba(27,28,31,.93);--ink:#ebe9e4;--muted:#a3a49f;--line:#3a3b3e;--chip:#2a2b2f;--accent:#e0b443;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--stage:#16181b;--panel:rgba(27,28,31,.93);--ink:#ebe9e4;--muted:#a3a49f;--line:#3a3b3e;--chip:#2a2b2f;--accent:#e0b443;--on-ink:#1b1c1e;--sw-off:#55575c;color-scheme:dark}}
+:root[data-theme="dark"]{--stage:#16181b;--panel:rgba(27,28,31,.93);--ink:#ebe9e4;--muted:#a3a49f;--line:#3a3b3e;--chip:#2a2b2f;--accent:#e0b443;--on-ink:#1b1c1e;--sw-off:#55575c;color-scheme:dark}
 html,body{height:100%}
 body{background:var(--stage);color:var(--ink);font:15px/1.4 var(--f-body);overflow:hidden}
 #stage{position:fixed;inset:0;overflow:hidden}
@@ -24,11 +24,20 @@ body{background:var(--stage);color:var(--ink);font:15px/1.4 var(--f-body);overfl
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .dim{position:absolute;left:0;top:0;font:500 12px/1 var(--f-mono);font-variant-numeric:tabular-nums;background:var(--label-bg);color:var(--label-ink);padding:4px 6px;border-radius:3px;white-space:nowrap}
 #loading{position:absolute;inset:0;display:grid;place-items:center;font:600 18px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-#panel{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(16px,env(safe-area-inset-left,0px));width:328px;max-height:calc(100% - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
-.head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.head h1{font:600 27px/1.02 var(--f-display);letter-spacing:.01em;margin:0;text-wrap:balance}
+#panel{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(16px,env(safe-area-inset-left,0px));width:328px;max-height:calc(100% - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:hidden;background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:8px;padding:14px 14px 0;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+#panel.min{padding-bottom:14px}
+#panel.min .tabs,#panel.min #pbody{display:none}
+#pbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -14px;padding:2px 14px 14px}
+.page{display:flex;flex-direction:column;gap:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none}
+.tabs button{appearance:none;min-width:0;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:6px;padding:7px 2px;font:600 12.5px/1.1 var(--f-body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button:hover{border-color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.tabs button:focus-visible,.go:focus-visible,input[role=switch]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex:none}
+.head h1{font:600 24px/1.02 var(--f-display);letter-spacing:.01em;margin:0;text-wrap:balance}
 .head p{margin:5px 0 0;color:var(--muted);font-size:13px}
-#collapse{display:none}
+#collapse{flex:none}
 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .spec div{background:var(--chip);border-radius:4px;padding:6px 8px;min-width:0}
 .spec b{display:block;font:500 15px/1.15 var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -124,13 +133,42 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
 .wl b{font-size:12.5px;font-weight:600;min-width:0}
 .wl em{font:600 12.5px var(--f-mono);font-style:normal;font-variant-numeric:tabular-nums}
 .wl span{grid-column:2/4;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.sw-list{display:flex;flex-direction:column}
+label.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px;min-width:0}
+label.sw>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+label.sw small{font-size:11.5px;line-height:1.3;color:var(--muted)}
+label.sw.sub,.swr.sub label.sw{padding-left:18px;font-size:13.5px}
+label.sw.master{border:1px solid var(--line);border-radius:6px;background:var(--chip);padding:9px 10px;font-weight:600}
+.swr{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.swr label.sw{flex:1 1 auto;border-bottom:0}
+.go{appearance:none;flex:none;width:30px;height:28px;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--chip);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.go:hover{border-color:var(--ink)}
+.go svg{width:15px;height:15px}
+.go-ph{flex:none;width:30px}
+.subcap{margin:10px 0 2px 18px;font:600 11px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+input[role=switch]{appearance:none;-webkit-appearance:none;flex:none;width:36px;height:20px;margin:0;border-radius:10px;cursor:pointer;background:radial-gradient(circle at 10px 50%,#fff 0 7px,transparent 7.5px),var(--sw-off);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+input[role=switch]:checked{background:radial-gradient(circle at 26px 50%,#fff 0 7px,transparent 7.5px),var(--accent)}
+input[role=switch]:indeterminate{background:radial-gradient(circle at 18px 50%,#fff 0 7px,transparent 7.5px),linear-gradient(90deg,var(--accent) 50%,var(--sw-off) 50%)}
+.note.top{margin:0}
+.gobtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gobtns .tbtn{font-size:13.5px;padding:7px 8px}
+.tbtn.wide{text-align:center}
+details.more{border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+details.more summary{font:600 13.5px/1.2 var(--f-body);text-transform:none;letter-spacing:0}
+details.more[open] summary{margin-bottom:4px}
+.inv details.specs{border:0;padding:0}
+.inv details.specs summary{font:500 12.5px/1.2 var(--f-body);text-transform:none;letter-spacing:0;color:var(--muted)}
+.inv details.specs[open] summary{margin-bottom:6px}
+.danger{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.danger .note{margin:0}
 @media (max-width:640px){
   #ssel{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}
   #wsel{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}
-  #panel{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));width:auto;max-height:48%;padding:12px;gap:12px}
-  .head h1{font-size:22px}
-  #collapse{display:inline-block}
-  #panel.min .fold{display:none}
+  #panel{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));width:auto;height:46%;max-height:none;padding:12px 12px 0;gap:8px}
+  #panel.min{height:auto;padding-bottom:12px}
+  #pbody{margin:0 -12px;padding:2px 12px 12px}
+  .tabs button{padding:8px 4px}
+  .head h1{font-size:20px}
   #sel{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto}
   #pad{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;right:max(10px,env(safe-area-inset-right,0px));grid-template-columns:repeat(3,42px)}
   #pad button{width:42px;height:42px}
@@ -179,18 +217,23 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
     <button data-k="back" title="Назад: ↓" aria-label="Назад">↓</button>
     <button data-k="tr" title="Повернуть вправо: →" aria-label="Повернуть вправо">→</button>
   </div>
-  <aside id="panel">
+  <aside id="panel" aria-label="Панель управления моделью">
     <div class="head">
-      <div>
-        <h1>Угловой пролёт гаража</h1>
-        <p>Стальной зал, восемь пролётов по 5 м. Модель снята с трёх фото.</p>
-      </div>
-      <button class="btn" id="collapse" aria-expanded="true">Свернуть</button>
+      <h1>Угловой пролёт гаража</h1>
+      <button class="btn" id="collapse" aria-expanded="true" aria-controls="pbody" title="Свернуть панель, чтобы видеть больше модели">Свернуть</button>
     </div>
-    <div class="spec fold" id="spec"></div>
-    <div class="sec">
-      <p class="cap">Ракурс</p>
-      <div class="views" id="views">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Разделы панели">
+      <button role="tab" id="tab-view" data-tab="view" aria-controls="pg-view" aria-selected="true">Вид</button>
+      <button role="tab" id="tab-show" data-tab="show" aria-controls="pg-show" aria-selected="false" tabindex="-1">Показать</button>
+      <button role="tab" id="tab-dims" data-tab="dims" aria-controls="pg-dims" aria-selected="false" tabindex="-1">Размеры</button>
+      <button role="tab" id="tab-equip" data-tab="equip" aria-controls="pg-equip" aria-selected="false" tabindex="-1">Оборудование</button>
+      <button role="tab" id="tab-wire" data-tab="wire" aria-controls="pg-wire" aria-selected="false" tabindex="-1">Проводка</button>
+      <button role="tab" id="tab-help" data-tab="help" aria-controls="pg-help" aria-selected="false" tabindex="-1">Справка</button>
+    </div>
+    <div id="pbody">
+      <section class="page" id="pg-view" role="tabpanel" aria-labelledby="tab-view">
+        <p class="cap">Ракурс</p>
+        <div class="views" id="views">
         <button data-view="corner" aria-pressed="true"><svg class="thumb" viewBox="0 0 80 60" aria-hidden="true"><path d="M0 14 L40 26 L80 14 V0 H0Z" fill="#e8eaeb"/><path d="M0 14 L40 26 V52 L0 60Z" fill="#26272a"/><path d="M40 26 L80 14 V60 L40 52Z" fill="#f2f2ef"/><path d="M40 40 L80 33 V60 L40 52Z" fill="#26272a"/><path d="M4 22 L36 46 M4 46 L36 30" stroke="#cdc8bb" stroke-width="1.6"/><rect x="58" y="22" width="14" height="30" fill="#fbfbfa" stroke="#9aa" stroke-width=".6"/></svg>Угол</button>
         <button data-view="p1" aria-pressed="false"><img class="thumb" src="photos/1.webp" alt="">Фото 1</button>
         <button data-view="p2" aria-pressed="false"><img class="thumb" src="photos/2.webp" alt="">Фото 2</button>
@@ -200,67 +243,64 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
         <button data-view="plan" aria-pressed="false"><svg class="thumb" viewBox="0 0 80 60" aria-hidden="true"><rect x="22" y="4" width="36" height="52" fill="#bfc0bf" stroke="#26272a" stroke-width="2"/><path d="M22 4 V56 M58 4 V56" stroke="#26272a" stroke-width="3"/><path d="M30 56 H50" stroke="#fbfbfa" stroke-width="3"/><rect x="23" y="44" width="9" height="11" fill="#e4e3df" stroke="#777" stroke-width=".5"/><path d="M22 10.5 H58 M22 17 H58 M22 23.5 H58 M22 30 H58 M22 36.5 H58 M22 43 H58 M22 49.5 H58" stroke="#8d8a82" stroke-width=".7"/></svg>План</button>
         <button data-view="outside" aria-pressed="false"><svg class="thumb" viewBox="0 0 80 60" aria-hidden="true"><path d="M8 26 L40 14 L72 26 V52 H8Z" fill="#43464a"/><path d="M8 26 L40 14 L72 26" stroke="#2b2d30" stroke-width="2" fill="none"/><rect x="30" y="30" width="20" height="22" fill="#f1f1ee"/><path d="M30 35 H50 M30 40 H50 M30 45 H50" stroke="#c9c9c4" stroke-width=".8"/><rect x="0" y="52" width="80" height="8" fill="#80858a"/></svg>Снаружи</button>
       </div>
-      <p id="hint"></p>
-      <div class="row" id="ovrow" hidden><label for="ov">Фото поверх модели</label><output id="ovv">50%</output></div>
-      <input type="range" id="ov" min="0" max="100" step="1" value="50" hidden aria-label="Прозрачность фото">
-    </div>
-    <div class="sec fold">
-      <div class="toggles">
-        <label><input type="checkbox" id="t-cabin" checked>Санблок</label>
-        <label><input type="checkbox" id="t-tires" checked>Шиномонтаж</label>
-        <label><input type="checkbox" id="t-dims" checked>Размеры</label>
-        <label><input type="checkbox" id="t-roof" checked>Кровля</label>
-        <label><input type="checkbox" id="t-cabroof" checked>Крыша санблока</label>
-        <label><input type="checkbox" id="t-store" checked>Склад</label>
-        <label><input type="checkbox" id="t-office" checked>Офис</label>
-        <label><input type="checkbox" id="t-offroof" checked>Крыша офиса</label>
-        <label><input type="checkbox" id="t-offbeams" checked>Балки офиса</label>
-        <button class="tbtn" id="cabTop">Санблок сверху</button>
-        <button class="tbtn" id="storeView">Показать склад</button>
-        <button class="tbtn" id="st2View">Склад · 2 этаж</button>
-        <button class="tbtn" id="st1View">Склад · 1 этаж</button>
-        <button class="tbtn" id="officeView">Показать офис</button>
-        <button class="tbtn" id="offTop">Офис сверху</button>
-        <button class="tbtn" id="detailView">Показать детейлинг</button>
-      </div>
-      <div class="row"><label for="door">Ворота подняты</label><output id="doorv">0,00 м</output></div>
-      <input type="range" id="door" min="0" max="4.5" step="0.05" value="0">
-    </div>
-    <details class="fold" id="invbox" open>
-      <summary>Оборудование</summary>
-      <p class="note">«Добавить» ставит предмет туда, куда смотрит камера, и выделяет его. Дальше его можно перетащить и повернуть, а кнопкой «Убрать» снять с пола. Кнопка «Разделить» отделяет у комплекта шкафов высокий шкаф от верстака с тумбами и навесными шкафами. Расстановка сохраняется в этом браузере.</p>
-      <div class="inv" id="inv"></div>
-      <div class="sum" id="invSum" aria-live="polite"></div>
-      <p class="note">Размеры, питание и мощность взяты из описаний. Пульт ножничного подъёмника, опорные плиты двухстоечного, основание тестера фар, ширина крана и основание маслосборника в описаниях не указаны, они нарисованы по типовым размерам.</p>
-    </details>
-    <details class="fold" id="wirebox" open>
-      <summary>Проводка</summary>
-      <div class="toggles">
-        <label><input type="checkbox" id="t-wires" checked>Кабели</label>
-        <label><input type="checkbox" id="t-wlen" checked>Длины кабелей</label>
-        <button class="tbtn" id="wireFocus" aria-pressed="false">Только кабели</button>
-      </div>
-      <p class="note">Щит стоит в электрощитовой санблока. Кабели поднимаются над санблоком в металлический кабель-канал 200 × 50 и идут по стенам на высоте 3,2 м. Над станком кабель спускается по стене к розетке на 1,2 м, дальше идёт по полу к станку. Кроме розеток станков есть розеточные блоки 230 В, у каждого своя линия: 3 розетки на стене посередине шиномонтажного поста, 3 на стене за HL-190 справа, 4 посередине над столешницей верстака у ножничного подъёмника и 4 у подъёмника 5 т (берётся ближайший к подъёмнику верстак). Ещё по одной линии идёт к щитку склада, комнаты над складом и офиса. Светильники «соты» (группа 8) подключены рядами: на ряд два автомата в щите и один пятижильный кабель — по кабель-каналу, вверх по стене и под кровлей к распределительной коробке у 3-го светильника. От коробки к каждому светильнику свой трёхжильный кабель в угол крайней соты: светильники 1–3 на одном автомате, 4–5 на другом. Светильник 1 — ближний к воротам. Кабель второго ряда поднимается там же, где первого, идёт под кровлей вдоль той же рамы и сразу спускается на светильник, к которому пришёл; там его коробка. В офисе от его щитка 4 розеточные линии О1–О4 над потолком и вниз по стенам: кофемашина, кофейный уголок, рабочие места (розетка под окном для блока в барном столе и розетки за креслом менеджера с плинтус-каналом к столу, без розеток в полу). Кабели к кофейному уголку идут по раме окна рядом с ним, к барному столу — по раме окна со стороны угла. Если мебель поставить к стеклянной стене, розетки встают на ближайший профиль стекла. Нажмите на розетку офиса: её кабель до щитка будет виден насквозь, за мебелью, в профиле и над потолком, бытовые (вход, ТВ, диван, столб). Розетки офиса переезжают вдоль стены вместе с мебелью. Цвет кабеля — номер группы, номер линии «группа.линия»; кабели 400 В отмечены белыми штрихами. Розетки можно тянуть мышью: по стене влево, вправо, выше и ниже, блоки в верстаке по перфопанели, кабель при этом перестраивается. Длины пересчитываются, когда вы двигаете оборудование или розетки. Нажмите на кабель или на строку списка, чтобы остались видны только кабели.</p>
-      <div class="wl" id="wireList"></div>
-      <div class="sum" id="wireSum" aria-live="polite"></div>
-      <p class="note">Сечение и автомат подобраны по мощности и длине линии (падение напряжения до 3 %). Это ориентир, окончательно их выбирает электрик.</p>
-    </details>
-    <details class="fold" id="helpbox" open>
-      <summary>Управление</summary>
-      <ul class="keys">
-        <li><span><kbd>↑</kbd><kbd>↓</kbd></span>лететь вперёд / назад</li>
-        <li><span><kbd>←</kbd><kbd>→</kbd></span>повернуть камеру</li>
-        <li><span><kbd>A</kbd><kbd>D</kbd></span>шаг влево / вправо</li>
-        <li><span><kbd>E</kbd><kbd>Q</kbd></span>выше / ниже</li>
-        <li><span><kbd>Shift</kbd></span>быстрее</li>
-        <li><span>мышь, палец</span>перетащить оборудование, станок, тележку или санблок</li>
-        <li><span><kbd>[</kbd><kbd>]</kbd><kbd>R</kbd></span>повернуть выбранное на 15° / 90°</li>
-      </ul>
-      <p class="note">Предмет двигается по полу с шагом 5 см, с зажатым Alt без шага. Расстановка сохраняется в этом браузере.</p>
-    </details>
-    <details class="fold" id="eqbox" open>
-      <summary>Шиномонтажная зона</summary>
-      <div class="eq">
+        <p id="hint"></p>
+        <div class="row" id="ovrow" hidden><label for="ov">Фото поверх модели</label><output id="ovv">50%</output></div>
+        <input type="range" id="ov" min="0" max="100" step="1" value="50" hidden aria-label="Прозрачность фото">
+        <p class="cap">Перейти к помещению</p>
+        <div class="gobtns">
+          <button class="tbtn" id="cabTop">Санблок сверху</button>
+          <button class="tbtn" data-go="tires">Шиномонтаж</button>
+          <button class="tbtn" id="storeView">Склад</button>
+          <button class="tbtn" id="officeView">Офис</button>
+          <button class="tbtn" id="st2View">Склад · 2 этаж</button>
+          <button class="tbtn" id="offTop">Офис сверху</button>
+          <button class="tbtn" id="st1View">Склад · 1 этаж</button>
+          <button class="tbtn" id="detailView">Детейлинг-зона</button>
+        </div>
+        <p class="cap">Ворота</p>
+        <div class="row"><label for="door">Подняты на</label><output id="doorv">0,00 м</output></div>
+        <input type="range" id="door" min="0" max="4.5" step="0.05" value="0">
+      </section>
+      <section class="page" id="pg-show" role="tabpanel" aria-labelledby="tab-show" hidden>
+        <p class="note top">Что видно на модели. Без крыши помещение видно сверху.</p>
+        <div class="sw-list">
+          <label class="sw"><span>Кровля зала</span><input type="checkbox" role="switch" id="t-roof" checked></label>
+          <label class="sw"><span>Санблок</span><input type="checkbox" role="switch" id="t-cabin" checked></label>
+          <label class="sw sub"><span>Крыша санблока</span><input type="checkbox" role="switch" id="t-cabroof" checked></label>
+          <label class="sw"><span>Склад</span><input type="checkbox" role="switch" id="t-store" checked></label>
+          <label class="sw"><span>Офис</span><input type="checkbox" role="switch" id="t-office" checked></label>
+          <label class="sw sub"><span>Крыша офиса</span><input type="checkbox" role="switch" id="t-offroof" checked></label>
+          <label class="sw sub"><span>Балки перекрытия офиса</span><input type="checkbox" role="switch" id="t-offbeams" checked></label>
+          <label class="sw"><span>Шиномонтаж</span><input type="checkbox" role="switch" id="t-tires" checked></label>
+        </div>
+      </section>
+      <section class="page" id="pg-dims" role="tabpanel" aria-labelledby="tab-dims" hidden>
+        <label class="sw master"><span>Все размеры</span><input type="checkbox" role="switch" id="d-all" checked></label>
+        <p class="note top">Размеры каждой зоны и помещения включаются отдельно. Кнопка со стрелкой перелетает к зоне.</p>
+        <div class="sw-list" id="dimList">
+          <div class="swr"><label class="sw"><span>Зал<small>ширина, длина, высоты, ворота</small></span><input type="checkbox" role="switch" data-dk="hall" checked></label><button class="go" data-go="plan" title="Зал сверху" aria-label="Зал сверху"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr"><label class="sw"><span>Санблок<small>длина, глубина, высота</small></span><input type="checkbox" role="switch" data-dk="cab" checked></label><button class="go" data-go="cabtop" title="Санблок сверху" aria-label="Санблок сверху"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <p class="subcap">Помещения санблока · видны без его крыши</p>
+          <div class="swr sub"><label class="sw"><span>Электрощитовая</span><input type="checkbox" role="switch" data-dk="cab:elec" checked></label><button class="go" data-go="cab:elec" title="Электрощитовая сверху" aria-label="Электрощитовая сверху"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr sub"><label class="sw"><span>Умывальная</span><input type="checkbox" role="switch" data-dk="cab:wash" checked></label><button class="go" data-go="cab:wash" title="Умывальная сверху" aria-label="Умывальная сверху"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr sub"><label class="sw"><span>Туалет</span><input type="checkbox" role="switch" data-dk="cab:wc1" checked></label><button class="go" data-go="cab:wc1" title="Туалет сверху" aria-label="Туалет сверху"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr sub"><label class="sw"><span>Туалет 2</span><input type="checkbox" role="switch" data-dk="cab:wc2" checked></label><button class="go" data-go="cab:wc2" title="Туалет 2 сверху" aria-label="Туалет 2 сверху"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr"><label class="sw"><span>Склад<small>ширина, длина, дверь, высота 2 этажа</small></span><input type="checkbox" role="switch" data-dk="store" checked></label><button class="go" data-go="store" title="Показать склад" aria-label="Показать склад"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr sub"><label class="sw"><span>Перекрытие 1 этажа<small>видно в виде «Склад · 1 этаж»</small></span><input type="checkbox" role="switch" data-dk="store:frame" checked></label><button class="go" data-go="st1" title="Склад, 1 этаж" aria-label="Склад, 1 этаж"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr"><label class="sw"><span>Офис<small>габариты, дверной блок, стекло, столб</small></span><input type="checkbox" role="switch" data-dk="office" checked></label><button class="go" data-go="office" title="Показать офис" aria-label="Показать офис"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr sub"><label class="sw"><span>Перекрытие офиса<small>видно без крыши офиса</small></span><input type="checkbox" role="switch" data-dk="office:frame" checked></label><button class="go" data-go="offframe" title="Офис без крыши, с балками" aria-label="Офис без крыши, с балками"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr"><label class="sw"><span>Детейлинг-зона<small>габариты и высота</small></span><input type="checkbox" role="switch" data-dk="detail" checked></label><button class="go" data-go="detail" title="Показать детейлинг-зону" aria-label="Показать детейлинг-зону"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr"><label class="sw"><span>Шиномонтаж<small>станки, видны вблизи</small></span><input type="checkbox" role="switch" data-dk="tires" checked></label><button class="go" data-go="tires" title="Показать шиномонтаж" aria-label="Показать шиномонтаж"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="swr"><label class="sw"><span>Оборудование<small>подъёмники, мебель, светильники — видны вблизи</small></span><input type="checkbox" role="switch" data-dk="equip" checked></label><span class="go-ph"></span></div>
+        </div>
+      </section>
+      <section class="page" id="pg-equip" role="tabpanel" aria-labelledby="tab-equip" hidden>
+        <p class="note top">«Добавить» ставит предмет туда, куда смотрит камера, и выделяет его. Дальше его можно перетащить и повернуть, а кнопкой «Убрать» снять с пола. Кнопка «Разделить» отделяет у комплекта шкафов высокий шкаф от верстака с тумбами и навесными шкафами. Расстановка сохраняется в этом браузере.</p>
+        <div class="inv" id="inv"></div>
+        <div class="sum" id="invSum" aria-live="polite"></div>
+        <details class="more">
+          <summary>Шиномонтажная зона: станки</summary>
+          <div class="eq">
         <button class="card" data-go="mo320">
           <span class="t"><b>NORTEC MO320 Premium</b><span>шиномонтаж</span></span>
           <dl>
@@ -288,16 +328,59 @@ kbd{display:inline-block;font:500 11px/1 var(--f-mono);color:var(--ink);backgrou
           </dl>
         </button>
         <div class="chips" aria-label="Что подвести к зоне"><span>розетка 400 В</span><span>розетка 230 В</span><span>воздух 8–12 бар</span></div>
-        <button class="btn" id="resetLayout">Вернуть расстановку как на фото</button>
-      </div>
-      <p class="note">Станки стоят вдоль чёрной стены во втором пролёте, как на фото 4, стеллаж с шинами впереди. Характеристики взяты у производителя. Габариты шиномонтажа сняты с аналога того же класса (Balticdiag BD-810 с лапой BD310), балансировки — по типовым размерам таких станков. Стеллаж с шинами (1,45 × 0,55 × 1,66 м) стоит там же, где на фото. Размерные линии станков видны вблизи, если включены «Размеры».</p>
-    </details>
-    <details class="fold" id="dimsbox">
-      <summary>Размеры модели</summary>
-      <div class="form" id="form"></div>
-      <p class="note">Длина 39,88 м внутри (40 м снаружи), ширина 17,5 м и шаг рам 5 м взяты из ваших данных. Остальное измерено по фото через перспективу, точность около ±0,2–0,3 м. Если знаете точные цифры, впишите их, и модель перестроится.</p>
-      <p class="note"><button class="btn" id="reset">Вернуть размеры с фото</button></p>
-    </details>
+          </div>
+          <p class="note">Станки стоят вдоль чёрной стены во втором пролёте, как на фото 4, стеллаж с шинами впереди. Характеристики взяты у производителя. Габариты шиномонтажа сняты с аналога того же класса (Balticdiag BD-810 с лапой BD310), балансировки — по типовым размерам таких станков. Стеллаж с шинами (1,45 × 0,55 × 1,66 м) стоит там же, где на фото. Размерные линии станков видны вблизи, если включены «Размеры».</p>
+        </details>
+        <details class="more">
+          <summary>Откуда взяты размеры и мощности</summary>
+          <p class="note">Размеры, питание и мощность взяты из описаний. Пульт ножничного подъёмника, опорные плиты двухстоечного, основание тестера фар, ширина крана и основание маслосборника в описаниях не указаны, они нарисованы по типовым размерам.</p>
+        </details>
+        <div class="danger">
+          <button class="btn" id="resetLayout">Вернуть расстановку как на фото</button>
+          <p class="note">Все предметы, станки и санблок вернутся на исходные места. Перед сбросом модель переспросит.</p>
+        </div>
+      </section>
+      <section class="page" id="pg-wire" role="tabpanel" aria-labelledby="tab-wire" hidden>
+        <div class="sw-list">
+          <label class="sw"><span>Кабели</span><input type="checkbox" role="switch" id="t-wires" checked></label>
+          <label class="sw"><span>Длины кабелей</span><input type="checkbox" role="switch" id="t-wlen" checked></label>
+        </div>
+        <button class="tbtn wide" id="wireFocus" aria-pressed="false">Только кабели</button>
+        <p class="note top">Цвет кабеля — номер группы, номер линии «группа.линия»; кабели 400 В отмечены белыми штрихами. Розетки можно тянуть мышью: по стене влево, вправо, выше и ниже, блоки в верстаке по перфопанели, кабель при этом перестраивается. Длины пересчитываются, когда вы двигаете оборудование или розетки. Нажмите на кабель или на строку списка, чтобы остались видны только кабели.</p>
+        <div class="wl" id="wireList"></div>
+        <div class="sum" id="wireSum" aria-live="polite"></div>
+        <p class="note top">Сечение и автомат подобраны по мощности и длине линии (падение напряжения до 3 %). Это ориентир, окончательно их выбирает электрик.</p>
+        <details class="more">
+          <summary>Как проложены кабели</summary>
+          <p class="note">Щит стоит в электрощитовой санблока. Кабели поднимаются над санблоком в металлический кабель-канал 200 × 50 и идут по стенам на высоте 3,2 м. Над станком кабель спускается по стене к розетке на 1,2 м, дальше идёт по полу к станку.</p>
+          <p class="note">Кроме розеток станков есть розеточные блоки 230 В, у каждого своя линия: 3 розетки на стене посередине шиномонтажного поста, 3 на стене за HL-190 справа, 4 посередине над столешницей верстака у ножничного подъёмника и 4 у подъёмника 5 т (берётся ближайший к подъёмнику верстак). Ещё по одной линии идёт к щитку склада, комнаты над складом и офиса.</p>
+          <p class="note">Светильники «соты» (группа 8) подключены рядами: на ряд два автомата в щите и один пятижильный кабель — по кабель-каналу, вверх по стене и под кровлей к распределительной коробке у 3-го светильника. От коробки к каждому светильнику свой трёхжильный кабель в угол крайней соты: светильники 1–3 на одном автомате, 4–5 на другом. Светильник 1 — ближний к воротам. Кабель второго ряда поднимается там же, где первого, идёт под кровлей вдоль той же рамы и сразу спускается на светильник, к которому пришёл; там его коробка.</p>
+          <p class="note">В офисе от его щитка 4 розеточные линии О1–О4 над потолком и вниз по стенам: кофемашина, кофейный уголок, рабочие места (розетка под окном для блока в барном столе и розетки за креслом менеджера с плинтус-каналом к столу, без розеток в полу). Кабели к кофейному уголку идут по раме окна рядом с ним, к барному столу — по раме окна со стороны угла. Если мебель поставить к стеклянной стене, розетки встают на ближайший профиль стекла. Нажмите на розетку офиса: её кабель до щитка будет виден насквозь, за мебелью, в профиле и над потолком, бытовые (вход, ТВ, диван, столб). Розетки офиса переезжают вдоль стены вместе с мебелью.</p>
+        </details>
+      </section>
+      <section class="page" id="pg-help" role="tabpanel" aria-labelledby="tab-help" hidden>
+        <p class="cap">Управление</p>
+        <ul class="keys">
+        <li><span><kbd>↑</kbd><kbd>↓</kbd></span>лететь вперёд / назад</li>
+        <li><span><kbd>←</kbd><kbd>→</kbd></span>повернуть камеру</li>
+        <li><span><kbd>A</kbd><kbd>D</kbd></span>шаг влево / вправо</li>
+        <li><span><kbd>E</kbd><kbd>Q</kbd></span>выше / ниже</li>
+        <li><span><kbd>Shift</kbd></span>быстрее</li>
+        <li><span>мышь, палец</span>перетащить оборудование, станок, тележку или санблок</li>
+        <li><span><kbd>[</kbd><kbd>]</kbd><kbd>R</kbd></span>повернуть выбранное на 15° / 90°</li>
+      </ul>
+        <p class="note top">Предмет двигается по полу с шагом 5 см, с зажатым Alt без шага. Расстановка сохраняется в этом браузере.</p>
+        <p class="cap">О модели</p>
+        <p class="note top">Стальной зал, восемь пролётов по 5 м. Модель снята с трёх фото.</p>
+        <div class="spec" id="spec"></div>
+        <details class="more" id="dimsbox">
+          <summary>Изменить размеры зала</summary>
+          <div class="form" id="form"></div>
+          <p class="note">Длина 39,88 м внутри (40 м снаружи), ширина 17,5 м и шаг рам 5 м взяты из ваших данных. Остальное измерено по фото через перспективу, точность около ±0,2–0,3 м. Если знаете точные цифры, впишите их, и модель перестроится.</p>
+          <p class="note"><button class="btn" id="reset">Вернуть размеры с фото</button></p>
+        </details>
+      </section>
+    </div>
   </aside>
 </div>
 
@@ -340,6 +423,11 @@ const PHOTOS = {
       hint:'Фото 4 — это фото 1 с дорисованной зоной. Слева и по центру снимок совпадает с моделью, правый пролёт на нём растянут. Станки на картинке примерно в 1,5 раза крупнее настоящих, в модели они в реальном размере.'},
 };
 const HINTS = {
+  'cab:elec':'Электрощитовая сверху, без крыши санблока: размеры комнаты — на полу.',
+  'cab:wash':'Умывальная сверху, без крыши санблока: размеры комнаты — на полу.',
+  'cab:wc1':'Туалет сверху, без крыши санблока: размеры комнаты — на полу.',
+  'cab:wc2':'Туалет 2 сверху, без крыши санблока: размеры комнаты — на полу.',
+  offframe:'Офис сверху без крыши: балки перекрытия и их размеры.',
   corner:'Угол: чёрная продольная стена с крестовыми связями и торец с воротами. Летайте стрелками, станки и санблок перетаскивайте мышью.',
   plan:'Вид сверху без кровли: весь зал 40 м и угловой пролёт с санблоком.',
   outside:'Снаружи, со стороны ворот. Ползунок поднимает ворота.',
@@ -708,7 +796,7 @@ function placeDoor(){
     sg.position.set(cx,(a[0]+b[0])/2,(a[1]+b[1])/2); sg.rotation.x=Math.atan2(b[1]-a[1],b[0]-a[0]); });
 }
 
-let cabinGroup, cabinLight, cabRoofGroup, cabLeaves=[], cabLeafOut=null, behindCabin, cabPanel=null;
+let cabinGroup, cabinLight, cabRoofGroup, cabLeaves=[], cabLeafOut=null, behindCabin, cabPanel=null, cabRoomDims=null, cabRoomAt={};
 function placeCabDoors(){ for(const p of cabLeaves) p.rotation.y=P.cabRoof?0:1.05; if(cabLeafOut) cabLeafOut.rotation.y=P.cabRoof?0:-1.05; }   // doors swing open when the roof is off; Д6 opens out into the hall
 function buildCabin(){
   const g=cabinGroup=new THREE.Group();
@@ -781,12 +869,17 @@ function buildCabin(){
   box(M.galv,inD-.1,.05,.2,(ix0+ix1)/2,2.25,iz0+.12,g); box(M.galv,.2,.05,rw-.1,.12,2.25,ze,g);
   for(const x of [ix0+.35,ix0+.95]) bar(M.cable,V(x,1.73,iz0+.07),V(x,2.23,iz0+.07),.04,.04,V(1,0,0),g);
   const f2=v=>v.toFixed(2).replace('.',','), m2=v=>v.toFixed(1).replace('.',',')+' м²';         // room labels for the roofless view
-  const rl=(name,x,z,d=inD,w=rw)=>{ const an=new THREE.Object3D(); an.position.set(x,.15,z); g.add(an);
+  const rl=(name,key,x,z,d=inD,w=rw)=>{ const an=new THREE.Object3D(); an.position.set(x,.15,z); g.add(an);   // the size line follows the room's switch
     const el=document.createElement('div'); el.className='room'; el.innerHTML=`<b>${name}</b><span>${f2(w)} × ${f2(d)} м · ${m2(w*d)}</span>`;
-    labelsEl.appendChild(el); dims.push({el,anchor:an,room:true}); };
-  rl('Туалет',ix0+inD*.72,zl); rl('Умывальная',ix0+inD*.6,dc); rl('Электрощитовая',ix0+inD*.64,ze,ix1); rl('Туалет 2',ix0+inD*.72,nc,inD,r4);
+    labelsEl.appendChild(el); dims.push({el,anchor:an,room:true}); const sp=el.querySelector('span'); sp.hidden=!dimOn(key); roomTags.push({span:sp,key}); };
+  rl('Туалет','cab:wc1',ix0+inD*.72,zl); rl('Умывальная','cab:wash',ix0+inD*.6,dc); rl('Электрощитовая','cab:elec',ix0+inD*.64,ze,ix1); rl('Туалет 2','cab:wc2',ix0+inD*.72,nc,inD,r4);
+  const rd=cabRoomDims=new THREE.Group(); rd.visible=!P.cabRoof; g.add(rd); cabRoomAt={};       // each room's own sizes on its floor, seen with the roof off
+  for(const [key,xa,xb,za,zb] of [['cab:elec',0,ix1,iz0,eb],['cab:wash',ix0,ix1,lz0+pt/2,lz1-pt/2],['cab:wc1',ix0,ix1,lz1+pt/2,iz1],['cab:wc2',ix0,ix1,n0,n1]]){
+    const s=dimSet(rd,key), xw=xa+(xb-xa)*.3;
+    dim(s,V(xw,.04,za),V(xw,.04,zb),fmt(zb-za),V(1,0,0)); dim(s,V(xa,.04,za+.12),V(xb,.04,za+.12),fmt(xb-xa),V(0,0,1));
+    const c=new THREE.Object3D(); c.position.set((xa+xb)/2,0,(za+zb)/2); g.add(c); cabRoomAt[key]=c; }
   cabinLight=new THREE.PointLight(0xfff1dc,1.6,4,2); cabinLight.position.set(ix1-.7,ih-.15,dc); g.add(cabinLight);
-  const ds=dimSet(g), h=Hc+.18;
+  const ds=dimSet(g,'cab'), h=Hc+.18;
   dim(ds,V(x1+.12,h,z0),V(x1+.12,h,z2),fmt(z2-z0),V(1,0,0));
   dim(ds,V(x0,h,z2+.12),V(x1,h,z2+.12),fmt(D),V(0,0,1));
   dim(ds,V(x1+.18,0,z2+.18),V(x1+.18,Hc,z2+.18),fmt(Hc),V(1,0,1).normalize());
@@ -1057,7 +1150,7 @@ function buildOffice(){
   for(let i=0;i<3;i++) for(let j=0;j<4;j++) box(M.lamp,.6,.01,.6,ix0+(ix1-ix0)*(i+.5)/3,gh-.015,iz1*(j+.5)/4,rg,false);
   rg.visible=P.offRoof; for(const gg of [rg,bg]) gg.traverse(o=>o.userData.thru=true);   // see-through in the cables-only view, so the office lines show
   const lt=new THREE.PointLight(0xfff1dc,1.4,10,2); lt.position.set((ix0+ix1)/2,gh-.3,iz1/2); g.add(lt);
-  const ds=dimSet(g), post=P.doorX+P.doorW+.62, f2=v=>v.toFixed(2).replace('.',','), mm=v=>Math.round(v*1000);
+  const ds=dimSet(g,'office'), post=P.doorX+P.doorW+.62, f2=v=>v.toFixed(2).replace('.',','), mm=v=>Math.round(v*1000);
   const chain=(pts,names,at,tick)=>{ for(let i=0;i+1<pts.length;i++) dim(ds,at(pts[i]),at(pts[i+1]),fmt(pts[i+1]-pts[i])+names[i],tick); };
   dim(ds,V(x0-.3,.03,0),V(x0-.3,.03,z1),fmt(z1),V(1,0,0));
   chain([0,side,side+dw,z1-side,z1],['',' · дверь',' · стекло',''],u=>V(x0-.12,gh+.2,u),V(1,0,0));
@@ -1083,7 +1176,7 @@ function buildOffice(){
   dim(ds,V(ix0,H+.75,.3),V(post,H+.75,.3),fmt(post-ix0),V(0,1,0));
   storeLabel(ds,'Офис',`${f2(x1-x0)} × ${f2(z1)} м · ${((x1-x0)*z1).toFixed(1).replace('.',',')} м²`,(x0+x1)/2,H+.4,z1/2,()=>true);
   storeLabel(ds,'Столб 200 × 200',`дерево, обшит чёрным 320 × 320 с золотой подсветкой, до потолка ${f2(gh)} м · по центру: ${f2((ix1-ix0)/2)} м от стен, ${f2(iz1/2)} м от торца`,pc[0],1.2,pc[1]+.7,()=>true);
-  const fgd=offFrameDims=new THREE.Group(); g.add(fgd); fgd.visible=!P.offRoof && P.offBeams; const fds=dimSet(fgd);   // framing sizes show when the roof is off
+  const fgd=offFrameDims=new THREE.Group(); g.add(fgd); fgd.visible=!P.offRoof && P.offBeams; const fds=dimSet(fgd,'office:frame');   // framing sizes show when the roof is off
   dim(fds,V(ix0,bt+.25,pc[1]+.3),V(ix1,bt+.25,pc[1]+.3),fmt(ix1-ix0)+' · брус 100 × 200',V(0,0,1));
   dim(fds,V(pc[0]+js/2,bt+.15,0),V(pc[0]+js/2,bt+.15,pc[1]-.05),fmt(pc[1]-.05)+' · балки 50 × 120',V(1,0,0));
   dim(fds,V(pc[0]+js/2,bt+.15,pc[1]+.05),V(pc[0]+js/2,bt+.15,iz1),fmt(iz1-pc[1]-.05)+' · балки 50 × 120',V(1,0,0));
@@ -1139,7 +1232,7 @@ function buildChanger(parent){
   box(K,.3,.35,.03,0,.42,-.415,g); bar(K,V(-.4,.55,-.56),V(.2,.47,-.56),.07,.06,V(0,1,0),g);   // bead breaker
   const blade=box(S,.04,.24,.2,.22,.34,-.54,g); blade.rotation.z=.25;
   bar(S,V(.28,.65,-.56),V(.32,1.02,-.56),.02,.02,V(1,0,0),g); cyl(M.red,.018,.06,.32,1.04,-.56,'y',g,10);
-  const ds=dimSet(g);
+  const ds=dimSet(g,'tires');
   dim(ds,V(-.58,.03,.62),V(.62,.03,.62),'1,20 м',V(0,0,1),true);
   dim(ds,V(.78,.03,-.79),V(.78,.03,.46),'1,25 м с лапой',V(1,0,0),true);
   dim(ds,V(.78,0,.62),V(.78,1.9,.62),'1,90 м',V(1,0,0),true);
@@ -1161,7 +1254,7 @@ function buildBalancer(parent){
   const hood=mesh(hg,M.hood,g); hood.rotation.x=Math.PI/2; hood.position.set(-.1,1.08,-.52);
   bar(K,V(-.2,.8,-.26),V(-.46,.86,-.3),.04,.04,V(0,1,0),g); bar(K,V(.06,1.53,-.75),V(.06,1.53,-.29),.025,.025,V(0,1,0),g);
   box(B,.36,.06,.3,.06,.03,-.4,g); box(K,.14,.025,.12,.12,.072,-.4,g);
-  const ds=dimSet(g);
+  const ds=dimSet(g,'tires');
   dim(ds,V(.4,.03,-.75),V(.4,.03,.25),'1,00 м',V(1,0,0),true);
   dim(ds,V(-.57,.03,.4),V(.24,.03,.4),'0,90 м',V(0,0,1),true);
   dim(ds,V(.4,0,.4),V(.4,1.55,.4),'1,55 м',V(1,0,0),true);
@@ -1304,7 +1397,7 @@ function buildStore(){
   for(const a of [-1,1]) box(M.galv,.04,.43,.3,.6+nL*.2+a*(nL*.2-.3),y+.215,zb-1.25,up);
   box(M.mirror,.01,1.0,.6,xi-.006,y+1.4,zb-1.9,up); box(M.chrome,.03,.03,1.2,xi-.05,y+1.7,zb-.95,up);          // mirror and coat rail on the long wall
   // dimensions and room tags
-  const ds=dimSet(g);
+  const ds=dimSet(g,'store');
   dim(ds,V(colF,.03,zc-1.45),V(xo,.03,zc-1.45),fmt(xo-colF)+' · от колонны',V(0,0,1));
   dim(ds,V(0,.03,zc-1.9),V(xo,.03,zc-1.9),fmt(xo)+' · от стены',V(0,0,1));
   dim(ds,V(xo+1.6,.03,za),V(xo+1.6,.03,zb),fmt(zb-za),V(1,0,0));                               // outside the stair
@@ -1317,7 +1410,7 @@ function buildStore(){
   const area=(xo*(zb-za)).toFixed(1).replace('.',',')+' м²';
   storeLabel(ds,'Склад',`${fmt(xo).replace(' м','')} × ${fmt(zb-za)} · 2 этажа по ${area}`,xo/2,hs+.3,(za+zb)/2,()=>P.storeCut===0);
   storeLabel(lo,'Склад запчастей','1 этаж · стеллажи, бочки, еврокубы',4.2,.3,zc+4.3,()=>P.storeCut===2);
-  const fgd=stFrameDims=new THREE.Group(); lo.add(fgd); const fds=dimSet(fgd);                      // framing sizes show in the ground-floor view
+  const fgd=stFrameDims=new THREE.Group(); lo.add(fgd); const fds=dimSet(fgd,'store:frame');                      // framing sizes show in the ground-floor view
   dim(fds,V(bx0,jt+.25,dm+.3),V(xi,jt+.25,dm+.3),fmt(xi-bx0)+' · брус 100 × 200',V(0,0,1));
   dim(fds,V(jx[7]+.2,jt+.15,za),V(jx[7]+.2,jt+.15,dm-.05),fmt(dm-.05-za)+' · балки 50 × 120',V(1,0,0));
   dim(fds,V(jx[7]+.2,jt+.15,dm+.05),V(jx[7]+.2,jt+.15,zb),fmt(zb-dm-.05)+' · балки 50 × 120',V(1,0,0));
@@ -1660,7 +1753,7 @@ function invItem(it){
   const c=CAT[it.k], inner=new THREE.Group(); c.build(inner,it);
   const lamp=inner.userData.lamp;                                                   // hanging light: dims and tag ride with it
   let ds;                                                                           // parts of a set: dims only while selected, no tag
-  if(c.part){ ds=new THREE.Group(); ds.visible=false; inner.add(ds); } else ds=dimSet(lamp||inner);
+  if(c.part){ ds=new THREE.Group(); ds.visible=false; inner.add(ds); } else ds=dimSet(lamp||inner,'equip');
   if(c.dims) c.dims(ds);
   else if(lamp){ dim(ds,V(-c.w/2,-.05,c.d/2+.15),V(c.w/2,-.05,c.d/2+.15),fmt(c.w),V(0,0,1),true); dim(ds,V(c.w/2+.15,-.05,-c.d/2),V(c.w/2+.15,-.05,c.d/2),fmt(c.d),V(1,0,0),true); }
   else { const w=c.w, d=c.d, h=c.h, sx=(c.side||1)*(w/2+.12);
@@ -1699,11 +1792,13 @@ function splitInv(m){
   }
   saveInv(); saveLayout(); renderInv();
 }
+const invOpen=new Set();
 function renderInv(){
   const cnt=k=>{ const whole=INV.items.filter(it=>it.k===k).length, split=new Set(INV.items.filter(it=>CAT[it.k].part===k).map(it=>it.g)).size;
     return `в гараже ${whole+split}${CAT[k].qty?` из ${CAT[k].qty}`:''}${split?`, разделено ${split}`:''}`; };
   $('inv').innerHTML=CATALOG.map(c=>`<div class="card"><span class="t"><b>${c.name}</b><span>${c.type}</span></span>
-    <dl>${c.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>Питание</dt><dd>${c.pw.txt}</dd></dl>
+    <details class="specs" data-k="${c.k}"${invOpen.has(c.k)?' open':''}><summary>Характеристики</summary>
+    <dl>${c.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>Питание</dt><dd>${c.pw.txt}</dd></dl></details>
     <div class="foot"><span>${cnt(c.k)}</span><button class="btn" data-add="${c.k}">Добавить</button></div></div>`).join('');
   const seen=new Set(), all=[...INV.items.flatMap(it=>{ const c=CAT[it.k]; if(!c.part) return [c];   // a split set still counts once
     if(seen.has(it.g)) return []; seen.add(it.g); return [CAT[c.part]]; }),...(P.tires?FIXED_PW:[])];
@@ -2165,8 +2260,21 @@ function pickWire(e){   // a cable under the pointer, unless something solid is 
 }
 
 // ---------- dimension lines: each set lives inside what it measures, so it moves with it ----------
-let dimSets=[];
-function dimSet(parent){ const s=new THREE.Group(); s.visible=P.dims; parent.add(s); dimSets.push(s); return s; }
+// Every set has a key: the hall, the WC unit and each of its rooms, the storeroom, the office, the detailing booth, the tyre machines,
+// the equipment. The owner switches each one on and off in the panel; the choice is kept in this browser.
+let dimSets=[], roomTags=[];
+const DIM_KEYS=['hall','cab','cab:elec','cab:wash','cab:wc1','cab:wc2','store','store:frame','office','office:frame','detail','tires','equip'], DIM_LS='garage-dims-v1';
+let dimOff=new Set(); try{ const a=JSON.parse(localStorage.getItem(DIM_LS)||'[]'); if(Array.isArray(a)) for(const k of a) if(DIM_KEYS.includes(k)) dimOff.add(k); }catch(e){}
+const dimOn=k=>!dimOff.has(k);
+function dimSet(parent,key){ const s=new THREE.Group(); s.userData.dk=key; s.visible=dimOn(key); parent.add(s); dimSets.push(s); return s; }
+function applyDims(save){
+  dimSets.forEach(s=>s.visible=dimOn(s.userData.dk));
+  if(sel && sel.userData.selDims) sel.userData.selDims.visible=dimOn('equip');
+  for(const t of roomTags) t.span.hidden=!dimOn(t.key);
+  const sw=[...document.querySelectorAll('#dimList [data-dk]')], n=sw.filter(i=>(i.checked=dimOn(i.dataset.dk))).length, m=$('d-all');
+  m.checked=n===sw.length; m.indeterminate=n>0 && n<sw.length;
+  if(save) try{ localStorage.setItem(DIM_LS,JSON.stringify([...dimOff])); }catch(e){}
+}
 function dim(set,a,b,text,tick,near=false){
   const up=V(0,1,0).cross(tick).lengthSq()>1e-6?V(0,1,0):V(1,0,0);
   for(const [p,q,u] of [[a,b,tick],[a.clone().addScaledVector(tick,-.14),a.clone().addScaledVector(tick,.14),up],[b.clone().addScaledVector(tick,-.14),b.clone().addScaledVector(tick,.14),up]])
@@ -2176,7 +2284,7 @@ function dim(set,a,b,text,tick,near=false){
   dims.push({el,anchor:an,near});
 }
 function buildDims(){
-  const s=dimSet(G), {W,H,bay}=P, Lh=L(), d0=P.doorX, d1=d0+P.doorW, dh=P.doorH;
+  const s=dimSet(G,'hall'), {W,H,bay}=P, Lh=L(), d0=P.doorX, d1=d0+P.doorW, dh=P.doorH;
   dim(s,V(.55,.03,bay),V(.55,.03,2*bay),fmt(bay)+' · шаг рам',V(1,0,0));
   dim(s,V(.6,0,bay+.45),V(.6,H,bay+.45),fmt(H)+' · до карниза',V(0,0,1));
   dim(s,V(0,.03,.45),V(W,.03,.45),fmt(W)+' · ширина',V(0,0,1));
@@ -2248,16 +2356,16 @@ function buildDetail(){
     const h=box(M.dtPanel,.09,2.5,.035,x+ux*.085,1.55,z+uz*.085,g,false); h.rotation.y=ry;
     const l=box(M.hexLed,.07,2.44,.012,x+ux*.105,1.55,z+uz*.105,g,false); l.rotation.y=ry; }
   // sizes and a name tag
-  const ds=dimSet(g);
+  const ds=dimSet(g,'detail');
   dim(ds,V(x0,.03,z0-.25),V(x1,.03,z0-.25),fmt(D),V(0,0,1)); dim(ds,V(x0-.25,.03,z0),V(x0-.25,.03,z1),fmt(Wd),V(1,0,0)); dim(ds,V(x0-.2,0,z0-.2),V(x0-.2,H,z0-.2),fmt(H),V(1,0,1).normalize());
-  storeLabel(ds,'Детейлинг-зона',`${String(D).replace('.',',')} × ${String(Wd).replace('.',',')} м, высота ${String(H).replace('.',',')} м · без потолка, свет сверху`,cx,H+.45,cz,()=>P.dims);
+  storeLabel(ds,'Детейлинг-зона',`${String(D).replace('.',',')} × ${String(Wd).replace('.',',')} м, высота ${String(H).replace('.',',')} м · без потолка, свет сверху`,cx,H+.45,cz,()=>true);
   movable('detail','Детейлинг-зона',g,cx,cz,G);
 }
 
 // ---------- build / rebuild ----------
 function build(){
   if(G){ scene.remove(G); buildGeos.forEach(g=>g.dispose()); buildMats.forEach(m=>{ m.map&&m.map.dispose(); m.dispose(); }); }
-  select(null); buildGeos=[]; buildMats=[]; dims.forEach(d=>d.el.remove()); dims=[]; dimSets=[]; movers={}; HOME={}; doorParts=null;
+  select(null); buildGeos=[]; buildMats=[]; dims.forEach(d=>d.el.remove()); dims=[]; dimSets=[]; roomTags=[]; movers={}; HOME={}; doorParts=null;
   G=new THREE.Group(); scene.add(G);
   buildFloor(); buildWalls(); buildFrames(); buildRoof(); buildFittings(); buildDoor(); buildCabin(); buildOffice(); buildTireZone(); buildStore(); buildDims(); buildInventory(); buildDetail(); buildWiring();
   sun.position.set(P.W/2+16,34,L()/2-20); sun.target.position.set(P.W/2,0,L()/2);
@@ -2281,7 +2389,11 @@ const PRESETS = {
   office: ()=>{ const {a,b,d}=offBox(); return [[a-5.5,3.6,d+5.0],[(a+b)/2-1,1.2,d*.45]]; },   // both glazed walls at about 45°, over the tyre trolley
   detail: ()=>{ const b=footprint(movers.detail), cz=(b.min.z+b.max.z)/2; return [[b.min.x-6.2,2.5,cz-2.4],[(b.min.x+b.max.x)/2+.6,1.35,cz]]; },
   offtop: ()=>{ const {a,b,d}=offBox(); return [[(a+b)/2+2.2,15,d/2+.01],[(a+b)/2,0,d/2]]; },
+  offframe: ()=>PRESETS.offtop(),
 };
+for(const k of ['cab:elec','cab:wash','cab:wc1','cab:wc2']) PRESETS[k]=()=>{   // one room of the WC unit from above, roof off
+  const m=movers.cabin, c=cabRoomAt[k].getWorldPosition(new THREE.Vector3()), o=V(1.0,4.6,.01).applyAxisAngle(V(0,1,0),m.rotation.y);
+  return [[c.x+o.x,o.y,c.z+o.z],[c.x,0,c.z]]; };
 function layout(){
   const sw=stage.clientWidth, shh=stage.clientHeight; let x=0,y=0,w=sw,h=shh;
   const ph=PHOTOS[mode];
@@ -2296,7 +2408,7 @@ function layout(){
   view={x,y,w,h};
   if(!ph){   // shift the lens so the scene centres in the area the panel leaves free
     const pr=panel.getBoundingClientRect(); camera.clearViewOffset(); camera.fov=55;
-    if(sw>=900){ const cx=Math.min(w*0.68,(pr.right+w)/2); camera.aspect=2*cx/h; camera.setViewOffset(2*cx,h,0,0,w,h); }
+    if(sw>=900){ const cx=Math.min(w*0.68,((panel.classList.contains('min')?0:pr.right)+w)/2); camera.aspect=2*cx/h; camera.setViewOffset(2*cx,h,0,0,w,h); }
     else { const cy=Math.max(h*0.28,pr.top/2), Hf=2*(h-cy), a=w/(2*cy);   // narrow screens: keep ~64° across the free area
       const fv=a<1.2?Math.min(85,2*Math.atan(Math.tan(32*Math.PI/180)/a)*180/Math.PI):55;
       camera.fov=2*Math.atan(Math.tan(fv*Math.PI/360)*Hf/(2*cy))*180/Math.PI; camera.aspect=w/Hf; camera.setViewOffset(w,Hf,0,h-2*cy,w,h); }
@@ -2306,7 +2418,7 @@ function layout(){
 function setPressed(){ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode))); }
 function goView(key){
   const ph=PHOTOS[key]; mode=key; tween=null; setPressed(); if(ph && wireFocus) exitFocus();
-  $('hint').textContent = ph ? ph.hint : HINTS[key];
+  $('hint').textContent = ph ? ph.hint : (HINTS[key]||'');
   $('ovrow').hidden = $('ov').hidden = photo.hidden = !ph;
   if(ph){
     P.cabin=ph.cabin; P.tires=ph.tires; P.cabRoof=true; P.store=false; P.storeCut=0; P.office=false; P.offRoof=true;
@@ -2323,10 +2435,11 @@ function goView(key){
   } else {
     camera.clearViewOffset(); camera.fov=55; layout();
     if(key==='plan' && P.roof){ setRoof(false); syncUI(); }
-    if(key==='cabtop'){ P.cabin=true; P.cabRoof=false; setRoof(false); syncUI(); }
+    if(key==='cabtop'||key.startsWith('cab:')){ P.cabin=true; P.cabRoof=false; setRoof(false); syncUI(); }
     if(key==='store'){ P.store=true; P.storeCut=0; syncUI(); }
     if(key==='st2'||key==='st1'){ P.store=true; P.storeCut=key==='st2'?1:2; setRoof(false); syncUI(); }
-    if(key==='office'||key==='offtop'){ P.office=true; P.offRoof=key==='office'; if(key==='offtop'){ setRoof(false); P.offBeams=false; } syncUI(); }
+    if(key==='office'||key==='offtop'||key==='offframe'){ P.office=true; P.offRoof=key==='office'; if(key!=='office') setRoof(false);
+      if(key==='offtop') P.offBeams=false; if(key==='offframe') P.offBeams=true; syncUI(); }
     if(['tires','mo320','wb220'].includes(key) && !P.tires){ P.tires=true; syncUI(); }
     const [p,t]=PRESETS[key](); flyTo(p,t);
   }
@@ -2337,8 +2450,8 @@ controls.addEventListener('start',()=>{ tween=null; leavePhoto(); });
 
 // ---------- UI ----------
 function syncUI(){
-  $('t-cabin').checked=P.cabin; $('t-tires').checked=P.tires; $('t-dims').checked=P.dims; $('t-roof').checked=P.roof;
-  $('t-cabroof').checked=P.cabRoof; if(cabRoofGroup) cabRoofGroup.visible=P.cabRoof; placeCabDoors(); setRoof(P.roof);
+  $('t-cabin').checked=P.cabin; $('t-tires').checked=P.tires; $('t-roof').checked=P.roof;
+  $('t-cabroof').checked=P.cabRoof; if(cabRoofGroup) cabRoofGroup.visible=P.cabRoof; if(cabRoomDims) cabRoomDims.visible=!P.cabRoof; placeCabDoors(); setRoof(P.roof);
   $('t-store').checked=P.store; if(storeGroup){ storeGroup.visible=P.store; stCeil.visible=P.storeCut<1; stUpper.visible=P.storeCut<2; stFrameDims.visible=P.storeCut===2; }
   $('t-office').checked=P.office; $('t-offroof').checked=P.offRoof; if(officeGroup){ officeGroup.visible=P.office; offRoofGroup.visible=P.offRoof; offBeamGroup.visible=P.offBeams; offFrameDims.visible=!P.offRoof && P.offBeams; }
   $('t-offbeams').checked=P.offBeams;
@@ -2347,7 +2460,7 @@ function syncUI(){
   const spec=[[fmt(L()).replace(',00',''),'длина'],[fmt(P.W),'ширина'],[`${P.bays}×${String(P.bay).replace('.',',')} м`,'пролёты'],
     [fmt(P.H),'карниз'],[fmt(ridgeH()),'конёк'],[`${String(P.doorW).replace('.',',')}×${String(P.doorH).replace('.',',')}`,'ворота, м']];
   $('spec').innerHTML=spec.map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
-  dimSets.forEach(s=>s.visible=P.dims);
+  applyDims();
   if(cabinGroup) cabinGroup.visible=P.cabin;
   if(behindCabin) behindCabin.visible=!P.cabin;
 }
@@ -2369,9 +2482,10 @@ $('views').addEventListener('click',e=>{ const b=e.target.closest('button'); if(
 $('t-cabin').addEventListener('change',e=>{ P.cabin=e.target.checked; cabinGroup.visible=P.cabin; behindCabin.visible=!P.cabin; if(!P.cabin&&sel===movers.cabin) select(null); });
 $('t-tires').addEventListener('change',e=>{ P.tires=e.target.checked; tireGroup.visible=P.tires; if(!P.tires&&sel&&sel.parent===tireGroup) select(null); renderInv(); buildWiring(); });
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.go)));
-$('t-dims').addEventListener('change',e=>{ P.dims=e.target.checked; dimSets.forEach(s=>s.visible=P.dims); if(sel && sel.userData.selDims) sel.userData.selDims.visible=P.dims; });
+$('dimList').addEventListener('change',e=>{ const i=e.target.closest('[data-dk]'); if(!i) return; if(i.checked) dimOff.delete(i.dataset.dk); else dimOff.add(i.dataset.dk); applyDims(true); });
+$('d-all').addEventListener('change',()=>{ dimOff=new Set(dimOff.size?[]:DIM_KEYS); applyDims(true); });   // any off: all on; all on: all off
 $('t-roof').addEventListener('change',e=>setRoof(e.target.checked));
-$('t-cabroof').addEventListener('change',e=>{ P.cabRoof=e.target.checked; cabRoofGroup.visible=P.cabRoof; placeCabDoors(); });
+$('t-cabroof').addEventListener('change',e=>{ P.cabRoof=e.target.checked; cabRoofGroup.visible=P.cabRoof; cabRoomDims.visible=!P.cabRoof; placeCabDoors(); });
 $('cabTop').addEventListener('click',()=>goView('cabtop'));
 $('t-store').addEventListener('change',e=>{ P.store=e.target.checked; storeGroup.visible=P.store; });
 $('storeView').addEventListener('click',()=>goView('store'));
@@ -2386,8 +2500,25 @@ $('offTop').addEventListener('click',()=>goView('offtop'));
 $('door').addEventListener('input',e=>{ P.doorOpen=parseFloat(e.target.value); $('doorv').textContent=fmt(P.doorOpen); placeDoor(); });
 $('ov').addEventListener('input',e=>{ photo.style.opacity=e.target.value/100; $('ovv').textContent=e.target.value+'%'; });
 $('reset').addEventListener('click',()=>{ Object.assign(P,DEFAULTS); buildForm(); build(); });
-$('collapse').addEventListener('click',()=>{ const m=panel.classList.toggle('min'); $('collapse').textContent=m?'Развернуть':'Свернуть'; $('collapse').setAttribute('aria-expanded',String(!m)); requestAnimationFrame(layout); });
-new ResizeObserver(()=>layout()).observe(stage);
+// tabs and the fold; the open tab and the fold are kept in this browser
+const UI_LS='garage-ui-v1', UI={tab:'view',min:false}; try{ Object.assign(UI,JSON.parse(localStorage.getItem(UI_LS)||'{}')); }catch(e){}
+const saveUI=()=>{ try{ localStorage.setItem(UI_LS,JSON.stringify(UI)); }catch(e){} };
+const TABS=[...document.querySelectorAll('#tabs [role=tab]')];
+function showTab(name,focus){
+  if(!TABS.some(t=>t.dataset.tab===name)) name='view';
+  for(const t of TABS){ const on=t.dataset.tab===name; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1; $('pg-'+t.dataset.tab).hidden=!on; if(on && focus) t.focus(); }
+  $('pbody').scrollTop=0; UI.tab=name; saveUI();
+}
+$('tabs').addEventListener('click',e=>{ const t=e.target.closest('[role=tab]'); if(t) showTab(t.dataset.tab); });
+$('tabs').addEventListener('keydown',e=>{   // arrows move between tabs here instead of flying the camera
+  const i=TABS.indexOf(document.activeElement), d={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3}[e.key];
+  const j=e.key==='Home'?0:e.key==='End'?TABS.length-1:d===undefined?-1:(i+d+TABS.length)%TABS.length;
+  if(i<0 || j<0) return; e.preventDefault(); e.stopPropagation(); showTab(TABS[j].dataset.tab,true); });
+function setMin(m){ panel.classList.toggle('min',m); $('collapse').textContent=m?'Развернуть':'Свернуть'; $('collapse').setAttribute('aria-expanded',String(!m));
+  UI.min=m; saveUI(); requestAnimationFrame(layout); }
+$('collapse').addEventListener('click',()=>setMin(!panel.classList.contains('min')));
+showTab(UI.tab); if(UI.min) setMin(true);
+const ro=new ResizeObserver(()=>layout()); ro.observe(stage); ro.observe(panel);
 
 // ---------- drag objects across the floor, rotate the selected one ----------
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), floorPlane=new THREE.Plane(V(0,1,0),0), _p=new THREE.Vector3();
@@ -2430,7 +2561,7 @@ function select(m){
   if(m && wireSel>=0){ wireSel=-1; applyFocus(); }
   if(m && sockSel){ sockSel=null; renderSockCard(); }
   document.body.classList.toggle('has-sel',!!m); if(!m) return;
-  if(m.userData.selDims) m.userData.selDims.visible=P.dims;
+  if(m.userData.selDims) m.userData.selDims.visible=dimOn('equip');
   const r=m.rotation.y, p=m.position.clone(); m.rotation.y=0; m.position.set(0,0,0);
   const b=footprint(m); m.rotation.y=r; m.position.copy(p);
   const w=b.max.x-b.min.x, d=b.max.z-b.min.z, cx=(b.max.x+b.min.x)/2, cz=(b.max.z+b.min.z)/2;
@@ -2499,8 +2630,10 @@ $('wselExit').addEventListener('click',exitFocus);
 $('sselAuto').addEventListener('click',()=>{ if(sockSel && SOCK[sockSel]){ delete SOCK[sockSel]; saveSock(); buildWiring(); } });
 $('sselClose').addEventListener('click',()=>{ sockSel=null; renderSockCard(); });
 $('inv').addEventListener('click',e=>{ const b=e.target.closest('[data-add]'); if(b) addInv(b.dataset.add); });
+$('inv').addEventListener('toggle',e=>{ const d=e.target; if(d.dataset && d.dataset.k) (d.open?invOpen.add(d.dataset.k):invOpen.delete(d.dataset.k)); },true);
 $('selClose').addEventListener('click',()=>select(null));
-$('resetLayout').addEventListener('click',()=>{ for(const [k,m] of Object.entries(movers)){ const h=HOME[k]; m.position.set(h.x,0,h.z); m.rotation.y=0; }
+$('resetLayout').addEventListener('click',()=>{ if(!confirm('Вернуть все предметы, станки и санблок на исходные места? Ваша расстановка сотрётся.')) return;
+  for(const [k,m] of Object.entries(movers)){ const h=HOME[k]; m.position.set(h.x,0,h.z); m.rotation.y=0; }
   LAYOUT={}; try{ localStorage.removeItem(LS_KEY); }catch(e){} selInfo(); buildWiring(); });
 
 // ---------- fly the camera: arrows / WASD / E Q, plus the on-screen pad ----------
@@ -2550,7 +2683,7 @@ function labels(){
     if(wireFocus && !d.wire){ d.el.hidden=true; continue; }   // cables-only view keeps just the cable labels
     d.anchor.getWorldPosition(_w);
     const on=d.vis ? (d.vis() && inside && shown(d.anchor)) : d.room ? (!P.cabRoof && inside && shown(d.anchor))
-      : (P.dims && inside && shown(d.anchor) && (!d.near || c.distanceTo(_w)<(d.near===true?9:d.near)));
+      : (inside && shown(d.anchor) && (!d.near || c.distanceTo(_w)<(d.near===true?9:d.near)));
     if(!on){ d.el.hidden=true; continue; }
     _v.copy(_w).applyMatrix4(camera.matrixWorldInverse); const behind=_v.z>-0.2;
     _v.copy(_w).project(camera);
