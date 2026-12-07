@@ -353,9 +353,9 @@ details.more[open] summary{margin-bottom:4px}
         <details class="more">
           <summary>Как проложены кабели</summary>
           <p class="note">Щит стоит в электрощитовой санблока. Кабели поднимаются над санблоком в металлический кабель-канал 200 × 50 и идут по стенам на высоте 3,2 м. Над станком кабель спускается по стене к розетке на 1,2 м, дальше идёт по полу к станку.</p>
-          <p class="note">Кроме розеток станков есть розеточные блоки 230 В, у каждого своя линия: 3 розетки на стене посередине шиномонтажного поста, 3 на стене за HL-190 справа, 4 посередине над столешницей верстака у ножничного подъёмника и 4 у подъёмника 5 т (берётся ближайший к подъёмнику верстак). Ещё по одной линии идёт к щитку склада, комнаты над складом и офиса.</p>
+          <p class="note">Кроме розеток станков есть розеточные блоки 230 В, у каждого своя линия: 3 розетки на стене посередине шиномонтажного поста, 3 на стене за HL-190 справа, 4 посередине над столешницей верстака у ножничного подъёмника и 4 у подъёмника 5 т (берётся ближайший к подъёмнику верстак). Ещё по одной линии идёт к щитку склада и комнаты над складом. В офисе щитка нет.</p>
           <p class="note">Светильники «соты» (группа 8) подключены рядами: на ряд два автомата в щите и один пятижильный кабель — по кабель-каналу, вверх по стене и под кровлей к распределительной коробке у 3-го светильника. От коробки к каждому светильнику свой трёхжильный кабель в угол крайней соты: светильники 1–3 на одном автомате, 4–5 на другом. Светильник 1 — ближний к воротам. Кабель второго ряда поднимается там же, где первого, идёт под кровлей вдоль той же рамы и сразу спускается на светильник, к которому пришёл; там его коробка.</p>
-          <p class="note">В офисе от его щитка 4 розеточные линии О1–О4 над потолком и вниз по стенам: кофемашина, кофейный уголок, рабочие места (розетка под окном для блока в барном столе и розетки за креслом менеджера с плинтус-каналом к столу, без розеток в полу). Кабели к кофейному уголку идут по раме окна рядом с ним, к барному столу — по раме окна со стороны угла. Если мебель поставить к стеклянной стене, розетки встают на ближайший профиль стекла. Нажмите на розетку офиса: её кабель до щитка будет виден насквозь, за мебелью, в профиле и над потолком, бытовые (вход, ТВ, диван, столб). Розетки офиса переезжают вдоль стены вместе с мебелью.</p>
+          <p class="note">В офисе щитка нет: 4 розеточные линии О1–О4 идут от щита в электрощитовой по кабель-каналу зала до входа в офис, дальше над потолком и вниз по стенам: кофемашина, кулер и мини-холодильник, рабочие места (розетка у барного стола для блока в столешнице и 6 розеток за креслом менеджера с плинтус-каналом к столу, без розеток в полу), бытовые (вход, ТВ, диван). Интернет — по Wi-Fi, свет офиса — своей линией от щита. Кабели к кофейному уголку идут по раме окна рядом с ним, к барному столу — по раме окна со стороны угла. Если мебель поставить к стеклянной стене, розетки встают на ближайший профиль стекла. Нажмите на розетку офиса: её кабель будет виден насквозь, за мебелью, в профиле и над потолком. Розетки офиса переезжают вдоль стены вместе с мебелью.</p>
         </details>
       </section>
       <section class="page" id="pg-help" role="tabpanel" aria-labelledby="tab-help" hidden>
@@ -974,7 +974,7 @@ function buildOfficeInterior(g,ix0,ix1,iz1,gh,pc){
   box(M.ofBlack,1.0,.065,.09,tx,.505,.38,tv);
   // office sockets (owner's go-ahead): each piece of furniture says where its sockets go; the wiring snaps them to the wall
   // and feeds them from the office board. wall: f outer wall, l long plain wall, r solid piece of the hall-side glazing
-  tv.userData.outlets=[{p:V(tx,.65,0),wall:'f',fr:[['s','s'],['s','s'],['r']],line:4,name:'за ТВ, спрятаны за экраном'}];
+  tv.userData.outlets=[{p:V(tx,.65,0),wall:'f',fr:[['s','s'],['s','s']],line:4,name:'за ТВ, спрятаны за экраном'}];
   movable('ofTv','ТВ 70″ на тумбе',tv,tx,.3,g);
 
   // U-sofa facing the TV, back on the post line; rug and coffee table in the middle
@@ -1037,8 +1037,8 @@ function buildOfficeInterior(g,ix0,ix1,iz1,gh,pc){
     bar(M.ofLeaf,st,end,.012,.012,V(0,1,0),br);
     for(let t=.35;t<1;t+=.13){ const p=st.clone().lerp(end,t), side=V(-Math.sin(a),0,Math.cos(a));
       for(const sg of [-1,1]) bar(M.ofLeaf,p,p.clone().addScaledVector(side,sg*.09).add(V(0,.03,0)),.006,.04,V(0,1,0),br); } }
-  br.userData.outlets=[{p:V(Math.max(bx0+.05,em-.28),1.1,0),wall:'f',fr:[['s']],line:1,name:'слева от кофемашины',frame:'near'},   // owner: cable down the window frame next to the corner
-    {p:V((cs+.21+pp-.15)/2,1.12,0),wall:'f',fr:[['s','s']],line:2,name:'над столешницей, у чашек',frame:'near'}];
+  br.userData.outlets=[{p:V(Math.max(bx0+.05,em-.28),1.1,0),wall:'f',fr:[['s']],line:1,name:'для кофемашины, слева от неё',frame:'near'},   // owner: cable down the window frame next to the corner
+    {p:V((cs+.21+pp-.15)/2,1.12,0),wall:'f',fr:[['s','s']],line:2,name:'для кулера с водой и мини-холодильника, у чашек',frame:'near'}];
   movable('ofBar','Кофейный уголок',br,bc,.3,g);
   const pl=new THREE.Group(), plx=ix0+.32, plz=2.3;                                               // a tall plant by the glazing, just past the hall door
   cyl(M.ofBlack,.2,.5,plx,.25,plz,'y',pl,20); cyl(M.ofGold,.205,.03,plx,.5,plz,'y',pl,20);
@@ -1072,7 +1072,7 @@ function buildOfficeInterior(g,ix0,ix1,iz1,gh,pc){
         bar(M.ofBlack,V(s2*.186,.3,.2),V(s2*.186,.3,-.2),.01,.01,V(0,1,0),c); }
       bar(M.ofBlack,V(-.186,.3,.2),V(.186,.3,.2),.012,.012,V(0,1,0),c);                            // footrest
       for(const z of [.13,-.13]) bar(M.ofBlack,V(-.15,sh-.08,z),V(.15,sh-.08,z),.01,.01,V(0,1,0),c); }
-    gt.userData.outlets=[{p:V(gxc,.3,0),wall:'f',fr:[['s']],line:3,name:'под окном у рамы со стороны угла, питает блок в столешнице',extra:'+ блок в столе: 2 розетки и USB',frame:'corner'}];   // owner: cable down the window frame nearest the corner
+    gt.userData.outlets=[{p:V(gxc,.3,0),wall:'f',fr:[['s']],line:3,name:'у барного стола, со стороны угла, питает блок в столешнице',extra:'+ блок в столе: 2 розетки и USB',frame:'corner'}];   // owner: cable down the window frame nearest the corner
     movable('ofGuest','Барный стол для гостей',gt,gxc,gzc+.2,g); }
 
   // manager's L-desk in the back-right corner, chair in the corner facing the room
@@ -1093,7 +1093,7 @@ function buildOfficeInterior(g,ix0,ix1,iz1,gh,pc){
   const bk=box(M.ofLeather,.52,.72,.1,0,.92,-.27,ch); bk.rotation.x=-.12; box(M.ofRed,.03,.6,.105,0,.92,-.265,ch).rotation.x=-.12;
   for(const s of [-1,1]){ box(M.ofBlack,.05,.2,.05,s*.27,.6,.02,ch); box(M.ofLeather,.07,.04,.3,s*.27,.71,.02,ch); }
   // no floor boxes (the slab cannot be chased): sockets on the solid piece behind the chair, a skirting duct along the glazing to the desk
-  dk.userData.outlets=[{p:V(ix1-.33,.3,iz1),wall:'r',fr:[['s','s'],['s','s']],up:[['r','r']],line:3,name:'в простенке за креслом',duct:V(ax0+.4,0,iz1)}];
+  dk.userData.outlets=[{p:V(ix1-.33,.3,iz1),wall:'r',fr:[['s','s','s']],up:[['s','s','s']],line:3,name:'в простенке за креслом, 2 блока по 3',duct:V(ax0+.4,0,iz1)}];
   movable('ofDesk','Рабочее место менеджера',dk,ix1-1.1,iz1-1.2,g);
 
   // model-car shelves in the back-left corner, on the short solid wall pieces: black backing, L-shaped boards, gold light lines
@@ -1923,7 +1923,7 @@ function wireLoads(){   // machines on their own line, the extra socket blocks (
   const room=(key,name,grp,at,ex={})=>out.push({key,name,room:true,grp,at,pw:{v:230,amp:16},...ex});
   room('r:store','Склад',5,V(xo-1.2,1.5,zs));                                               // on the store front, ground floor
   room('r:upper','Комната над складом',6,V(xo-.6,3.0,zs));                                   // same wall, just above the upper floor
-  room('r:office','Офис',7,V(o.a+.14,1.5,.45),{fix:V(1,0,0),pw:{v:230,amp:32}});                                 // inside, on the solid piece by the door
+  room('r:office','Офис: линии О1–О4 до входа',7,V(o.a+.14,2.62,.45),{fix:V(1,0,0),pw:{v:230,amp:16},trunk:true});   // no board: the four lines run together to here
   const anc=[]; for(const ld of out) if(ld.m && ld.grp && !ld.lamp && !anc[ld.grp]) anc[ld.grp]=ctr(ld.m);   // machines without a post of their own:
   for(const ld of out) if(!ld.grp){ const c=ctr(ld.m);                                         // the room they stand in, else the nearest post
     if(c.x<xo && c.z>zs) ld.grp=5; else if(c.x>o.a && c.x<o.b && c.z<o.d) ld.grp=7;
@@ -1957,7 +1957,7 @@ const plen=pts=>pts.reduce((a,p,i)=>i?a+p.distanceTo(pts[i-1]):0,0);
 // ---------- office sockets (owner's go-ahead): four lines from the office board through the ceiling void and down the walls ----------
 // No floor boxes: the slab cannot be chased. Sockets sit on the outer wall, the long plain wall, the post and the solid wall pieces;
 // furniture carries its own socket spots (userData.outlets) so they follow it along its wall when it is moved.
-const OLINE=[null,'Кофемашина','Кофейный уголок','Рабочие места','Бытовые розетки'];
+const OLINE=[null,'Кофемашина','Кулер и мини-холодильник','Рабочие места','Бытовые розетки'];
 let offWire=null, offSum=null;
 const plateW=fr=>fr.reduce((a,f)=>a+f.length*.075+.03,0)+.02*(fr.length-1);
 function oPlate(par,p,f,frames,y,vert){   // a row of frames centred on p, facing f: s = 230 V socket, u = USB-A + USB-C, r = RJ45; vert: stacked up a frame profile
@@ -1974,9 +1974,8 @@ function officeLines(id0){
   offSum=null; if(!officeGroup) return;
   const og=offWire=new THREE.Group(); og.visible=P.office; wireGroup.add(og);
   const o=offBox(), ix0=o.a+.1, ix1=o.b-.1, iz1=o.d-.1, gh=2*.035+P.offG, yc=gh+.06, go=gateOpenings(), col=WGRP[7].c;
-  const fx0=Math.max(ix0,P.doorX+P.doorW+.62+.15), pc=[(ix0+ix1)/2,iz1/2], bd=V(o.a+.14,1.5,.45);   // the board: where the line from the main panel ends
-  const pts=[{p:V(ix0+.02,.3,.45),n:V(1,0,0),fr:[['s','s']],line:4,name:'у входа, под щитком'},
-    {p:V(pc[0],.3,pc[1]+.18),n:V(0,0,1),fr:[['s','s']],line:4,name:'на столбе, со стороны стола'}];
+  const fx0=Math.max(ix0,P.doorX+P.doorW+.62+.15), pc=[(ix0+ix1)/2,iz1/2], bd=V(o.a+.14,2.62,.45);   // no board (owner): where the four lines from the main panel come in above the ceiling
+  const pts=[{p:V(ix0+.02,.3,.45),n:V(1,0,0),fr:[['s','s']],line:4,name:'у входа слева'}];
   // walls seen from inside: along x or z, where a plate's centre sits, the glazed stretch with its 35 mm frame profiles (as buildOffice draws them)
   const posts=officeGroup.userData.posts||[], side=.75, gm=(a,b)=>{ const n=Math.max(1,Math.round((b-a)/1.2)), pw=(b-a-(n+1)*.035)/n; return Array.from({length:n+1},(_,i)=>a+i*(pw+.035)+.0175); };
   const WALL={ f:{ax:'x',n:V(0,0,1),at:.042,u0:fx0,u1:ix1}, l:{ax:'z',n:V(-1,0,0),at:ix1-.02,u0:.3,u1:iz1},
@@ -2015,7 +2014,7 @@ function officeLines(id0){
     if(q.duct!=null){ const xs=q.p.x-plateW(q.fr)/2-.03, z=iz1-.012, dk=(sx,sy,x,y)=>{ box(M.ceramic,sx,sy,.024,x,y,z,og,false).userData.keep=true; };
       dk(.035,q.p.y-.05,xs,(q.p.y-.05)/2); dk(Math.abs(xs-q.duct)+.035,.05,(xs+q.duct)/2,.025); duct+=Math.abs(xs-q.duct)+q.p.y; } }
   const sock=(n)=>`${n} ${n===1?'розетка':n<5?'розетки':'розеток'}`;
-  let id=id0;
+  let id=id0; const trunk=wireData.find(w=>w.key==='r:office'), TL=trunk?trunk.Lm:0;   // the shared run from the main panel
   for(let L=1;L<=4;L++){
     const rest=pts.filter(q=>q.line===L); if(!rest.length) continue;
     const off=(L-2.5)*.05, path=[], br=[], seq=[], wl=q=>q.p.clone().addScaledVector(q.n,-.012), dr=q=>q.drop?q.drop.clone().setY(0).addScaledVector(q.n,-.012):wl(q);
@@ -2038,15 +2037,15 @@ function officeLines(id0){
       const ln=new Line2(lg,wireLineMat(col,false)); ln.userData.wire=id+1; ln.userData.off=true; ln.visible=false; ln.renderOrder=2; og.add(ln); lines.push(ln); }
     for(const q of seq){ const pw2=plateW(q.fr)+.06, ex=q.up?.15:0, a=q.vert?.16:pw2, h2=(q.vert?pw2:.16)+ex, alZ=Math.abs(q.n.x)>.5;   // click a socket to see its cable
       const hb=box(M.wHit,alZ?.12:a,h2,alZ?a:.12,q.p.x,q.p.y+(q.vert&&ex?-ex:ex)/2,q.p.z,og,false); hb.userData.wire=id+1; hb.userData.off=true; hb.userData.osock=true; wireHits.push(hb); }
-    const Lm=polys.reduce((a,pl)=>a+plen(pl),0), last=seq[seq.length-1], i=id;
+    const Lm=polys.reduce((a,pl)=>a+plen(pl),0)+TL, last=seq[seq.length-1], i=id;
     const an=new THREE.Object3D(); an.position.copy(last.p).setY(last.p.y+.3); og.add(an);
     const el=document.createElement('div'); el.className='wlab'; el.innerHTML=`<i style="background:${col}"></i>О${L} · 230 В · ${f1(Lm)} м`; labelsEl.appendChild(el);
     dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn() && P.office && (wireSel<0 || wireSel===i)});
     const desc='230 В · своя линия 16 А · '+seq.map(q=>`${q.name}: ${sock(q.ns)}${q.usb?' + USB':''}${q.rj?` + ${q.rj} RJ45`:''} на ${fmt(q.p.y)}${q.extra?' '+q.extra:''}${q.via?', кабель '+q.via:''}`).join('; ');
-    wireData.push({i,no:'О'+L,grp:7,key:'o:'+L,feed:'r:office',name:OLINE[L],pw:{v:230,amp:16},block:0,room:false,sub:true,sy:last.p.y,bench:false,desc,Lm,Lf:0,col,meshes,lines,cab:cableFor({v:230,amp:16},Lm)});
+    wireData.push({i,no:'О'+L,grp:7,key:'o:'+L,feed:'r:office',TL,name:OLINE[L],pw:{v:230,amp:16},block:0,room:false,sub:true,sy:last.p.y,bench:false,desc,Lm,Lf:0,col,meshes,lines,cab:cableFor({v:230,amp:16},Lm)});
     id++; }
-  const an=new THREE.Object3D(); an.position.set(bd.x,bd.y+1.0,bd.z); og.add(an);
-  const el=document.createElement('div'); el.className='room'; el.innerHTML=`<b>Щиток офиса</b><span>4 линии · ${ns} розеток</span>`; labelsEl.appendChild(el);
+  const an=new THREE.Object3D(); an.position.set(bd.x,2.2,bd.z); og.add(an);
+  const el=document.createElement('div'); el.className='room'; el.innerHTML=`<b>Линии офиса О1–О4</b><span>от щита в электрощитовой · ${ns} розеток</span>`; labelsEl.appendChild(el);
   dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn() && P.office});
   offSum={pts:pts.length,ns,rj,usb,duct};
 }
@@ -2104,7 +2103,7 @@ function buildWiring(){
     const sp=ld.lamp?(ld.lampRow?ld.lampRow.box.clone():ld.at.clone()):ld.face?V(ld.at.x,yb,ld.at.z):V(w.x,sy,w.z);
     const bw=ld.lamp?(box(M.ebox,.16,.1,.16,sp.x,sp.y,sp.z,wireGroup,false).userData.keep=true,.16)   // junction box at the middle light
       : ld.block?sockBlock(ld.block,sp,ld.face||n)
-      : ld.room?(box(M.ebox,alongZ?.08:.3,.4,alongZ?.3:.08,w.x,sy,w.z,wireGroup,false).userData.keep=true,.3)
+      : ld.room?(ld.trunk||(box(M.ebox,alongZ?.08:.3,.4,alongZ?.3:.08,w.x,sy,w.z,wireGroup,false).userData.keep=true),.3)
       : (box(v4?M.red:M.ceramic,alongZ?.05:.09,.12,alongZ?.09:.05,w.x,sy,w.z,wireGroup,false).userData.keep=true,.09);
     if(!ld.fix && !ld.lamp){ const hp=box(M.wHit,.22,.22,.22,sp.x,sp.y,sp.z,wireGroup,false); hp.userData.keep=true; hp.userData.sock=ld.key; wireSockHits.push(hp); }   // grab handle
     wireSockInfo[ld.key]=ld.bench?{mode:'bench',bench:ld.bench,lx:ld.lx,half:.965-bw/2}:{mode:'wall'};
@@ -2114,9 +2113,9 @@ function buildWiring(){
     dims.push({el,anchor:an,wire:true,vis:()=>P.wireLen && wireOn() && (wireSel<0 || wireSel===i)});
     const R=ld.lampRow, na=R?R.row.filter(l=>l.g===1).length:0, nb=R?R.row.length-na:0;
     const desc=R?`230 В · ${nb?`два автомата по 10 А: светильники ${rng(1,na)} и ${rng(na+1,na+nb)}`:'автомат 10 А'} · ${nb?5:3}-жильный кабель до распределительной коробки у светильника ${R.bi+1}, от неё к каждому светильнику свой 3 × 1,5`
-      : ld.room?(ld.key==='r:office'?'230 В · линия к щитку офиса, 32 А: в щитке 4 розеточные линии О1–О4 и свет':'230 В · линия к щитку помещения, взято 16 А: мощность помещения не задана')
+      : ld.room?(ld.trunk?'4 линии офиса О1–О4 идут здесь вместе от щита по кабель-каналу зала до входа в офис; щитка в офисе нет':'230 В · линия к щитку помещения, взято 16 А: мощность помещения не задана')
       : ld.block?`230 В · ${ld.block} розетки, своя линия 16 А`:`${v4?'400 В, 3 фазы':'230 В'}${ld.pw.kw?' · '+num(ld.pw.kw)+' кВт':''}`;
-    wireData.push({i,no:ld.no,grp:ld.grp,key:ld.key,name:ld.name,pw:ld.pw,block:ld.block||0,room:!!ld.room,lamp:!!ld.lamp,sy:sp.y,bench:!!ld.bench,desc,Lm,Lf,col,meshes,lines,cab:R?lightCab(Lm,Math.max(na,nb),nb?5:3,nb?'2 × 10':10):cableFor(ld.pw,Lm+Lf)});
+    wireData.push({i,no:ld.no,grp:ld.grp,key:ld.key,name:ld.name,pw:ld.pw,block:ld.block||0,room:!!ld.room,trunk:!!ld.trunk,lamp:!!ld.lamp,sy:sp.y,bench:!!ld.bench,desc,Lm,Lf,col,meshes,lines,cab:R?lightCab(Lm,Math.max(na,nb),nb?5:3,nb?'2 × 10':10):cableFor(ld.pw,Lm+Lf)});
     const fl=pts=>pts.flatMap(p=>[+p.x.toFixed(2),+p.y.toFixed(2),+p.z.toFixed(2)]), fw=wireData[wireData.length-1];
     if(R) LSCHEME.push({no:ld.no,name:ld.name,cab:fw.cab.txt,brk:fw.cab.brk,Lm:+Lm.toFixed(2),path:fl(main),box:fl([R.box]),bi:R.bi+1,lights:[]});
     if(R){ const B=R.box, r0=R.row[0].c0, r1=R.row[R.row.length-1].c0, alZ=Math.abs(r1.z-r0.z)>=Math.abs(r1.x-r0.x), c3=R.row[R.bi].c0;   // light cables from the box, at the lights' height
@@ -2215,19 +2214,19 @@ function renderWire(){
   list.innerHTML=`<div class="wleg">${gs.map(g=>`<div><i style="background:${WGRP[g].c}"></i>Группа ${g} · ${WGRP[g].n}</div>`).join('')}
     <div><i style="background:${wChip('#868e96',400)}"></i>белые штрихи на кабеле — 400 В, сплошной — 230 В</div></div>`
     +gs.map(g=>`<p class="wgh">Группа ${g} · ${WGRP[g].n}</p>`+wireData.filter(w=>w.grp===g).map(w=>`<button type="button" data-w="${w.i}" class="${w.sub?'sub':''}${wireSel===w.i?' on':''}"><i style="background:${wChip(w.col,w.pw.v)}"></i><b>${w.no} · ${w.name}</b><em>${f1(w.Lm)} м</em>
-    <span>${w.desc} · кабель ${w.cab.txt} · ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А${w.cab.guess?', мощность не указана':''}</span>
-    <span>${w.lampSub?`от коробки до угла соты ${f1(w.Lm)} м`:w.lamp?`от щита до коробки ${f1(w.Lm)} м: по кабель-каналу, вверх по стене, под кровлей и вниз к среднему светильнику`:w.sub?`от щитка офиса ${f1(w.Lm)} м: над потолком, вниз по стене к розеткам`:w.room?`от щита до щитка помещения ${f1(w.Lm)} м`:w.block?`от щита до розеток ${f1(w.Lm)} м`:`от щита до розетки ${f1(w.Lm)} м, от розетки до станка ${f1(w.Lf)} м`}</span></button>`).join('')).join('');
-  const grp=new Map(); for(const w of wireData){ const e=grp.get(w.cab.txt)||{n:0,m:0}; e.n++; e.m+=w.Lm; grp.set(w.cab.txt,e); }
-  const lf=wireData.reduce((a,w)=>a+w.Lf,0), mach=wireData.filter(w=>!w.block && !w.room && !w.sub && !w.lamp), lamps=wireData.filter(w=>w.lamp), s4=mach.filter(w=>w.pw.v===400).length, s2=mach.length-s4, rooms=wireData.filter(w=>w.room);
+    <span>${w.desc}${w.trunk?'':` · кабель ${w.cab.txt} · ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А${w.cab.guess?', мощность не указана':''}`}</span>
+    <span>${w.lampSub?`от коробки до угла соты ${f1(w.Lm)} м`:w.lamp?`от щита до коробки ${f1(w.Lm)} м: по кабель-каналу, вверх по стене, под кровлей и вниз к среднему светильнику`:w.sub?`от щита ${f1(w.Lm)} м: ${f1(w.TL||0)} м по кабель-каналу зала до входа в офис, дальше над потолком и вниз по стене к розеткам`:w.trunk?`от щита до входа в офис ${f1(w.Lm)} м`:w.room?`от щита до щитка помещения ${f1(w.Lm)} м`:w.block?`от щита до розеток ${f1(w.Lm)} м`:`от щита до розетки ${f1(w.Lm)} м, от розетки до станка ${f1(w.Lf)} м`}</span></button>`).join('')).join('');
+  const grp=new Map(); for(const w of wireData){ if(w.trunk) continue; const e=grp.get(w.cab.txt)||{n:0,m:0}; e.n++; e.m+=w.Lm; grp.set(w.cab.txt,e); }
+  const lf=wireData.reduce((a,w)=>a+w.Lf,0), mach=wireData.filter(w=>!w.block && !w.room && !w.sub && !w.lamp), lamps=wireData.filter(w=>w.lamp), s4=mach.filter(w=>w.pw.v===400).length, s2=mach.length-s4, rooms=wireData.filter(w=>w.room && !w.trunk);
   const bl=wireData.filter(w=>w.block), ns=bl.reduce((a,w)=>a+w.block,0);
   sum.innerHTML=`<p class="cap">Что купить</p>`
     +[...grp].map(([t,e])=>`<div><b>Кабель ${t}</b><span>${e.n} ${e.n===1?'линия':e.n<5?'линии':'линий'} · ${f1(e.m)} м, с запасом 10 % ${Math.ceil(e.m*1.1)} м</span></div>`).join('')
     +`<div><b>Кабель-канал 200 × 50</b><span>по стенам ${f1(wireTray.len)} м, поворотов ${wireTray.turns}, подъём над санблоком ${f1(wireTray.rise)} м</span></div>`
     +(mach.length?`<div><b>Розетки станков на 1,2 м</b><span>${[s4?`400 В: ${s4}`:'',s2?`230 В: ${s2}`:''].filter(Boolean).join(' · ')}</span></div>`:'')
     +(bl.length?`<div><b>Розеточные блоки 230 В</b><span>${bl.length} шт., всего ${ns} розеток</span></div>`:'')
-    +(rooms.length?`<div><b>Щитки помещений</b><span>${rooms.map(w=>`${w.name.toLowerCase()} ${w.pw.amp} А`).join(', ')}: по одной линии от щита. Группы склада и комнаты решает электрик, в офисе 4 линии О1–О4</span></div>`:'')
+    +(rooms.length?`<div><b>Щитки помещений</b><span>${rooms.map(w=>`${w.name.toLowerCase()} ${w.pw.amp} А`).join(', ')}: по одной линии от щита. Группы склада и комнаты решает электрик. В офисе щитка нет: 4 линии О1–О4 идут от щита</span></div>`:'')
     +(lamps.length?`<div><b>Светильники «соты»</b><span>${lamps.map(w=>`${w.name.replace('Освещение, ','')}: ${w.cab.txt}, ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А`).join('; ')}. Распределительная коробка: в первом ряду у 3-го светильника, в следующих — у светильника, на который кабель спускается сразу с рамы. От коробки к каждому светильнику свой 3 × 1,5. Мощность по паспорту: кабели взяты под 700 Вт на светильник</span></div>`:'')
-    +(offSum?`<div><b>Розетки офиса</b><span>${offSum.pts} мест, ${offSum.ns} розеток 230 В (${offSum.usb} с USB) + блок в барном столе: 2 розетки, USB-A и USB-C · сетевых RJ45: ${offSum.rj}, кабель до роутера отдельно${offSum.duct?` · плинтус-канал за столом менеджера ${f1(offSum.duct)} м`:''}</span></div>`:'')
+    +(offSum?`<div><b>Розетки офиса</b><span>${offSum.pts} мест, ${offSum.ns} розеток 230 В (${offSum.usb} с USB) + блок в барном столе: 2 розетки, USB-A и USB-C · ${offSum.rj?`сетевых RJ45: ${offSum.rj}, кабель до роутера отдельно`:'интернет по Wi-Fi'}${offSum.duct?` · плинтус-канал за столом менеджера ${f1(offSum.duct)} м`:''}</span></div>`:'')
     +`<div><b>От розеток до станков</b><span>${f1(lf)} м по полу. Обычно это шнур самого станка; если его нет, нужен такой же кабель</span></div>`;
 }
 function applyFocus(){   // cables-only view: everything else turns light grey, the chosen cable stays bright
@@ -2246,7 +2245,7 @@ function applyFocus(){   // cables-only view: everything else turns light grey, 
   const w=wireData.find(w=>w.i===wireSel); $('wsel').hidden=!(on && w);
   if(on && w){ $('wselName').textContent=`${w.no} · ${w.name} · группа ${w.grp}, ${WGRP[w.grp].n.toLowerCase()}`;
     const fd=w.feed && wireData.find(x=>x.key===w.feed);
-    $('wselInfo').textContent=`${w.desc} · ${w.cab.txt} · ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А · ${w.lampSub?`от коробки ${f1(w.Lm)} м${fd?`, коробка питается линией ${fd.no} от щита: ${fd.cab.txt}, ${f1(fd.Lm)} м`:''}`:w.lamp?`от щита до коробки ${f1(w.Lm)} м, дальше к каждому светильнику свой 3 × 1,5`:w.sub?`от розеток до щитка офиса ${f1(w.Lm)} м${fd?`, дальше линия ${fd.no} до главного щита ${f1(fd.Lm)} м`:''}`:w.room?`до щитка ${f1(w.Lm)} м`:w.block?`до розеток ${f1(w.Lm)} м`:`до розетки ${f1(w.Lm)} м, до станка ещё ${f1(w.Lf)} м`}`; }
+    $('wselInfo').textContent=`${w.desc} · ${w.cab.txt} · ${String(w.cab.brk).includes('×')?'автоматы':'автомат'} ${w.cab.brk} А · ${w.lampSub?`от коробки ${f1(w.Lm)} м${fd?`, коробка питается линией ${fd.no} от щита: ${fd.cab.txt}, ${f1(fd.Lm)} м`:''}`:w.lamp?`от щита до коробки ${f1(w.Lm)} м, дальше к каждому светильнику свой 3 × 1,5`:w.sub?`от розеток до щита ${f1(w.Lm)} м, из них по кабель-каналу зала ${f1(w.TL||0)} м`:w.trunk?`до входа в офис ${f1(w.Lm)} м`:w.room?`до щитка ${f1(w.Lm)} м`:w.block?`до розеток ${f1(w.Lm)} м`:`до розетки ${f1(w.Lm)} м, до станка ещё ${f1(w.Lf)} м`}`; }
 }
 function selectWire(i){ if(!P.wires){ P.wires=true; $('t-wires').checked=true; } wireFocus=true; wireSel=i; select(null); applyFocus(); }
 function exitFocus(){ wireFocus=false; wireSel=-1; applyFocus(); }
